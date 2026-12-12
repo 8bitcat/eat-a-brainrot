@@ -1,0 +1,5 @@
+# byggs av build.mjs – checkas inte in
+www/
+node_modules/
+out/
+ios/App/build/
