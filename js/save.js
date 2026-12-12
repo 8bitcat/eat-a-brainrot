@@ -9,11 +9,12 @@ const DEF = () => ({
   daily: { step: 0, last: '' }, streak: { n: 0, last: '', best: 0 },
   notis: { daily: true, streak: true, friends: true }, notisAsked: false, pushToken: '',
   mute: false, musicOff: false, firstDay: '', days: 0, lastDay: '', name: '', tut: 0,
+  net: { sec: '', kod: '', namn: '', got: [], ack: [], queue: [], tokenSent: '' },   // vänner och byten (friends.js)
 });
 export const save = (() => {
   let s = {}; try { s = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { /* privat läge */ }
   const out = Object.assign(DEF(), s);
-  for (const k of ['up', 'daily', 'streak', 'notis', 'base']) out[k] = Object.assign(DEF()[k], s[k] || {});
+  for (const k of ['up', 'daily', 'streak', 'notis', 'base', 'net']) out[k] = Object.assign(DEF()[k], s[k] || {});
   if (!Array.isArray(out.base.slots) || out.base.slots.length !== SLOTS.length) out.base.slots = SLOTS.map((_, i) => out.base.slots?.[i] || null);
   for (const sl of out.base.slots) if (sl) delete sl.walk;   // en brainrot som var på väg hem står på sin sockel
   if (!Array.isArray(out.tx)) out.tx = [];

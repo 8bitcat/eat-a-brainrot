@@ -29,9 +29,14 @@ brainrots är egna påhitt med egna pseudoitalienska namn och byggs i kod som lo
 
 ## Progression (alltid synlig)
 - Storlek i meter och inkomstfaktor syns överst, med nästa mål: «Väx till 2,4 m för att äta Gelatino Giraffino».
-- **42 brainrots** (0.3) i sex sällsyntheter (Vanlig 10, Sällsynt 9, Episk 8, Legendarisk 6, Mytisk 5, Kosmisk 4).
-  Storlek 0,26 × 1,075^nivå, inkomst 1,42^nivå, pris = inkomst × 25 s × 1,15^nivå. Med perfekt spel: sällsynt
-  ~9 min, episk ~29 min, legendarisk ~1,5 h, mytisk ~3 h, kosmisk ~4 h.
+- **69 brainrots** i sex sällsyntheter (Vanlig 16, Sällsynt 15, Episk 14, Legendarisk 10, Mytisk 7, Kosmisk 7), de mest kända memesen högst
+  upp (Tung Tung Tung Sahur mytisk; Tralalero, Bombardiro och La Vaca Saturno kosmiska):
+  27 riktiga brainrot-memes (0.4, Carl: «brainrot är allas … det finns ingen copyright på dem») – Tung Tung Tung Sahur,
+  Tralalero Tralala, Bombardiro Crocodilo, Ballerina Cappuccina, Lirilì Larilà, La Vaca Saturno Saturnita m.fl. – och
+  42 egna (0.3). Inget tas från andra spel (Steal a Brainrot, Fortnite). Obs: namnet TUNG TUNG TUNG SAHUR har
+  varumärkesansökningar i USA (2025–26); Carl har valt att ta med det ändå.
+  Storlek 0,26 × 1,075^(i·41/68), inkomst 1,42^(i·41/68), pris = inkomst × 25 s × 1,15^(i·41/68). Med perfekt spel:
+  sällsynt ~10 min, episk ~34 min, legendarisk ~1¾ h, mytisk ~3 h, kosmisk ~5 h.
 - **Brainrot-boken**: siluett tills man köpt eller ätit en, med räknare för köpta och uppätna.
 - **Krafter** för pengar: fler socklar (6 → 10), bandtur, fart och stor mun (äta fortare).
 - **Slem** låses upp av storleken eller köps.

@@ -1,7 +1,8 @@
 // Eat a Brainrot 0.2 – rullbandsvärlden: grafik (low poly), styrning, HUD och rutor. Logiken ligger i game.js.
 import * as THREE from 'three';
 import { CREATURES, CR, RARITY, K, MAP, HOUSE, HOUSES, SLOTS, SLOT_START, UPGRADES, upCost, SKINS, HOUSE_COLORS, visR, visPlayer, canEat } from './data.js';
-import { createWorld, step, slotPos, toWorld, inHouse, incomeOf, mulOf, nextGoal, sizeM, slotPrice } from './game.js';
+import { createWorld, step, slotPos, toWorld, inHouse, incomeOf, mulOf, nextGoal, sizeM, slotPrice, receive, giveAway } from './game.js';
+import * as FR from './friends.js';
 import { CREATURE_MODELS, PROP_MODELS, makeChomp } from './models.js';
 import { save, persist, dexAdd, dexCount, unseenDex, skinOpen, curSkin, PRODUCTS, cashFor, incomeBoost, luckBoost, setIncomeSource, dailyReady, claimDaily, dailyValue, DAILY, streakBonus, markStreak } from './save.js';
 import { t, money, lang, setLang, LANGS } from './i18n.js';
@@ -242,6 +243,7 @@ function updateHud() {
   $('#dailyBadge').hidden = !dailyReady();
   $('#streakN').textContent = save.streak.n; $('#btnStreak').hidden = save.streak.n < 2;
   $('#bookBadge').hidden = !unseenDex();
+  $('#frBadge').hidden = !FR.incomingBids().length;
   $('#upBadge').hidden = !Object.keys(UPGRADES).some((k) => upLevel(k) < UPGRADES[k].max && p.money >= upCost(k, upLevel(k)));
   const tip = [t('tut1'), t('tut2'), t('tut3')][save.tut];
   $('#tip').hidden = !tip; if (tip && $('#tip').textContent !== tip) $('#tip').textContent = tip;
@@ -298,6 +300,8 @@ function handleEvents() {
       sync();
     } else if (ev.type === 'pity' && ev.owner === p) { sfx('coin'); toast(t('pity')); sync(); }
     else if (ev.type === 'cant') { sfx('bump'); toast(ev.why === 'full' ? t('full') : ev.why === 'money' ? t('noMoney') : t('tooBig')); }
+    else if (ev.type === 'gift' && ev.owner === p) { sfx('star'); const h = HOUSES[0]; burst(0, 1.2, h.z, 1.2, [0xffe14d, 0xff7ab6, 0x9be24f], 26); if (dexAdd(ev.c.id, 'buy', ev.gold)) setTimeout(() => toast(t('newBrainrot')), 2000); }
+    else if (ev.type === 'gave' && ev.owner === p) { sfx('click'); const [x, z] = slotPos(0, ev.slot); burst(x, 1, z, 1, [0xffffff, 0x9be24f], 14); }
     else if (ev.type === 'arrive' && ev.owner === p) { sfx('click'); const [x, z] = slotPos(0, ev.slot); burst(x, 1, z, 0.6, [0xffffff, HOUSE_COLORS[0]], 8); }
     else if (ev.type === 'collect') {
       sfx('coin'); floater(ev.x, 2.2, ev.z, '+' + money(ev.value));
@@ -404,7 +408,8 @@ function thumb(id) {
     thumbR.s.add(new THREE.HemisphereLight(0xffffff, 0x88aa66, 1.6)); const d = new THREE.DirectionalLight(0xffffff, 1.8); d.position.set(3, 6, 5); thumbR.s.add(d);
   }
   const g = crGeo[id], h = g.userData.height || 1.5, m = new THREE.Mesh(g, LAM); m.rotation.y = 0.55; thumbR.s.add(m);
-  const size = Math.max(2.2, h * 1.1); thumbR.c.position.set(0, h * 0.55 + size * 0.5, size * 2.1); thumbR.c.lookAt(0, h * 0.45, 0);
+  // ramas in efter figurens storlek (höga figurer som Tung Tung blev pyttesmå med ett fast avstånd)
+  const size = Math.max(1.3, Math.hypot(h * 0.5, 1)); thumbR.c.position.set(0, h * 0.5 + size * 0.55, size * 3.6); thumbR.c.lookAt(0, h * 0.5, 0);
   const bg = scene.background; renderer.setRenderTarget(thumbR.rt); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(thumbR.s, thumbR.c);
   renderer.readRenderTargetPixels(thumbR.rt, 0, 0, S, S, thumbR.px); renderer.setRenderTarget(null); thumbR.s.remove(m); scene.background = bg;
   const x = thumbR.cv.getContext('2d'), img = x.createImageData(S, S);
@@ -420,14 +425,17 @@ function card(id) {
 const panelEl = $('#panel');
 $('#pclose').addEventListener('click', closePanel);
 panelEl.addEventListener('click', (e) => { if (e.target === panelEl) closePanel(); });
-function closePanel() { panelEl.hidden = true; sfx('click'); }
+function closePanel() { panelEl.hidden = true; curPanel = ''; sfx('click'); }
+let curPanel = '';
 document.querySelectorAll('[data-panel]').forEach((b) => b.addEventListener('click', () => openPanel(b.dataset.panel)));
 $('#btnStreak').addEventListener('click', () => openPanel('daily'));
 $('.moneybox').addEventListener('click', () => openPanel('shop'));
 function openPanel(name) {
-  sfx('open'); const body = $('#pbody'), title = $('#ptitle'), p = world.player; body.innerHTML = ''; panelEl.hidden = false; body.scrollTop = 0;
+  if (curPanel !== name) sfx('open');
+  const keep = curPanel === name, body = $('#pbody'), title = $('#ptitle'), p = world.player, top = body.scrollTop; body.innerHTML = ''; panelEl.hidden = false; body.scrollTop = 0; curPanel = name;
   input.hold = false; input.x = input.z = 0;
-  if (name === 'book') {
+  if (name === 'friends') { friendsPanel(body, title); if (keep) body.scrollTop = top; else { frSyncT = 8; frSync(true); } }   // öppnad nu: hämta det senaste direkt
+  else if (name === 'book') {
     title.textContent = t('book');
     const grid = document.createElement('div'); grid.className = 'book';
     for (const c of CREATURES) grid.appendChild(card(c.id));
@@ -523,6 +531,144 @@ function ask(title, text, yes) {
 }
 const texts = () => document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
 
+// ================= VÄNNER OCH BYTEN (0.4) =================
+// Rutan «Vänner»: vänkoden, lägg till en kompis, bud till dig (BYT!/Nej), dina bud (Ångra) och vännerna. Ett tryck på
+// en vän visar hens bas: välj vad du vill ha och vad du ger → Skicka bud (eller bara ge → present). Nätet: friends.js.
+let frSel = null, frWant = -1, frGive = -1, frSyncT = 2, frFullT = 0, frDeliverT = 1;
+const baseOf = () => world.player.slots.map((s) => s ? { t: s.t, g: s.g ? 1 : 0 } : null);
+const crName = (x) => CR[x?.t]?.name || '?';
+function frThumb(x, cls = '') {
+  if (!x || !CR[x.t]) return `<div class="pick empty ${cls}"><small>—</small></div>`;
+  return `<div class="pick ${cls}${x.g ? ' isgold' : ''}"><img src="${thumb(x.t)}" alt=""><small>${x.g ? t('gold') + ' ' : ''}${CR[x.t].name}</small><span class="rar" style="color:${RARITY[CR[x.t].rar].col}">${t('rar')[CR[x.t].rar]}</span></div>`;
+}
+function frError(e) { toast(e?.message === 'net' ? t('frNet') : /koden/.test(e?.message || '') ? t('frNoCode') : t('frErr')); sfx('bump'); }
+function frSync(force) {
+  if (!FR.registered()) return;
+  FR.sync(baseOf).then((fresh) => {
+    if (fresh) sfx('star');
+    if (curPanel === 'friends' && (fresh || force) && document.activeElement?.id !== 'frCodeIn') openPanel('friends');
+  });
+}
+// var 30:e s (8 s med rutan öppen); det som kommit i brevlådan går hem till basen en i taget
+function friendsTick(dt) {
+  frSyncT -= dt; if (frSyncT <= 0) { frSyncT = curPanel === 'friends' ? 8 : 30; if (!document.hidden) frSync(curPanel === 'friends'); }
+  frFullT -= dt; frDeliverT -= dt;
+  const it = FR.peekQueue(); if (!it || frDeliverT > 0) return;
+  frDeliverT = 1.2;
+  const r = receive(world, world.player, it.t, it.g); handleEvents();   // step() nollställer händelserna, så läs dem nu
+  if (r === 'full') { if (frFullT <= 0) { frFullT = 60; toast(t('frFull', { n: FR.queueLen() })); } return; }
+  FR.doneQueue();
+  if (r === 'ok') toast(it.varfor === 'tillbaka' ? t('frReturned', { name: crName(it) }) : t('frGot', { name: crName(it), who: it.namn || '?' }));
+  sync();
+}
+function friendsPanel(body, title) {
+  const p = world.player;
+  title.textContent = t('friends');
+  const btn = (txt, cls, fn) => { const b = document.createElement('button'); b.className = 'goo small ' + cls; b.textContent = txt; b.addEventListener('click', fn); return b; };
+  if (!FR.registered()) {
+    body.insertAdjacentHTML('beforeend', `<p class="hint big">${t('frIntro')}</p><div class="frme"><small>${t('frYouAre')}</small><b>${FR.myName()}</b></div>`);
+    const row = document.createElement('div'); row.className = 'frbtns';
+    row.append(btn(t('frReroll'), 'alt', () => { save.net.namn = FR.randomName(); persist(); sfx('click'); openPanel('friends'); }),
+      btn(t('frStart'), 'gold', async (e) => { e.target.disabled = true; try { await FR.register(); sfx('win'); if (canAsk()) askOnce(); frSync(true); openPanel('friends'); } catch (err) { e.target.disabled = false; frError(err); } }));
+    body.appendChild(row); return;
+  }
+  // en vän vald: välj byte
+  const f = frSel && FR.net.vanner.find((v) => v.kod === frSel);
+  if (f) {
+    title.textContent = f.namn;
+    body.insertAdjacentHTML('beforeend', `<h4>${t('frPickWant')}</h4>`);
+    const g1 = document.createElement('div'); g1.className = 'picks';
+    const theirs = f.bas.map((x, i) => [x, i]).filter(([x]) => x && CR[x.t]);
+    if (!theirs.length) g1.innerHTML = `<p class="hint">${t('frEmptyBase')}</p>`;
+    for (const [x, i] of theirs) { const d = document.createElement('div'); d.innerHTML = frThumb(x, frWant === i ? 'sel' : ''); const el = d.firstChild; el.addEventListener('click', () => { frWant = frWant === i ? -1 : i; sfx('click'); openPanel('friends'); }); g1.appendChild(el); }
+    body.appendChild(g1);
+    body.insertAdjacentHTML('beforeend', `<h4>${t('frPickGive')}</h4>`);
+    const g2 = document.createElement('div'); g2.className = 'picks';
+    const mine = p.slots.map((s, i) => [s, i]).filter(([s]) => s && !s.walk);
+    if (!mine.length) g2.innerHTML = `<p class="hint">${t('frEmptyBase')}</p>`;
+    for (const [s, i] of mine) { const d = document.createElement('div'); d.innerHTML = frThumb(s, frGive === i ? 'sel' : ''); const el = d.firstChild; el.addEventListener('click', () => { frGive = frGive === i ? -1 : i; sfx('click'); openPanel('friends'); }); g2.appendChild(el); }
+    body.appendChild(g2);
+    const row = document.createElement('div'); row.className = 'frbtns';
+    row.append(btn(t('frBack'), 'alt', () => { frSel = null; sfx('click'); openPanel('friends'); }));
+    const want = frWant >= 0 ? f.bas[frWant] : null, give = frGive >= 0 ? p.slots[frGive] : null;
+    if (give && !give.walk) {
+      row.append(btn(want ? t('frSend') : t('frGift'), 'gold', async (e) => {
+        e.target.disabled = true;
+        const ge = { t: give.t, g: give.g ? 1 : 0 };
+        try {
+          const r = await FR.sendBid(f.kod, ge, want ? { t: want.t, g: want.g ? 1 : 0 } : null, crName(ge), want ? crName(want) : '');
+          if (p.slots[frGive] === give) { giveAway(world, p, frGive); handleEvents(); }
+          sfx('win'); toast(t(r.present ? 'frGiftSent' : 'frSent', { name: f.namn })); frSel = null; frWant = frGive = -1;
+          if (canAsk()) askOnce();
+          sync(); frSync(true); openPanel('friends');
+        } catch (err) { e.target.disabled = false; frError(err); }
+      }));
+    }
+    body.appendChild(row);
+    body.insertAdjacentHTML('beforeend', `<p class="hint">${t('frHint')}</p>`);
+    const rm = btn(t('frRemove'), 'alt tiny', async () => { try { await FR.removeFriend(f.kod); frSel = null; frSync(true); openPanel('friends'); } catch (err) { frError(err); } });
+    body.appendChild(rm);
+    return;
+  }
+  frSel = null;
+  // min kod + lägg till
+  const me = document.createElement('div'); me.className = 'frme';
+  me.innerHTML = `<small>${t('frCode')} · ${FR.myName()}</small><b class="code">${FR.myCode()}</b>`;
+  me.appendChild(btn(t('frShare'), 'alt', async () => {
+    const text = t('frShareText', { code: FR.myCode() });
+    try { if (navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(FR.myCode()); toast(t('frCopied')); } } catch { /* avbrutet */ }
+  }));
+  body.appendChild(me);
+  const add = document.createElement('div'); add.className = 'fradd';
+  add.innerHTML = `<input id="frCodeIn" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${t('frAddPh')}">`;
+  add.appendChild(btn(t('frAdd'), 'gold', async (e) => {
+    const v = $('#frCodeIn').value; if (v.replace(/[^A-Za-z0-9]/g, '').length < 6) { sfx('bump'); return; }
+    e.target.disabled = true;
+    try { const r = await FR.addFriend(v); sfx('win'); toast(t('frAdded', { name: r.van.namn })); if (canAsk()) askOnce(); frSync(true); }
+    catch (err) { frError(err); } finally { e.target.disabled = false; }
+  }));
+  body.appendChild(add);
+  // bud till mig
+  const inc = FR.incomingBids();
+  if (inc.length) body.insertAdjacentHTML('beforeend', `<h4>${t('frIn')}</h4>`);
+  for (const b of inc) {
+    const row = document.createElement('div'); row.className = 'bid';
+    const slot = p.slots.findIndex((s) => s && !s.walk && s.t === b.vill?.t && (s.g ? 1 : 0) === (b.vill?.g ? 1 : 0));
+    row.innerHTML = `<b>${t('frOffer', { name: b.franNamn })}</b><div class="swap">${frThumb(b.ge)}<span class="arr">⇄</span>${frThumb(b.vill)}</div><div class="lbls"><small>${t('frYouGet')}</small><small>${t('frYouGive')}</small></div>` +
+      (slot < 0 ? `<p class="hint">${t('frMissing', { name: crName(b.vill) })}</p>` : '');
+    const r2 = document.createElement('div'); r2.className = 'frbtns';
+    r2.append(btn(t('frNo'), 'alt', async (e) => { e.target.disabled = true; try { await FR.answerBid(b.id, false); sfx('click'); frSync(true); } catch (err) { frError(err); } }));
+    if (slot >= 0) r2.append(btn(t('frYes'), 'gold', async (e) => {
+      e.target.disabled = true;
+      const i = p.slots.findIndex((s) => s && !s.walk && s.t === b.vill.t && (s.g ? 1 : 0) === (b.vill.g ? 1 : 0));
+      if (i < 0) { frError(); return; }
+      try { await FR.answerBid(b.id, true); giveAway(world, p, i); handleEvents(); sfx('win'); toast(t('frDone', { name: crName(b.ge) })); sync(); frSync(true); }
+      catch (err) { e.target.disabled = false; frError(err); }
+    }));
+    row.appendChild(r2); body.appendChild(row);
+  }
+  // mina bud
+  const out = FR.outgoingBids();
+  if (out.length) body.insertAdjacentHTML('beforeend', `<h4>${t('frOut')}</h4>`);
+  for (const b of out) {
+    const row = document.createElement('div'); row.className = 'bid mine';
+    row.innerHTML = `<b>${t('frWaiting', { name: b.tillNamn })}</b><div class="swap">${frThumb(b.ge)}<span class="arr">⇄</span>${frThumb(b.vill)}</div><div class="lbls"><small>${t('frYouGive')}</small><small>${t('frYouGet')}</small></div>`;
+    const r2 = document.createElement('div'); r2.className = 'frbtns';
+    r2.append(btn(t('frUndo'), 'alt', async (e) => { e.target.disabled = true; try { await FR.cancelBid(b.id); sfx('click'); frSync(true); } catch (err) { frError(err); } }));
+    row.appendChild(r2); body.appendChild(row);
+  }
+  // vännerna
+  body.insertAdjacentHTML('beforeend', `<h4>${t('frList')}</h4>`);
+  if (!FR.net.vanner.length) body.insertAdjacentHTML('beforeend', `<p class="hint">${FR.net.online || !FR.net.err ? t('frNone') : t('frNet')}</p>`);
+  for (const v of FR.net.vanner) {
+    const row = document.createElement('div'); row.className = 'row friend';
+    const n = v.bas.filter((x) => x && CR[x.t]).length;
+    row.innerHTML = `<div class="ri"><i class="dot${v.inne ? ' on' : ''}"></i></div><div class="rt"><b>${v.namn}</b><small>${v.inne ? t('frOnline') + ' · ' : ''}${t('frCount', { n })}</small></div>`;
+    row.appendChild(btn(t('frTrade'), 'gold', () => { frSel = v.kod; frWant = frGive = -1; sfx('click'); openPanel('friends'); }));
+    body.appendChild(row);
+  }
+}
+
 // ================= GÅ OCH ÄT =================
 // En knapp som syns när det finns något i basen man kan äta: slemmet går själv hem till sockeln (in genom ingången),
 // sedan håller man ÄT. Styr man själv slutar autopiloten.
@@ -559,6 +705,7 @@ function frame(now) {
   updateAction(); updateLabels(); updateGo();
   if (toastT > 0) { toastT -= rdt; if (toastT <= 0) $('#toast').classList.remove('on'); }
   syncT -= rdt; if (syncT <= 0) { syncT = 4; sync(); }
+  friendsTick(rdt);
   renderer.render(scene, camera);
 }
 // test: ?bot – en enkel bot köper, går hem, hämtar och äter (för skärmbilder)
@@ -601,4 +748,4 @@ addEventListener('pagehide', sync);
 camX = world.player.x; camZ = world.player.z;
 requestAnimationFrame(frame);
 (document.fonts?.ready || Promise.resolve()).then(() => setTimeout(() => $('#boot').classList.add('gone'), 400));
-window.__eab = { get world() { return world; }, save, openPanel, sync, setSpeed: (s) => { speed = s; } };
+window.__eab = { get world() { return world; }, save, openPanel, sync, FR, setSpeed: (s) => { speed = s; } };

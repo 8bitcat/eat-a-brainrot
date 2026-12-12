@@ -1,5 +1,5 @@
 // Spelets data utan grafik. Delas av game.js (logik, körs även i node) och main.js.
-// Alla brainrots är egna påhitt – inga figurer från memen eller andra spel.
+// Brainrots: de kända memefigurerna (ingen upphovsrätt, Carl 2026-12-12) och våra egna påhitt. Inget från andra spel.
 
 // Sällsynthet: vikt på rullbandet och färg på skylten
 export const RARITY = {
@@ -11,32 +11,45 @@ export const RARITY = {
   cosmic:    { w: 0.00005, col: '#3affd8' },
 };
 
-// 42 brainrots i storleksordning (0.3: Carl «gör många många fler brainrot»). Storlek, inkomst och pris räknas fram
-// ur platsen i listan, så att stegen blir jämna:
-//   r = 0,26 × 1,075^i (m, radie – avgör vem som kan äta vem; startslemmet kan äta de 8 första)
-//   inc = 1,42^i ($/s i basen)    price = inc × 25 s × 1,15^i (tomaten tjänar in sig på 25 s, planeten på ~4 h)
+// 69 brainrots i storleks- och sällsynthetsordning, de mest kända memesen högst upp (Carl: «lägg dem i sällsynt ordning»): de riktiga brainrot-memen (0.4, Carl: «brainrot är allas») och våra egna (0.3).
+// Storlek, inkomst och pris räknas fram ur platsen i listan, så att stegen blir jämna. Exponenten skalas med
+// K_STEG = 41/68 så att den största är lika stor, dyr och långt bort som när listan var 42 lång:
+//   r = 0,26 × 1,075^(i·K_STEG) (m, radie – avgör vem som kan äta vem)
+//   inc = 1,42^(i·K_STEG) ($/s i basen)    price = inc × 25 s × 1,15^(i·K_STEG)
 const LIST = [
-  ['tomato', 'Pomodorino Pulcino', 'common'], ['toast', 'Toastolino Frogetti', 'common'], ['bubble', 'Bolla Pesciolina', 'common'],
-  ['snail', 'Sneakerino Lumacone', 'common'], ['sock', 'Calzino Canguro', 'common'], ['cup', 'Cappuccino Ragnetto', 'common'],
-  ['bulb', 'Lampadina Lucciola', 'common'], ['slipper', 'Ciabatta Coccinella', 'common'], ['banana', 'Bananello Pinguino', 'common'],
+  ['tim', 'Tim Cheese', 'common'], ['tomato', 'Pomodorino Pulcino', 'common'], ['trippi', 'Trippi Troppi', 'common'],
+  ['toast', 'Toastolino Frogetti', 'common'], ['bubble', 'Bolla Pesciolina', 'common'], ['blueberry', 'Blueberrinni Octopussini', 'common'],
+  ['snail', 'Sneakerino Lumacone', 'common'], ['sock', 'Calzino Canguro', 'common'], ['burbaloni', 'Burbaloni Luliloli', 'common'],
+  ['cup', 'Cappuccino Ragnetto', 'common'], ['bulb', 'Lampadina Lucciola', 'common'], ['bananita', 'Bananita Dolfinita', 'common'],
+  ['slipper', 'Ciabatta Coccinella', 'common'], ['spijuniro', 'Spijuniro Golubiro', 'common'], ['banana', 'Bananello Pinguino', 'common'],
   ['sponge', 'Spugnetto Granchio', 'common'],
-  ['cone', 'Conetto Coniglio', 'rare'], ['brocco', 'Brocco Bombastico', 'rare'], ['clock', 'Sveglino Criceto', 'rare'],
-  ['drum', 'Tamburino Tok-Tok', 'rare'], ['pizza', 'Pizzone Pipistrello', 'rare'], ['umbrella', 'Ombrello Fenicottero', 'rare'],
-  ['teapot', 'Teiera Riccetta', 'rare'], ['donut', 'Ciambella Castoro', 'rare'], ['backpack', 'Zainetto Koala', 'rare'],
-  ['giraffe', 'Gelatino Giraffino', 'epic'], ['guitar', 'Chitarrina Volpina', 'epic'], ['scooter', 'Monopattino Maialino', 'epic'],
-  ['lion', 'Lavatrice Leoncino', 'epic'], ['bin', 'Bidone Procione', 'epic'], ['board', 'Lavagnetta Lama', 'epic'],
-  ['vacuum', 'Aspirino Formichiere', 'epic'], ['pillow', 'Cuscino Panda', 'epic'],
-  ['cactus', 'Cactusso Camaleonte', 'legendary'], ['trombone', 'Trombone Tucano', 'legendary'], ['sofa', 'Divano Dinosauro', 'legendary'],
-  ['cart', 'Carrellone Rinoceronte', 'legendary'], ['jar', 'Barattolo Medusina', 'legendary'], ['wardrobe', 'Armadione Orsone', 'legendary'],
-  ['fridge', 'Frigorifero Gorilla', 'mythic'], ['balloon', 'Mongolfiera Gattona', 'mythic'], ['bus', 'Autobus Balena', 'mythic'],
-  ['tractor', 'Trattorone Toro', 'mythic'], ['lighthouse', 'Faro Fenicione', 'mythic'],
+  ['boneca', 'Boneca Ambalabu', 'rare'], ['cone', 'Conetto Coniglio', 'rare'], ['svinino', 'Svinino Bombondino', 'rare'],
+  ['brocco', 'Brocco Bombastico', 'rare'], ['clock', 'Sveglino Criceto', 'rare'], ['chimpanzini', 'Chimpanzini Bananini', 'rare'],
+  ['drum', 'Tamburino Tok-Tok', 'rare'], ['pizza', 'Pizzone Pipistrello', 'rare'], ['assassino', 'Cappuccino Assassino', 'rare'],
+  ['umbrella', 'Ombrello Fenicottero', 'rare'], ['ballerina', 'Ballerina Cappuccina', 'rare'], ['teapot', 'Teiera Riccetta', 'rare'],
+  ['tata', 'Ta Ta Ta Ta Sahur', 'rare'], ['donut', 'Ciambella Castoro', 'rare'], ['backpack', 'Zainetto Koala', 'rare'],
+  ['trulimero', 'Trulimero Trulicina', 'epic'], ['giraffe', 'Gelatino Giraffino', 'epic'], ['guitar', 'Chitarrina Volpina', 'epic'],
+  ['bobritto', 'Bobritto Bandito', 'epic'], ['scooter', 'Monopattino Maialino', 'epic'], ['patapim', 'Brr Brr Patapim', 'epic'],
+  ['lion', 'Lavatrice Leoncino', 'epic'], ['glorbo', 'Glorbo Fruttodrillo', 'epic'], ['bin', 'Bidone Procione', 'epic'],
+  ['orangutini', 'Orangutini Ananassini', 'epic'], ['board', 'Lavagnetta Lama', 'epic'], ['vacuum', 'Aspirino Formichiere', 'epic'],
+  ['cacto', 'Il Cacto Hipopotamo', 'epic'], ['pillow', 'Cuscino Panda', 'epic'],
+  ['lirili', 'Lirilì Larilà', 'legendary'], ['cactus', 'Cactusso Camaleonte', 'legendary'], ['trombone', 'Trombone Tucano', 'legendary'],
+  ['cocofanto', 'Cocofanto Elefanto', 'legendary'], ['sofa', 'Divano Dinosauro', 'legendary'], ['cart', 'Carrellone Rinoceronte', 'legendary'],
+  ['bicus', 'Brri Brri Bicus Dicus Bombicus', 'legendary'], ['jar', 'Barattolo Medusina', 'legendary'], ['gusini', 'Bombombini Gusini', 'legendary'],
+  ['wardrobe', 'Armadione Orsone', 'legendary'],
+  ['fridge', 'Frigorifero Gorilla', 'mythic'], ['balloon', 'Mongolfiera Gattona', 'mythic'], ['frigo', 'Frigo Camelo', 'mythic'],
+  ['bus', 'Autobus Balena', 'mythic'], ['tractor', 'Trattorone Toro', 'mythic'], ['tungtung', 'Tung Tung Tung Sahur', 'mythic'],
+  ['lighthouse', 'Faro Fenicione', 'mythic'],
   ['tower', 'Torre Tartaruga', 'cosmic'], ['volcano', 'Vulcano Polpo', 'cosmic'], ['castle', 'Castellone Drago', 'cosmic'],
-  ['planet', 'Pianeta Mantarossa', 'cosmic'],
+  ['tralalero', 'Tralalero Tralala', 'cosmic'], ['bombardiro', 'Bombardiro Crocodilo', 'cosmic'], ['planet', 'Pianeta Mantarossa', 'cosmic'],
+  ['vaca', 'La Vaca Saturno Saturnita', 'cosmic'],
 ];
+const K_STEG = 41 / 68;
 const nice = (v) => { if (v < 10) return Math.max(1, Math.round(v)); const e = Math.pow(10, Math.floor(Math.log10(v)) - 1); return Math.round(v / e) * e; };
+let lastInc = 0;   // varje steg ska tjäna minst $1/s mer än förra, annars blir de minsta likadana
 export const CREATURES = LIST.map(([id, name, rar], i) => {
-  const inc = nice(Math.pow(1.42, i));
-  return { id, name, rar, idx: i, r: +(0.26 * Math.pow(1.075, i)).toFixed(3), inc, price: nice(inc * 25 * Math.pow(1.15, i)) };
+  const e = i * K_STEG, inc = lastInc = Math.max(nice(Math.pow(1.42, e)), lastInc + 1);
+  return { id, name, rar, idx: i, r: +(0.26 * Math.pow(1.075, e)).toFixed(3), inc, price: nice(inc * 25 * Math.pow(1.15, e)) };
 });
 export const CR = Object.fromEntries(CREATURES.map((c) => [c.id, c]));
 export const GOLD = { chance: 0.05, mul: 3 };        // gyllene: 3× pris och inkomst, och växer mer när man äter den

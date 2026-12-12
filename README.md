@@ -17,7 +17,7 @@ Styrning: dra var som helst (eller WASD/piltangenter), knappen nere till höger 
 |---|---|
 | `js/game.js` | Logiken utan grafik (bandet, köp, inkomst, äta, rivaler). Körs också i node. |
 | `js/data.js` | Brainrots, priser, kartan, husen, socklarna, krafter, slem. |
-| `js/models.js` | Modeller i kod (low poly, sammanslagna), Chomp och föremålen. `models-more-1/2/3.js` har resten av de 42 brainrotsen, `builder.js` byggklassen. |
+| `js/models.js` | Modeller i kod (low poly, sammanslagna), Chomp och föremålen. `models-more-1/2/3.js` har våra egna brainrots, `models-meme-1/2/3.js` memefigurerna, `builder.js` byggklassen. |
 | `js/main.js` | Grafik, kamera, styrning, HUD, etiketter, rutor. |
 | `js/save.js` | Sparfil `eatabrainrot.save2`, boken, dagens gåva, streak, köp. |
 | `js/shop.js`, `js/notify.js` | Köp i appen (StoreKit via @capgo/native-purchases) och lokala notiser. |

@@ -1,0 +1,22 @@
+# Eat a Brainrot – servern: vänner, byten av brainrots (bud med pant) och push. Kontraktet: API.md.
+# Driftsätt: bash tools/server-deploy.sh  (första gången med --secrets).
+# Hemligheter: APNS_KEY = Apples .p8 (teamnyckeln LSUKCX663J), TEST_NYCKEL = nyckeln för /test/stada.
+name = "eatabrainrot"
+main = "src/index.js"
+compatibility_date = "2026-09-01"
+workers_dev = true
+routes = [{ pattern = "eatabrainrot.8bitcat.io", custom_domain = true }]
+
+[vars]
+TEAM_ID = "GYTVJ3CTBJ"
+TOPIC = "io.eightbitcat.eatabrainrot"
+APNS_KEY_ID = "LSUKCX663J"
+
+# Hub: EN Durable Object för spelare, vänner, baser, bud, brevlådor och push-token (SQLite).
+[[durable_objects.bindings]]
+name = "HUB"
+class_name = "Hub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Hub"]

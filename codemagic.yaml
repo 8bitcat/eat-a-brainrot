@@ -24,7 +24,7 @@ workflows:
         script: cd app && npm ci
       - name: Spelet in i appen
         script: cd app && node build.mjs && npx cap sync ios
-      - name: Signering (profil och certifikat hämtas eller skapas via API)
+      - name: Signering (profil med push och certifikat hämtas eller skapas via API)
         script: |
           keychain initialize
           app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create --certificate-key=@env:CERTIFICATE_PRIVATE_KEY

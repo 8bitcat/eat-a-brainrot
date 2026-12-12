@@ -71,6 +71,10 @@ function spawnBelt(w, z = MAP.beltZ0) {
     if (canEat(w.player.r, c) && c.price <= money) v *= 1.5;
     return v;
   });
+  // finns inget på bandet som spelaren har råd med nu, kommer nästa ur det hen har råd med (69 brainrots gjorde
+  // starten seg: första köpet dröjde 2 min)
+  const cash = w.player.money;
+  if (!w.belt.some((it) => it.price <= cash) && CREATURES[0].price <= cash) CREATURES.forEach((c, i) => { if (c.price > cash) ws[i] = 0; });
   const sum = ws.reduce((a, b) => a + b, 0); let x = w.R() * sum, k = 0; while (k < ws.length - 1 && x > ws[k]) { x -= ws[k]; k++; }
   const c = CREATURES[k], gold = w.R() < GOLD.chance;
   const it = { id: w.nextId++, c, gold, x: (w.R() - 0.5) * 1.2, z, price: c.price * (gold ? GOLD.mul : 1), inc: c.inc * (gold ? GOLD.mul : 1), phase: w.R() * 10 };
@@ -96,6 +100,22 @@ export function sell(w, o, i) {
   const v = Math.round(slotPrice(s) * K.SELL + s.acc); o.money += v; o.slots[i] = null;
   w.events.push({ type: 'sell', owner: o, slot: i, value: v });
   return v;
+}
+// byten med vänner (0.4): en brainrot från en vän kommer in över bandet bredvid huset och går hem till en ledig sockel
+export function receive(w, o, t, g) {
+  const c = CR[t]; if (!c) return 'unknown';
+  const i = freeSlot(o); if (i < 0) return 'full';
+  o.slots[i] = { t, g: g ? 1 : 0, acc: 0, walk: true };
+  w.walkers.push({ id: w.nextId++, c, gold: !!g, x: 0, z: HOUSES[o.house].z, owner: o, slot: i, dir: 0, phase: 0 });
+  w.events.push({ type: 'gift', owner: o, c, gold: !!g, slot: i });
+  return 'ok';
+}
+// en brainrot lämnar basen (pant i ett bud, eller ett ja på ett bud); det som låg på sockeln följer med
+export function giveAway(w, o, i) {
+  const s = o.slots[i]; if (!s || s.walk) return null;
+  o.money += s.acc; o.slots[i] = null;
+  w.events.push({ type: 'gave', owner: o, slot: i, c: CR[s.t] });
+  return { t: s.t, g: s.g };
 }
 function eat(w, o, i) {
   const s = o.slots[i], c = CR[s.t];
