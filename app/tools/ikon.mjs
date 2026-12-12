@@ -38,7 +38,7 @@ const g = new THREE.Group(); sc.add(g);
 const ch = makeChomp(0x9be24f); ch.rotation.y = ${VINKEL}; ch.userData.mouth.scale.set(1.25, 1.9, 1.2); g.add(ch);
 for (const p of ch.userData.pupils) p.position.y += 0.05;
 const geo = CREATURE_MODELS['${BYTE}'](), mat = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });
-const by = new THREE.Mesh(geo, mat); by.scale.setScalar(0.62); by.position.set(1.15, 0.5, 1.3); by.rotation.set(0.1, -0.4, 0.3); g.add(by);
+const by = new THREE.Mesh(geo, mat); by.scale.setScalar(0.95); by.position.set(1.5, 0.3, 1.4); by.rotation.set(0.08, -0.4, 0.22); g.add(by);
 const sm = new THREE.MeshLambertMaterial({ color: 0xffe14d, flatShading: true });
 for (const [x, y, z, s] of [[1.6, 1.4, 1.1, 0.09], [1.35, 0.35, 1.5, 0.07], [1.75, 0.9, 0.9, 0.06]]) { const k = new THREE.Mesh(new THREE.IcosahedronGeometry(s, 0), sm); k.position.set(x, y, z); g.add(k); }
 const box = new THREE.Box3().setFromObject(g), mid = box.getCenter(new THREE.Vector3()), stor = box.getSize(new THREE.Vector3()).length();
@@ -47,7 +47,7 @@ const d = stor * 2.2;
 cam.position.set(mid.x + 0.6, mid.y + stor * 0.22, mid.z + d);
 cam.lookAt(mid); cam.updateMatrixWorld();
 const ram = () => { let x0 = 1, x1 = -1, y0 = 1, y1 = -1; for (let i = 0; i < 8; i++) { const p = new THREE.Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).project(cam); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); } return { x0, x1, y0, y1 }; };
-let b = ram(); cam.zoom = 1.55 / Math.max(b.x1 - b.x0, b.y1 - b.y0); cam.updateProjectionMatrix();
+let b = ram(); cam.zoom = 1.85 / Math.max(b.x1 - b.x0, b.y1 - b.y0); cam.updateProjectionMatrix();
 b = ram(); cam.setViewOffset(1024, 1024, ((b.x0 + b.x1) / 2) * 512, (-(b.y0 + b.y1) / 2 + 0.02) * 512, 1024, 1024);
 r.render(sc, cam);
 window.klar = true;
