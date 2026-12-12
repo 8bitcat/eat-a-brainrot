@@ -1,4 +1,4 @@
-// Alla modeller byggs i kod av enkla former. Varje brainrot/sak blir EN sammanslagen geometri med vertexfärger,
+// Alla modeller byggs i kod av enkla former i low poly (få sidor, platt skuggning: MeshLambertMaterial flatShading). Varje brainrot/sak blir EN sammanslagen geometri med vertexfärger,
 // normaliserad så att fotavtrycket har radie 1 och står på y = 0 med ansiktet mot +z. main.js ritar dem instansierat.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -18,10 +18,10 @@ class B {
     this.parts.push(g); return this;
   }
   box(w, h, d, c, p, r) { return this.add(new THREE.BoxGeometry(w, h, d), c, p, r); }
-  sph(rad, c, p, s, r) { return this.add(new THREE.SphereGeometry(rad, 14, 10), c, p, r, s); }
-  cyl(rt, rb, h, c, p, r, seg = 14, s, order) { return this.add(new THREE.CylinderGeometry(rt, rb, h, seg), c, p, r, s, order); }
-  cone(rad, h, c, p, r, seg = 12, s) { return this.add(new THREE.ConeGeometry(rad, h, seg), c, p, r, s); }
-  tor(rad, tube, c, p, r, s) { return this.add(new THREE.TorusGeometry(rad, tube, 8, 20), c, p, r, s); }
+  sph(rad, c, p, s, r) { return this.add(new THREE.IcosahedronGeometry(rad, rad > 0.12 ? 1 : 0), c, p, r, s); }   // low poly
+  cyl(rt, rb, h, c, p, r, seg = 7, s, order) { return this.add(new THREE.CylinderGeometry(rt, rb, h, seg), c, p, r, s, order); }
+  cone(rad, h, c, p, r, seg = 6, s) { return this.add(new THREE.ConeGeometry(rad, h, seg), c, p, r, s); }
+  tor(rad, tube, c, p, r, s) { return this.add(new THREE.TorusGeometry(rad, tube, 4, 10), c, p, r, s); }
   // öga som tittar framåt (+z): vitt + pupill + glans
   eye(x, y, z, s, look = 1) {
     this.sph(s, 0xffffff, [x, y, z]);
@@ -239,23 +239,23 @@ export const PROP_MODELS = {
 // En grupp (inte sammanslagen) så att munnen kan öppnas och kroppen kan dallra. Radie 1, står på y = 0.
 export function makeChomp(color, gradient) {
   const g = new THREE.Group();
-  const mat = new THREE.MeshToonMaterial({ color, gradientMap: gradient });
-  const body = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 18), mat); body.scale.set(1, 0.86, 1); body.position.y = 0.86; g.add(body);
-  const puddle = new THREE.Mesh(new THREE.CylinderGeometry(1.08, 1.12, 0.12, 24), mat); puddle.position.y = 0.06; g.add(puddle);
-  for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 + 0.4, d = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), mat); d.position.set(Math.sin(a) * 1.08, 0.12, Math.cos(a) * 1.08); g.add(d); }
+  const mat = new THREE.MeshLambertMaterial({ color, flatShading: true });
+  const body = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 2), mat); body.scale.set(1, 0.86, 1); body.position.y = 0.86; g.add(body);
+  const puddle = new THREE.Mesh(new THREE.CylinderGeometry(1.08, 1.12, 0.12, 9), mat); puddle.position.y = 0.06; g.add(puddle);
+  for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 + 0.4, d = new THREE.Mesh(new THREE.IcosahedronGeometry(0.16, 0), mat); d.position.set(Math.sin(a) * 1.08, 0.12, Math.cos(a) * 1.08); g.add(d); }
   const mouth = new THREE.Group(); mouth.position.set(0, 0.78, 0.74); g.add(mouth);
-  const dark = new THREE.MeshToonMaterial({ color: 0x2b1240, gradientMap: gradient });
-  const hole = new THREE.Mesh(new THREE.SphereGeometry(0.56, 20, 12), dark); hole.scale.set(1, 0.62, 0.42); mouth.add(hole);
-  const tongue = new THREE.Mesh(new THREE.SphereGeometry(0.3, 14, 10), new THREE.MeshToonMaterial({ color: 0xff6a9a, gradientMap: gradient })); tongue.scale.set(1, 0.4, 0.8); tongue.position.set(0, -0.18, 0.1); mouth.add(tongue);
-  const toothM = new THREE.MeshToonMaterial({ color: 0xffffff, gradientMap: gradient });
+  const dark = new THREE.MeshLambertMaterial({ color: 0x2b1240, flatShading: true });
+  const hole = new THREE.Mesh(new THREE.IcosahedronGeometry(0.56, 1), dark); hole.scale.set(1, 0.62, 0.42); mouth.add(hole);
+  const tongue = new THREE.Mesh(new THREE.IcosahedronGeometry(0.3, 1), new THREE.MeshLambertMaterial({ color: 0xff6a9a, flatShading: true })); tongue.scale.set(1, 0.4, 0.8); tongue.position.set(0, -0.18, 0.1); mouth.add(tongue);
+  const toothM = new THREE.MeshLambertMaterial({ color: 0xffffff, flatShading: true });
   for (const x of [-0.18, 0.18]) { const t = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.16, 0.08), toothM); t.position.set(x, 0.27, 0.18); mouth.add(t); }
   const eyes = new THREE.Group(); g.add(eyes);
-  const white = new THREE.MeshToonMaterial({ color: 0xffffff, gradientMap: gradient }), pupilM = new THREE.MeshBasicMaterial({ color: 0x1a1020 });
+  const white = new THREE.MeshLambertMaterial({ color: 0xffffff, flatShading: true }), pupilM = new THREE.MeshBasicMaterial({ color: 0x1a1020 });
   const pupils = [];
   for (const x of [-0.34, 0.34]) {
-    const e = new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 12), white); e.position.set(x, 1.55, 0.38); eyes.add(e);
-    const p = new THREE.Mesh(new THREE.SphereGeometry(0.15, 12, 10), pupilM); p.position.set(x, 1.6, 0.64); eyes.add(p); pupils.push(p);
-    const s = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffffff })); s.position.set(x + 0.06, 1.68, 0.76); eyes.add(s);
+    const e = new THREE.Mesh(new THREE.IcosahedronGeometry(0.3, 1), white); e.position.set(x, 1.55, 0.38); eyes.add(e);
+    const p = new THREE.Mesh(new THREE.IcosahedronGeometry(0.15, 1), pupilM); p.position.set(x, 1.6, 0.64); eyes.add(p); pupils.push(p);
+    const s = new THREE.Mesh(new THREE.IcosahedronGeometry(0.05, 0), new THREE.MeshBasicMaterial({ color: 0xffffff })); s.position.set(x + 0.06, 1.68, 0.76); eyes.add(s);
   }
   g.userData = { body, mouth, eyes, pupils, mat };
   return g;

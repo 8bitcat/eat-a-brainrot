@@ -1,34 +1,49 @@
-# Eat a Brainrot – speldesign (utkast 1, 2026-12-12)
+# Eat a Brainrot – speldesign (utkast 2, 2026-12-12)
 
-Carl 2026-12-12: «börja bygg spelet» efter att namnet tagits i App Store (Apple ID 6846432826).
-Eget spel i genren «väx genom att äta» (som .io-spelen). Inga figurer från Italian brainrot-memen eller
-Steal a Brainrot – alla brainrots här är egna påhitt med egna pseudoitalienska namn.
+Carl 2026-12-12: «Low poly grafik / Rullband i mitten / Så håller man inne för att äta brainroots / Man ska ha ett
+eget hus … man kan inte äta vad som är större och man blir större desto bättre brainrot man äter / Det ska vara som
+steal a brainrot / Men man äter brainrots … köpa den till sin base … man får pengar från sina brainrots i basen».
+
+Spelmekaniken liknar «Steal a Brainrot» (rullband, bas, inkomst), men namn, figurer och utseende är våra egna. Alla
+brainrots är egna påhitt med egna pseudoitalienska namn och byggs i kod som low poly.
 
 ## Kärnan
-- Man är **Chomp**, ett hungrigt slem med en stor mun. Styr med tummen (dra var som helst) eller WASD/piltangenter.
-- Allt som är **mindre än man själv** kan ätas: brainrots och sakerna i världen (bänkar, glasskiosker, träd, bilar).
-  Man växer, kameran zoomar ut, och nästa storlek av saker blir mat.
-- **Större brainrots** knuffar en (man tappar lite massa). Vissa små flyr när man kommer nära.
-- **Rivaler**: andra slem (bottar nu, kompisar senare) äter samma mat. Är de mindre kan man äta dem, är de större
-  kan de äta en (man kommer tillbaka på 60 % storlek efter 2 s).
-- **RAP (rapen)**: knapp med nedkylning – ett kort ryck framåt, fångar flyende brainrots.
-- En runda är 90–150 s. Vid slutet: placering efter storlek, mynt, nya brainrots i samlingen.
+- **Rullbandet** går genom mitten av kartan (portal i båda ändar). Det bär brainrots med namn, sällsynthet, pris och
+  $/s ovanför sig. Ställ dig vid kanten och tryck **KÖP**, så går brainroten hem till din bas.
+- **Basen** är ditt hus (6 hus, ett är ditt och fem är rivalers, bottar nu och kompisar senare). Brainrots på
+  socklarna tjänar pengar hela tiden. Pengarna samlas på sockeln och plockas upp när du går förbi.
+- **Äta**: inne i ditt hus HÅLLER du **ÄT** vid en brainrot som är mindre än du (en ring fylls). Du växer, och den
+  sockelns pengar följer med. Är den för stor står det FÖR STOR och vilken storlek som krävs.
+- **Att växa lönar sig två gånger**: alla brainrots i basen tjänar mer (×(r/0,5)^0,5), och du kan äta större och
+  sällsyntare brainrots. Det som är mycket mindre än du ger mindre tillväxt, så man måste äta större för att växa.
+- **SÄLJ** ger halva priset tillbaka plus det som ligger på sockeln. Behövs när basen är full.
+- **Golv**: står basen tom och pengarna inte räcker till den billigaste brainroten fylls de på, så att man aldrig
+  fastnar.
+- **Gyllene** brainrots (5 %) kostar och tjänar 3× och ger mer tillväxt.
+- Rivalerna köper också från bandet och äter ibland. Man kan inte äta eller stjäla från andras baser (öppen fråga
+  till Carl).
 
 ## Progression (alltid synlig)
-- **Banor** i fyra världar: Parken, Stranden, Staden, Vulkanen. Varje bana har tre stjärnor (storleksmål).
-  Nästa bana öppnas med minst en stjärna. Nästa mål syns på startskärmen.
-- **Brainrot-boken**: alla brainrots, siluett tills man ätit en. Gyllene varianter (sällsynta) ger ×5 mynt.
-- **Uppgraderingar** för mynt: Startstorlek, Fart, Gap (ätavstånd), Tid.
-- **Slem-skins** (färger/hattar) – låses upp av banor eller köps.
+- Storlek i meter och inkomstfaktor syns överst, med nästa mål: «Väx till 2,4 m för att äta Gelatino Giraffino».
+- **14 brainrots** i sex sällsyntheter (Vanlig, Sällsynt, Episk, Legendarisk, Mytisk, Kosmisk).
+  Pris = inkomst × 25 s × 1,42^nivå.
+- **Brainrot-boken**: siluett tills man köpt eller ätit en, med räknare för köpta och uppätna.
+- **Krafter** för pengar: fler socklar (6 → 10), bandtur, fart och stor mun (äta fortare).
+- **Slem** låses upp av storleken eller köps.
+- **Pengar medan man var borta**: halva takten, högst 2 h.
+- Dagens gåva (7 kort, värdet följer inkomsten) och streak (+10 %/dag).
 
-## Ekonomi och köp (följer med i 1.0)
-- Mynt per uppäten sak efter massa; gyllene ×5; placering ger bonus.
-- Köp (förslag, kräver Carls ja för pris): startpaket, dubbla mynt, alla skins, tre myntpaket.
+Ekonomisimuleringen (`tools/economy.mjs`) med en perfekt spelare ger sällsynt efter ca 4 min, episk efter 16 min,
+legendarisk efter 30 min och mytisk efter ca 4 h. Pengarna hopar sig efter första timmen, så det behövs en
+pengasänka senare (t.ex. «återfödelse» som nollställer basen mot en permanent faktor).
+
+## Köp i appen (följer med i 1.0, priser kräver Carls ja)
+Startpaket, dubbel inkomst, VIP-tur, alla slem och tre pengapaket, som räknas i timmar av inkomsten.
 
 ## Menyer
 Eget slemformspråk: limegrönt slem som droppar, mörklila konturer, hjärnrosa accenter, Modak (logga/rubriker)
-och Fredoka (text), båda OFL och lokala. Allt viktigt ett tryck från start: Spela, dagens gåva, butik, boken,
-uppgraderingar, kompisar, inställningar.
+och Fredoka (text), båda OFL och lokala. Allt viktigt ligger ett tryck bort: pengar (öppnar butiken), gåva,
+inställningar, boken, krafter, slem och butik. Knappen nere till höger byter mellan KÖP, ÄT (håll) och FÖR STOR.
 
 ## Senare faser
 App (Capacitor), egen server `eatabrainrot.8bitcat.io` (kompisar, push), köp i appen, notiser, STATS8, ljud från

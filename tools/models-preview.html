@@ -7,9 +7,9 @@ const q = new URLSearchParams(location.search), set = q.get('set') || 'cr';
 const W = 1800, H = 900, r = new THREE.WebGLRenderer({ canvas: c, antialias: true }); r.setSize(W, H);
 const s = new THREE.Scene(); s.background = new THREE.Color(0xbfe9ff);
 s.add(new THREE.HemisphereLight(0xffffff, 0x88aa66, 1.4)); const d = new THREE.DirectionalLight(0xffffff, 1.8); d.position.set(3, 6, 5); s.add(d);
-const grad = toonGradient(), mat = new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: grad }), om = outlineMaterial();
+const grad = toonGradient(), mat = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });
 const lib = set === 'cr' ? CREATURE_MODELS : PROP_MODELS, keys = Object.keys(lib), cols = 7;
-keys.forEach((k, i) => { const g = lib[k](); const x = (i % cols) * 3 - 9, z = Math.floor(i / cols) * 3.4 - 1.5; for (const m of [new THREE.Mesh(g, mat), new THREE.Mesh(g, om)]) { m.position.set(x, 0, z); m.rotation.y = +(q.get('rot') || 0.5); s.add(m); } });
+keys.forEach((k, i) => { const g = lib[k](); const x = (i % cols) * 3 - 9, z = Math.floor(i / cols) * 3.4 - 1.5; for (const m of [new THREE.Mesh(g, mat)]) { m.position.set(x, 0, z); m.rotation.y = +(q.get('rot') || 0.5); s.add(m); } });
 if (set === 'cr') { const ch = makeChomp(0x9be24f, grad); ch.position.set(12, 0, 0); ch.rotation.y = 0.5; s.add(ch); }
 const cam = new THREE.PerspectiveCamera(32, W / H, 0.1, 200); cam.position.set(1, 13, 22); cam.lookAt(1.5, 0.6, 0); r.render(s, cam); window.__done = true;
 </script></body></html>

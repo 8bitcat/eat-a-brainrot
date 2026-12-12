@@ -1,0 +1,34 @@
+# Eat a Brainrot
+
+Eget spel av 8bitcat i low poly: köp brainrots från rullbandet, låt dem tjäna pengar i din bas, och ät dem som är
+mindre än du för att växa. Speldesign: [DESIGN.md](DESIGN.md). App Store: Apple ID 6846432826, bundle
+`io.eightbitcat.eatabrainrot`.
+
+## Köra
+```
+node tools/serve.mjs            # http://localhost:8971
+```
+Styrning: dra var som helst (eller WASD/piltangenter), knappen nere till höger (eller mellanslag/E) köper och äter
+(håll), Q säljer. Parametrar: `?bot` låter en enkel bot spela, `&fast` kör 4× fart, `&seed=N` fast slump,
+`?testkop=1` låtsas köpa.
+
+## Filer
+| Fil | Vad |
+|---|---|
+| `js/game.js` | Logiken utan grafik (bandet, köp, inkomst, äta, rivaler). Körs också i node. |
+| `js/data.js` | Brainrots, priser, kartan, husen, socklarna, krafter, slem. |
+| `js/models.js` | Alla modeller i kod (low poly, sammanslagna) och Chomp. |
+| `js/main.js` | Grafik, kamera, styrning, HUD, etiketter, rutor. |
+| `js/save.js` | Sparfil `eatabrainrot.save2`, boken, dagens gåva, streak, köp. |
+| `js/shop.js`, `js/notify.js` | Köp i appen (StoreKit via @capgo/native-purchases) och lokala notiser. |
+| `js/i18n.js`, `js/audio.js` | Engelska/svenska, ljud (syntljud tills AI-ljuden finns). |
+
+## Prov
+```
+node tools/economy.mjs [minuter] [ätkvot]          # ekonomin med en perfekt bot, utan grafik
+node tools/shot.mjs start|bot|base|belt|panel:<namn> [bredd] [höjd]   # skärmbild (servern måste köra)
+node tools/shot-models.mjs cr|prop                 # alla modeller
+node tools/dbg.mjs "<uttryck>"                      # kör ett uttryck i sidan
+```
+
+Typsnitt: Modak och Fredoka (SIL Open Font License, `css/fonts/`).

@@ -1,88 +1,81 @@
 // Sparfilen (localStorage – alla 8bitcat-spel på samma domän delar lagring, därav prefixet) och ekonomin runt den.
-import { LEVEL_COUNT, SKINS, CREATURES } from './data.js';
-export const KEY = 'eatabrainrot.save';
+import { SKINS, CREATURES, K, SLOT_START, SLOTS } from './data.js';
+export const KEY = 'eatabrainrot.save2';      // .save2 = rullbandsversionen (0.2); den gamla rundversionen sparades i .save
 
 const DEF = () => ({
-  level: 1, sel: 1, coins: 0, up: { size: 0, speed: 0, gulp: 0, time: 0 }, stars: {}, best: {},
-  dex: {}, seen: {},                                     // dex[id] = { n, gold }, seen[id] = sett i boken
-  skin: 'lime', skins: ['lime'], kop: {}, tx: [],
+  money: 40, r: K.START_R, base: { slots: SLOTS.map(() => null), open: SLOT_START },
+  up: { luck: 0, speed: 0, mouth: 0 }, dex: {}, seen: {}, lastSeen: 0,
+  skin: 'lime', kop: {}, tx: [],
   daily: { step: 0, last: '' }, streak: { n: 0, last: '', best: 0 },
   notis: { daily: true, streak: true, friends: true }, notisAsked: false, pushToken: '',
-  mute: false, musicOff: false, rounds: 0, wins: 0, firstDay: '', days: 0, lastDay: '', name: '',
+  mute: false, musicOff: false, firstDay: '', days: 0, lastDay: '', name: '', tut: 0,
 });
 export const save = (() => {
   let s = {}; try { s = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { /* privat läge */ }
   const out = Object.assign(DEF(), s);
-  for (const k of ['up', 'daily', 'streak', 'notis']) out[k] = Object.assign(DEF()[k], s[k] || {});
-  if (!Array.isArray(out.skins)) out.skins = ['lime'];
+  for (const k of ['up', 'daily', 'streak', 'notis', 'base']) out[k] = Object.assign(DEF()[k], s[k] || {});
+  if (!Array.isArray(out.base.slots) || out.base.slots.length !== SLOTS.length) out.base.slots = SLOTS.map((_, i) => out.base.slots?.[i] || null);
+  for (const sl of out.base.slots) if (sl) delete sl.walk;   // en brainrot som var på väg hem står på sin sockel
   if (!Array.isArray(out.tx)) out.tx = [];
   return out;
 })();
-export const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { /* privat läge */ } };
+export const persist = () => { save.lastSeen = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { /* privat läge */ } };
 
 export const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return today(d); };
-(function speldag() { const t = today(); if (!save.firstDay) save.firstDay = t; if (save.lastDay !== t) { save.days++; save.lastDay = t; persist(); } })();
+(function speldag() { const t = today(); if (!save.firstDay) save.firstDay = t; if (save.lastDay !== t) { save.days++; save.lastDay = t; } })();
 
-// ---------- banor och stjärnor ----------
-export const totalStars = () => Object.values(save.stars).reduce((a, b) => a + b, 0);
-export const levelOpen = (n) => n <= save.level || !!save.kop.allLevels;
-export function finishLevel(n, stars, sizeM, won) {
-  const gained = Math.max(0, stars - (save.stars[n] || 0));
-  if (stars > (save.stars[n] || 0)) save.stars[n] = stars;
-  if (sizeM > (save.best[n] || 0)) save.best[n] = sizeM;
-  let unlocked = false;
-  if (stars >= 1 && n === save.level && n < LEVEL_COUNT) { save.level = n + 1; unlocked = true; }
-  save.rounds++; if (won) save.wins++;
-  persist(); return { gained, unlocked };
+// ---------- brainrot-boken: köpta och uppätna ----------
+export function dexAdd(id, kind, gold) {
+  const d = save.dex[id] || (save.dex[id] = { n: 0, eaten: 0, gold: 0 });
+  const fresh = !d.n && !d.eaten;
+  if (kind === 'buy') d.n++; else d.eaten++;
+  if (gold) d.gold++;
+  return fresh;
 }
+export const dexCount = () => CREATURES.filter((c) => save.dex[c.id]).length;
+export const unseenDex = () => CREATURES.some((c) => save.dex[c.id] && !save.seen[c.id]);
 
-// ---------- brainrot-boken ----------
-export function addDex(eaten, golden) {
-  const fresh = [];
-  for (const [id, n] of Object.entries(eaten)) { const d = save.dex[id] || (save.dex[id] = { n: 0, gold: 0 }); if (!d.n) fresh.push(id); d.n += n; }
-  for (const [id, n] of Object.entries(golden)) { const d = save.dex[id]; if (d) { if (!d.gold) fresh.push(id + ':gold'); d.gold += n; } }
-  persist(); return fresh;
-}
-export const dexCount = () => CREATURES.filter((c) => save.dex[c.id]?.n).length;
-export const unseenDex = () => CREATURES.some((c) => save.dex[c.id]?.n && !save.seen[c.id]);
-
-// ---------- skins ----------
-export const skinOpen = (s) => s.kop ? !!(save.kop.allSkins || save.kop[s.id] || (s.id === 'gold' && save.kop.starter)) : save.level >= s.lvl || !!save.kop.allSkins;
+// ---------- skins: låses upp av storleken (meter) eller köp ----------
+export const skinOpen = (s) => s.kop ? !!(save.kop.allSkins || save.kop[s.id] || (s.id === 'gold' && save.kop.starter)) : save.r * 2 >= s.size || !!save.kop.allSkins;
 export const curSkin = () => SKINS.find((s) => s.id === save.skin && skinOpen(s)) || SKINS[0];
 
 // ---------- köp i appen (USD-priser är förslag – Apple visar lokal valuta; pris kräver Carls ja) ----------
+// Pengapaketen ger inkomst i timmar (minst ett golv), så att de är värda lika mycket hela spelet igenom.
 export const PRODUCTS = {
-  starter:  { once: true, usd: '$1.99', coins: 3000, hot: true },   // startpaket: 3 000 mynt + guldslemmet
-  double:   { once: true, usd: '$3.99' },                           // dubbla mynt för alltid
-  allSkins: { once: true, usd: '$2.99' },                           // alla skins direkt
-  coins1:   { usd: '$0.99', coins: 1500 },
-  coins2:   { usd: '$4.99', coins: 9000, tag: 'popular' },
-  coins3:   { usd: '$9.99', coins: 22000, tag: 'best' },
+  starter:  { once: true, usd: '$1.99', hot: true },          // 2 h inkomst (minst $5 000) + guldslemmet
+  double:   { once: true, usd: '$3.99' },                     // dubbel inkomst för alltid
+  luck:     { once: true, usd: '$2.99' },                     // VIP-tur: bättre brainrots på bandet
+  allSkins: { once: true, usd: '$1.99' },
+  cash1:    { usd: '$0.99', hours: 0.5, min: 1500 },
+  cash2:    { usd: '$4.99', hours: 4, min: 15000, tag: 'popular' },
+  cash3:    { usd: '$9.99', hours: 12, min: 50000, tag: 'best' },
 };
-export const coinMul = () => save.kop.double ? 2 : 1;
+export const cashFor = (k, incPerSec) => { const p = PRODUCTS[k]; const h = k === 'starter' ? 2 : p.hours || 0; return Math.round(Math.max(k === 'starter' ? 5000 : p.min || 0, incPerSec * 3600 * h)); };
+export const incomeBoost = () => save.kop.double ? 2 : 1;
+export const luckBoost = () => save.kop.luck ? 3 : 0;
+let incNow = () => 0;
+export const setIncomeSource = (f) => { incNow = f; };
 export function grantProduct(k) {
   const p = PRODUCTS[k]; if (!p) return false;
   if (p.once) { if (save.kop[k]) return false; save.kop[k] = true; }
-  if (p.coins) save.coins += p.coins;
+  const cash = (p.hours || k === 'starter') ? cashFor(k, incNow()) : 0;
+  if (cash) { save.money += cash; window.__eabGrant?.(cash); }
   if (k === 'starter') save.skin = 'gold';
   persist(); return true;
 }
 
-// ---------- dagens gåva: sju kort, en missad dag tar inte bort kortserien, bara streakbonusen ----------
-export const DAILY = [
-  { coins: 100 }, { coins: 150 }, { coins: 200 }, { coins: 300 }, { coins: 400, box: true }, { coins: 500 }, { coins: 1000, big: true },
-];
+// ---------- dagens gåva: sju kort; en missad dag tar inte bort kortserien, bara streakbonusen ----------
+export const DAILY = [{ min: 5 }, { min: 8 }, { min: 10 }, { min: 15 }, { min: 20, box: true }, { min: 25 }, { min: 60, big: true }];   // minuter av inkomsten
 export const dailyReady = () => save.daily.last !== today();
 export const streakBonus = () => Math.min(1, save.streak.n * 0.1);   // +10 %/dag, högst +100 %
-export function claimDaily() {
+export const dailyValue = (step, inc) => Math.round(Math.max(100 * (step + 1), inc * 60 * DAILY[step].min) * (1 + streakBonus()));
+export function claimDaily(inc) {
   if (!dailyReady()) return null;
-  const step = save.daily.step % 7, d = DAILY[step], scale = 1 + Math.floor((save.level - 1) / 6) * 0.5;
-  const coins = Math.round(d.coins * scale * (1 + streakBonus()) / 10) * 10;
-  save.coins += coins; save.daily.step = step + 1; save.daily.last = today();
-  persist(); return { step, coins, box: d.box, big: d.big };
+  const step = save.daily.step % 7, money = dailyValue(step, inc);
+  save.money += money; save.daily.step = step + 1; save.daily.last = today();
+  persist(); return { step, money, box: DAILY[step].box };
 }
-// streak: dagar i rad med minst en runda
 export function markStreak() {
   const t = today(); if (save.streak.last === t) return false;
   save.streak.n = save.streak.last === yesterday() ? save.streak.n + 1 : 1;

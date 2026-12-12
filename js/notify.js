@@ -3,7 +3,7 @@
 // frågan om lov ställs efter första framgången (första stjärnan), aldrig vid start.
 // Kompisnotiserna (push från eatabrainrot.8bitcat.io) kommer med servern – registerPush finns redan här.
 import { save, persist, dailyReady, today } from './save.js';
-import { UPGRADES, upCost } from './data.js';
+import { UPGRADES, upCost, SLOT_START } from './data.js';
 import { t } from './i18n.js';
 
 const plugins = () => { try { return window.Capacitor?.isNativePlatform?.() ? window.Capacitor.Plugins || {} : {}; } catch { return {}; } };
@@ -31,7 +31,8 @@ export function plan(now = Date.now()) {
   }
   if (N.daily) {
     out.push({ id: IDS.daily, prio: 1, t: dailyReady() ? now + 3 * H : at(1, 10), body: rot('nDaily', save.daily.step), data: { open: 'daily' } });
-    const can = Object.keys(UPGRADES).find((k) => save.up[k] < UPGRADES[k].max && upCost(k, save.up[k]) <= save.coins);
+    const lv = (k) => k === 'slots' ? save.base.open - SLOT_START : save.up[k] || 0;
+    const can = Object.keys(UPGRADES).find((k) => lv(k) < UPGRADES[k].max && upCost(k, lv(k)) <= save.money);
     if (can) out.push({ id: IDS.upgrade, prio: 3, t: now + 20 * H, body: t('nUpgrade'), data: { open: 'upgrades' } });
     out.push({ id: IDS.back3, prio: 4, t: at(3, 17), body: rot('nBack', 0), data: { open: 'play' } });
     out.push({ id: IDS.back7, prio: 4, t: at(7, 17), body: rot('nBack', 1), data: { open: 'daily' } });
