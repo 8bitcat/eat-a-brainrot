@@ -1,7 +1,7 @@
 // Appikonen och startbilden till Xcode-projektet: spelets eget slem Chomp (js/models.js) med munnen på vid gavel och
-// en brainrot på väg in, mot en solstråle i spelets färger (lime, hjärnrosa, mörklila). Samma low poly-modeller som i
+// Tamburino Tok-Tok (trätrumman) på väg in, mot en solstråle i spelets färger (lime, hjärnrosa, mörklila). Samma low poly-modeller som i
 // spelet, renderade med three.js i Playwright och gjorda till RGB med PIL (Apple nekar ikoner med alfakanal).
-//   node app/tools/ikon.mjs [--byte toast] [--vinkel 0.45]
+//   node app/tools/ikon.mjs [--byte drum] [--vinkel 0.45]
 //   - ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png   1024×1024 RGB
 //   - Splash.imageset/splash-2732x2732*.png                               himmelsblå startbild
 //   - app/out/ikon.png                                                    för granskning
@@ -15,7 +15,7 @@ import { fileURLToPath } from 'url';
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), ROOT = path.resolve(APP, '..');
 const XC = path.join(APP, 'ios/App/App/Assets.xcassets'), OUT = path.join(APP, 'out');
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i >= 0 ? process.argv[i + 1] : d; };
-const BYTE = arg('byte', 'toast'), VINKEL = +arg('vinkel', 0.45);
+const BYTE = arg('byte', 'drum'), VINKEL = +arg('vinkel', 0.45);
 fs.mkdirSync(OUT, { recursive: true });
 
 const SIDA = `<!doctype html><meta charset="utf-8">
@@ -38,7 +38,7 @@ const g = new THREE.Group(); sc.add(g);
 const ch = makeChomp(0x9be24f); ch.rotation.y = ${VINKEL}; ch.userData.mouth.scale.set(1.25, 1.9, 1.2); g.add(ch);
 for (const p of ch.userData.pupils) p.position.y += 0.05;
 const geo = CREATURE_MODELS['${BYTE}'](), mat = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });
-const by = new THREE.Mesh(geo, mat); by.scale.setScalar(0.5); by.position.set(1.05, 0.62, 1.35); by.rotation.set(0.15, -0.35, 0.5); g.add(by);
+const by = new THREE.Mesh(geo, mat); by.scale.setScalar(0.62); by.position.set(1.15, 0.5, 1.3); by.rotation.set(0.1, -0.4, 0.3); g.add(by);
 const sm = new THREE.MeshLambertMaterial({ color: 0xffe14d, flatShading: true });
 for (const [x, y, z, s] of [[1.6, 1.4, 1.1, 0.09], [1.35, 0.35, 1.5, 0.07], [1.75, 0.9, 0.9, 0.06]]) { const k = new THREE.Mesh(new THREE.IcosahedronGeometry(s, 0), sm); k.position.set(x, y, z); g.add(k); }
 const box = new THREE.Box3().setFromObject(g), mid = box.getCenter(new THREE.Vector3()), stor = box.getSize(new THREE.Vector3()).length();

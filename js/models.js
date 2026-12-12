@@ -57,6 +57,21 @@ export const CREATURE_MODELS = {
     }
     return b.done();
   },
+  drum() {    // Tamburino Tok-Tok – ilsken trätrumma med trumpinnen höjd till slag (vår egen figur)
+    const b = new B(), wood = 0xb5793a, dark = 0x7a4a22, red = 0xd8343a, gold = 0xffcf3a, skin = 0xf3e2c0;
+    b.cyl(0.5, 0.5, 0.9, wood, [0, 0.77, 0], [0, 0, 0], 10);
+    for (let i = 0; i < 10; i++) { const a = (i / 10) * PI * 2 + PI / 10; if (Math.abs(Math.sin(a)) < 0.45 && Math.cos(a) > 0) continue; b.box(0.05, 0.86, 0.04, dark, [Math.sin(a) * 0.5, 0.77, Math.cos(a) * 0.5], [0, a, 0]); }
+    for (const y of [0.34, 1.2]) { b.cyl(0.54, 0.54, 0.1, red, [0, y, 0], [0, 0, 0], 10); for (let i = 0; i < 10; i++) { const a = (i / 10) * PI * 2; b.sph(0.035, gold, [Math.sin(a) * 0.55, y, Math.cos(a) * 0.55]); } }
+    b.cyl(0.47, 0.47, 0.05, skin, [0, 1.26, 0], [0, 0, 0], 10);
+    b.eye(-0.18, 0.92, 0.42, 0.15).eye(0.18, 0.92, 0.42, 0.15);
+    for (const s of [-1, 1]) b.box(0.24, 0.06, 0.05, 0x2b1240, [s * 0.18, 1.09, 0.5], [0, 0, s * -0.4]);
+    b.sph(0.13, 0x2b1240, [0, 0.62, 0.47], [1.3, 0.85, 0.4]).sph(0.06, 0xff6a9a, [0, 0.57, 0.5], [1.4, 0.6, 0.5]);
+    for (const s of [-1, 1]) b.cyl(0.07, 0.07, 0.34, dark, [s * 0.22, 0.17, 0.02]).box(0.2, 0.08, 0.3, dark, [s * 0.22, 0.04, 0.08]);
+    b.cyl(0.06, 0.06, 0.42, wood, [-0.6, 0.6, 0.05], [0, 0, -0.5]).sph(0.08, wood, [-0.7, 0.42, 0.06]);
+    b.cyl(0.06, 0.06, 0.42, wood, [0.62, 1.0, 0.08], [0, 0, -0.9]).sph(0.08, wood, [0.8, 1.13, 0.1]);
+    b.cyl(0.035, 0.05, 0.95, 0xe6c28a, [0.95, 1.5, 0.12], [0, 0, -0.35]).sph(0.11, red, [1.11, 1.94, 0.12]);
+    return b.done();
+  },
   snail() {   // Sneakerino Lumacone – snigel med sneaker som skal
     const b = new B(), body = 0xc7e35a;
     b.sph(0.3, body, [0, 0.16, 0], [1, 0.55, 2.4]).sph(0.22, body, [0, 0.36, 0.62]);
