@@ -30,7 +30,7 @@ const LAM = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: tru
 const GOLDM = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true, color: 0xffd24a, emissive: 0x5a3a00 });
 const matCache = {};
 const flat = (c) => matCache[c] || (matCache[c] = new THREE.MeshLambertMaterial({ color: c, flatShading: true }));
-const crGeo = {}; for (const c of CREATURES) crGeo[c.id] = CREATURE_MODELS[c.id]();
+const crGeo = {}; for (const c of CREATURES) crGeo[c.id] = (CREATURE_MODELS[c.id] || CREATURE_MODELS.toast)();
 const prGeo = {}; for (const k of Object.keys(PROP_MODELS)) prGeo[k] = PROP_MODELS[k]();
 const mesh = (geo, mat, cast = true) => { const m = new THREE.Mesh(geo, mat); m.castShadow = cast; m.receiveShadow = true; return m; };
 let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -135,7 +135,6 @@ function setPlayerSkin() { const s = curSkin(), v = views[0]; if (!v) return; v.
 const PCAP = 240, parts = [];
 const pMesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.5, 0), new THREE.MeshLambertMaterial({ flatShading: true }), PCAP);
 pMesh.setColorAt(0, new THREE.Color(1, 1, 1)); pMesh.frustumCulled = false; pMesh.count = 0; scene.add(pMesh);
-const CRUMB = { toast: [0xf2c36b, 0x5cc94a], snail: [0xff3b5c, 0xc7e35a], cup: [0xfafafa, 0x7a4a2a], banana: [0xffe14d, 0x26263a], brocco: [0x2f8f3a, 0x8fd05a], pizza: [0xffcf4a, 0xd8343a], giraffe: [0xffd84a, 0xff8fb0], lion: [0xff9a2a, 0xf2f4f8], cactus: [0x4caf50, 0xff5aa0], sofa: [0xd8434a, 0x5ccf6a], fridge: [0xeef3f6, 0x4a4a55], bus: [0x3f7fe0, 0xffd84a], tower: [0xf3ead2, 0x3f9f4f], volcano: [0xff6a1a, 0x9a4adf] };
 function burst(x, y, z, s, cols, n = 12) {
   for (let i = 0; i < n; i++) { if (parts.length >= PCAP) parts.shift(); const a = Math.random() * PI * 2, v = 2 + Math.random() * 3; parts.push({ x, y, z, vx: Math.cos(a) * v, vy: 3 + Math.random() * 4, vz: Math.sin(a) * v, life: 0.8, s: s * (0.12 + Math.random() * 0.12), c: new THREE.Color(cols[i % cols.length]) }); }
 }
@@ -149,11 +148,25 @@ function drawParts(dt) {
   }
   pMesh.count = n; pMesh.instanceMatrix.needsUpdate = true; if (pMesh.instanceColor) pMesh.instanceColor.needsUpdate = true;
 }
+const crumbCache = {};
+function crumbs(id) {   // smulor i brainrotens egna färger (de mest använda vertexfärgerna)
+  if (crumbCache[id]) return crumbCache[id];
+  const a = crGeo[id].attributes.color.array, n = {};
+  for (let i = 0; i < a.length; i += 9) { const k = ((a[i] * 255) << 16) | ((a[i + 1] * 255) << 8) | (a[i + 2] * 255); n[k] = (n[k] || 0) + 1; }
+  const top = Object.entries(n).sort((x, y) => y[1] - x[1]).map(([k]) => +k).filter((k) => k !== 0xffffff && k !== 0x1a1020).slice(0, 4);
+  return (crumbCache[id] = top.length ? top : [0xffe14d, 0xff7ab6]);
+}
 const gulps = [];   // brainrots som just slukas
+let lastBite = 0;   // tuggor medan man håller ÄT (0–3)
 
 // ================= världen =================
 let world = null;
 const upNow = () => ({ luck: save.up.luck + luckBoost(), speed: save.up.speed, mouth: save.up.mouth });
+const rings = [];
+function buildRings() {   // gröna ringar under spelarens socklar: den här kan du äta
+  const geo = new THREE.TorusGeometry(1.15, 0.12, 4, 12).rotateX(PI / 2), mat = new THREE.MeshBasicMaterial({ color: 0x7dff6a });
+  SLOTS.forEach((_, i) => { const [x, z] = slotPos(0, i), r = new THREE.Mesh(geo, mat); r.position.set(x, 0.66, z); r.visible = false; scene.add(r); rings.push(r); });
+}
 function startWorld() {
   world = createWorld({ base: save.base, money: save.money, r: save.r, up: upNow(), color: curSkin().body, name: t('you'), boost: incomeBoost(), seed: Q.has('seed') ? +Q.get('seed') : undefined });
   setIncomeSource(() => incomeOf(world.player));
@@ -296,7 +309,7 @@ function handleEvents() {
       const m = mesh(crGeo[ev.c.id], ev.gold ? GOLDM : LAM); m.position.set(x, 0.65, z); m.scale.setScalar(visR(ev.c.r)); scene.add(m);
       gulps.push({ m, o, t: 0, s0: visR(ev.c.r) });
       if (o === p) {
-        sfx('gulp', ev.c.r * 2); burst(x, 1, z, 1.2, CRUMB[ev.c.id], 16); shake = 0.3;
+        sfx('gulp', ev.c.r * 2); views[0].pop = 1; setTimeout(() => sfx('burp'), 750); lastBite = 0; burst(x, 1, z, 1.4, crumbs(ev.c.id), 22); shake = 0.3;
         floater(p.x, visPlayer(p.r) * 2 + 0.5, p.z, `+${(sizeM(ev.after) - sizeM(ev.before)).toFixed(2)} m`, 'big');
         if (dexAdd(ev.c.id, 'eat', ev.gold)) toast(t('newBrainrot')); else toast(t('grew', { m: sizeM(ev.after).toFixed(1) }));
         const n = CREATURES.filter((c) => canEat(p.r, c)).length;
@@ -322,6 +335,20 @@ function draw(dt, time) {
     if (!sl || sl.walk || i >= o.open) return;
     const c = CR[sl.t], m = brainrot(`s${o.id}_${i}_${sl.t}${sl.g}`, c, sl.g), [x, z] = slotPos(o.house, i), s = visR(c.r);
     m.position.set(x, 0.65 + Math.abs(Math.sin(time * 2 + i)) * 0.05, z); m.rotation.set(0, -HOUSES[o.house].side * PI / 2 + Math.sin(time * 0.8 + i) * 0.25, 0); m.scale.setScalar(s);
+    // den man äter just nu: tuggas i fyra bett, darrar och krymper
+    const tg = world.target;
+    if (o === world.player && tg?.kind === 'slot' && tg.i === i && world.eatT > 0) {
+      const k = Math.min(1, world.eatT / world.eatNeed), n = Math.min(3, Math.floor(k * 4));
+      if (n > lastBite) { lastBite = n; sfx('chomp'); burst(x, 0.9 + s, z, 0.7 + s * 0.3, crumbs(c.id), 8); shake = Math.max(shake, 0.14); floater(x, 1.4 + s * 2, z, t('bite'), 'bite'); }
+      m.scale.setScalar(s * (1 - 0.17 * n) * (1 + Math.sin(time * 45) * 0.06));
+      m.rotation.z = Math.sin(time * 30) * 0.12; m.position.y += Math.abs(Math.sin(time * 22)) * 0.12;
+    }
+  });
+  if (!(world.target?.kind === 'slot' && world.eatT > 0)) lastBite = 0;
+  // gröna ringar under det spelaren kan äta
+  if (rings.length) world.player.slots.forEach((sl, i) => {
+    const r = rings[i], ok = sl && !sl.walk && i < world.player.open && canEat(world.player.r, CR[sl.t]);
+    r.visible = !!ok; if (ok) { const q = 1 + Math.sin(time * 4 + i) * 0.08; r.scale.set(q, q, q); }
   });
   for (const k of world.walkers) {
     const m = brainrot('w' + k.id, k.c, k.gold), s = visR(k.c.r), ph = k.phase * 9;
@@ -339,7 +366,16 @@ function draw(dt, time) {
     const o = v.o, g = v.g, s = visPlayer(o.r);
     v.rot += ((((o.dir - v.rot) % (2 * PI)) + 3 * PI) % (2 * PI) - PI) * Math.min(1, dt * 10);
     const sp = Math.hypot(o.vx, o.vz), w = Math.sin(time * 10 + o.id) * Math.min(0.07, sp * 0.012);
-    g.position.set(o.x, Math.abs(o.x) < MAP.beltHalfW + 0.3 ? 0.5 : 0, o.z); g.rotation.y = v.rot; g.scale.set(s * (1 + w), s * (1 - w), s * (1 + w));
+    let ex = 0, ez = 0, sq = 0;
+    if (o === world.player && world.target?.kind === 'slot' && world.eatT > 0) {   // lutar sig mot sockeln och tuggar
+      const [sx, sz] = slotPos(0, world.target.i), a = Math.atan2(sx - o.x, sz - o.z), l = Math.abs(Math.sin(time * 16)) * 0.35 * s;
+      v.rot += ((((a - v.rot) % (2 * PI)) + 3 * PI) % (2 * PI) - PI) * Math.min(1, dt * 14);
+      ex = Math.sin(a) * l; ez = Math.cos(a) * l; sq = Math.sin(time * 16) * 0.08;
+    }
+    v.pop = Math.max(0, (v.pop || 0) - dt * 1.6);
+    const pop = v.pop > 0 ? Math.sin((1 - v.pop) * PI) * 0.35 : 0;
+    g.position.set(o.x + ex, Math.abs(o.x) < MAP.beltHalfW + 0.3 ? 0.5 : 0, o.z + ez); g.rotation.y = v.rot;
+    g.scale.set(s * (1 + w + pop + sq), s * (1 - w + pop * 1.2 - sq), s * (1 + w + pop + sq));
     g.userData.mouth.scale.set(1, 0.35 + o.mouth * 1.1, 1);
     if (o.rainbow) g.userData.mat.color.setHSL((time * 0.2) % 1, 0.8, 0.6);
   }
@@ -487,6 +523,26 @@ function ask(title, text, yes) {
 }
 const texts = () => document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
 
+// ================= GÅ OCH ÄT =================
+// En knapp som syns när det finns något i basen man kan äta: slemmet går själv hem till sockeln (in genom ingången),
+// sedan håller man ÄT. Styr man själv slutar autopiloten.
+let auto = false;
+const edibleSlot = () => { const p = world.player; let bi = -1, bd = 1e9; p.slots.forEach((s, i) => { if (!s || s.walk || i >= p.open || !canEat(p.r, CR[s.t])) return; const [x, z] = slotPos(0, i), d = Math.hypot(x - p.x, z - p.z); if (d < bd) { bd = d; bi = i; } }); return bi; };
+$('#btnGo').addEventListener('pointerdown', (ev) => ev.stopPropagation());
+$('#btnGo').addEventListener('click', () => { unlock(); sfx('click'); auto = true; });
+function autoInput() {
+  const p = world.player, i = edibleSlot();
+  if (i < 0 || (world.target?.kind === 'slot' && world.target.i === i)) { auto = false; return null; }
+  const [sx, sz] = slotPos(0, i), go = (x, z) => { const dx = x - p.x, dz = z - p.z, d = Math.hypot(dx, dz) || 1; return { x: dx / d, z: dz / d }; };
+  if (inHouse(0, p.x, p.z)) return go(sx, sz);
+  const [ex] = toWorld(0, HOUSE.w / 2 - 1, 0);   // precis innanför dörren
+  return go(ex, 0);   // först in genom dörren, sedan (i huset) till sockeln
+}
+function updateGo() {
+  const tg = world.target, show = edibleSlot() >= 0 && !(tg?.kind === 'slot' && canEat(world.player.r, tg.c)) && !auto;
+  $('#btnGo').hidden = !show;
+}
+
 // ================= loopen =================
 let last = performance.now(), hudT = 0, syncT = 0, speed = Q.has('fast') ? 4 : 1;
 function frame(now) {
@@ -495,11 +551,12 @@ function frame(now) {
   const [kx, kz, kh] = keyInput();
   let inp = { x: input.x + kx, z: input.z + kz, act: input.act, hold: input.hold || kh, sell: input.sell };
   input.act = false; input.sell = false;
+  if (auto) { if (Math.hypot(inp.x, inp.z) > 0.2 || !panelEl.hidden) auto = false; else { const a = autoInput(); if (a) { inp.x = a.x; inp.z = a.z; } } }
   if (Q.has('bot')) inp = botInput();
   for (let i = 0; i < speed; i++) { step(world, rdt, inp); handleEvents(); inp.act = false; }
   draw(rdt, now / 1000); updateCamera(rdt);
   hudT -= rdt; if (hudT <= 0) { hudT = 0.1; updateHud(); }
-  updateAction(); updateLabels();
+  updateAction(); updateLabels(); updateGo();
   if (toastT > 0) { toastT -= rdt; if (toastT <= 0) $('#toast').classList.remove('on'); }
   syncT -= rdt; if (syncT <= 0) { syncT = 4; sync(); }
   renderer.render(scene, camera);
@@ -526,7 +583,7 @@ function botInput() {
 // ================= start =================
 texts();
 buildWorldOnce();
-function buildWorldOnce() { buildWorld(); startWorld(); }
+function buildWorldOnce() { buildWorld(); buildRings(); startWorld(); }
 lastEdible = CREATURES.filter((c) => canEat(world.player.r, c)).length;
 // pengar medan man var borta
 if (save.lastSeen > 0) {

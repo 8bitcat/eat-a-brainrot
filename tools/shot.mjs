@@ -1,6 +1,6 @@
 // Skärmbilder av spelet: node tools/shot.mjs [start|bot|base|belt|panel:<namn>] [bredd] [höjd]   (servern: node tools/serve.mjs)
 //   start: helt ny spelare.  bot: boten spelar i SEK sekunder (env, 20) på 4× fart.
-//   base: en spelare med full bas står vid en sockel (ÄT-knappen).  belt: samma spelare vid bandet (KÖP-knappen).
+//   eat: GÅ OCH ÄT-knappen och tuggorna (HOLD = ms).  base: en spelare med full bas står vid en sockel (ÄT-knappen).  belt: samma spelare vid bandet (KÖP-knappen).
 import { createRequire } from 'node:module';
 const require = createRequire('D:/GamesProjects/sifferkriget/tools/_npm/');
 const { chromium } = require('playwright');
@@ -9,7 +9,7 @@ const b = await chromium.launch({ headless: true, channel: 'msedge', args: ['--u
 const p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 }); const errs = [];
 p.on('pageerror', (e) => errs.push('pageerror: ' + e.stack)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
 p.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('favicon.ico')) errs.push(r.status() + ' ' + r.url()); });
-const rich = what === 'base' || what === 'belt' || what.startsWith('panel:');
+const rich = what === 'base' || what === 'belt' || what === 'eat' || what.startsWith('panel:');
 if (rich) await p.addInitScript(() => {
   const S = (t, g = 0, acc = 0) => ({ t, g, acc });
   localStorage.setItem('eatabrainrot.save2', JSON.stringify({
@@ -29,6 +29,11 @@ if (what === 'bot') {
   await p.evaluate(() => { const pl = window.__eab.world.player; pl.x = -15.2; pl.z = -3.8; pl.dir = -Math.PI / 2; });   // bredvid brocco-sockeln
   await p.keyboard.down('KeyA'); await p.waitForTimeout(120); await p.keyboard.up('KeyA');
   await p.waitForTimeout(300); await p.keyboard.down('KeyE'); await p.waitForTimeout(+(process.env.HOLD || 350));
+} else if (what === 'eat') {   // står vid bandet, trycker GÅ OCH ÄT, håller ÄT när slemmet är framme
+  await p.evaluate(() => { const pl = window.__eab.world.player; pl.x = 4; pl.z = 6; });
+  await p.waitForTimeout(400); await p.click('#btnGo', { force: true });
+  await p.waitForFunction(() => { const tg = window.__eab.world.target; return tg && tg.kind === 'slot'; }, null, { timeout: 20000 }).catch(async () => console.log('fastnade', await p.evaluate(() => { const w = window.__eab.world, pl = w.player; return JSON.stringify({ x: pl.x.toFixed(1), z: pl.z.toFixed(1), r: pl.r, go: document.querySelector('#btnGo').hidden, slots: pl.slots.map((s) => s && s.t) }); })));
+  await p.keyboard.down('KeyE'); await p.waitForTimeout(+(process.env.HOLD || 600));
 } else if (what === 'belt') {
   await p.evaluate(() => { const w = window.__eab.world, pl = w.player, it = w.belt.filter((b) => b.z < 2 && b.z > -10).sort((a, b) => b.z - a.z)[0]; pl.x = 3.4; pl.z = it ? it.z + 1.6 : 0; pl.dir = -Math.PI / 2; });
   await p.waitForTimeout(600);

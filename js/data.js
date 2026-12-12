@@ -11,28 +11,33 @@ export const RARITY = {
   cosmic:    { w: 0.00005, col: '#3affd8' },
 };
 
-// r = storlek (radie, m) – avgör vem som kan äta vem. price = pris på bandet, inc = pengar per sekund i basen.
-// Priset = inc × 25 s × 1.3^nivå: dyrare brainrots tar längre tid att tjäna in (toast 25 s … vulkan ~13 min).
-export const CREATURES = [
-  { id: 'toast',   name: 'Toastolino Frogetti',  r: 0.30, rar: 'common',    price: 25,       inc: 1 },
-  { id: 'snail',   name: 'Sneakerino Lumacone',  r: 0.38, rar: 'common',    price: 65,       inc: 2 },
-  { id: 'cup',     name: 'Cappuccino Ragnetto',  r: 0.46, rar: 'common',    price: 170,      inc: 4 },
-  { id: 'banana',  name: 'Bananello Pinguino',   r: 0.56, rar: 'rare',      price: 490,      inc: 9 },
-  { id: 'brocco',  name: 'Brocco Bombastico',    r: 0.70, rar: 'rare',      price: 1400,     inc: 20 },
-  { id: 'pizza',   name: 'Pizzone Pipistrello',  r: 0.86, rar: 'rare',      price: 4200,     inc: 45 },
-  { id: 'giraffe', name: 'Gelatino Giraffino',   r: 1.06, rar: 'epic',      price: 13000,     inc: 110 },
-  { id: 'lion',    name: 'Lavatrice Leoncino',   r: 1.32, rar: 'epic',      price: 41000,    inc: 260 },
-  { id: 'cactus',  name: 'Cactusso Elefanto',    r: 1.62, rar: 'legendary', price: 130000,    inc: 650 },
-  { id: 'sofa',    name: 'Divano Dinosauro',     r: 2.00, rar: 'legendary', price: 420000,   inc: 1600 },
-  { id: 'fridge',  name: 'Frigorifero Gorilla',  r: 2.50, rar: 'mythic',    price: 1600000,   inc: 4500 },
-  { id: 'bus',     name: 'Autobus Balena',       r: 3.20, rar: 'mythic',    price: 5400000,  inc: 12000 },
-  { id: 'tower',   name: 'Torre Tartaruga',      r: 4.00, rar: 'cosmic',    price: 22000000,  inc: 38000 },
-  { id: 'volcano', name: 'Vulcano Polpo',        r: 5.20, rar: 'cosmic',    price: 98000000, inc: 130000 },
+// 42 brainrots i storleksordning (0.3: Carl «gör många många fler brainrot»). Storlek, inkomst och pris räknas fram
+// ur platsen i listan, så att stegen blir jämna:
+//   r = 0,26 × 1,075^i (m, radie – avgör vem som kan äta vem; startslemmet kan äta de 8 första)
+//   inc = 1,42^i ($/s i basen)    price = inc × 25 s × 1,15^i (tomaten tjänar in sig på 25 s, planeten på ~4 h)
+const LIST = [
+  ['tomato', 'Pomodorino Pulcino', 'common'], ['toast', 'Toastolino Frogetti', 'common'], ['bubble', 'Bolla Pesciolina', 'common'],
+  ['snail', 'Sneakerino Lumacone', 'common'], ['sock', 'Calzino Canguro', 'common'], ['cup', 'Cappuccino Ragnetto', 'common'],
+  ['bulb', 'Lampadina Lucciola', 'common'], ['slipper', 'Ciabatta Coccinella', 'common'], ['banana', 'Bananello Pinguino', 'common'],
+  ['sponge', 'Spugnetto Granchio', 'common'],
+  ['cone', 'Conetto Coniglio', 'rare'], ['brocco', 'Brocco Bombastico', 'rare'], ['clock', 'Sveglino Criceto', 'rare'],
+  ['drum', 'Tamburino Tok-Tok', 'rare'], ['pizza', 'Pizzone Pipistrello', 'rare'], ['umbrella', 'Ombrello Fenicottero', 'rare'],
+  ['teapot', 'Teiera Riccetta', 'rare'], ['donut', 'Ciambella Castoro', 'rare'], ['backpack', 'Zainetto Koala', 'rare'],
+  ['giraffe', 'Gelatino Giraffino', 'epic'], ['guitar', 'Chitarrina Volpina', 'epic'], ['scooter', 'Monopattino Maialino', 'epic'],
+  ['lion', 'Lavatrice Leoncino', 'epic'], ['bin', 'Bidone Procione', 'epic'], ['board', 'Lavagnetta Lama', 'epic'],
+  ['vacuum', 'Aspirino Formichiere', 'epic'], ['pillow', 'Cuscino Panda', 'epic'],
+  ['cactus', 'Cactusso Camaleonte', 'legendary'], ['trombone', 'Trombone Tucano', 'legendary'], ['sofa', 'Divano Dinosauro', 'legendary'],
+  ['cart', 'Carrellone Rinoceronte', 'legendary'], ['jar', 'Barattolo Medusina', 'legendary'], ['wardrobe', 'Armadione Orsone', 'legendary'],
+  ['fridge', 'Frigorifero Gorilla', 'mythic'], ['balloon', 'Mongolfiera Gattona', 'mythic'], ['bus', 'Autobus Balena', 'mythic'],
+  ['tractor', 'Trattorone Toro', 'mythic'], ['lighthouse', 'Faro Fenicione', 'mythic'],
+  ['tower', 'Torre Tartaruga', 'cosmic'], ['volcano', 'Vulcano Polpo', 'cosmic'], ['castle', 'Castellone Drago', 'cosmic'],
+  ['planet', 'Pianeta Mantarossa', 'cosmic'],
 ];
-// Priset räknas om: inc × 25 s × PRICE_GROW^nivå, avrundat till två siffror (toast 25 s … vulkan ~40 min att tjäna in)
-export const PRICE_GROW = 1.42;
-const nice = (v) => { const e = Math.pow(10, Math.max(0, Math.floor(Math.log10(v)) - 1)); return Math.round(v / e) * e; };
-CREATURES.forEach((c, i) => { c.idx = i; c.price = nice(c.inc * 25 * Math.pow(PRICE_GROW, i)); });
+const nice = (v) => { if (v < 10) return Math.max(1, Math.round(v)); const e = Math.pow(10, Math.floor(Math.log10(v)) - 1); return Math.round(v / e) * e; };
+export const CREATURES = LIST.map(([id, name, rar], i) => {
+  const inc = nice(Math.pow(1.42, i));
+  return { id, name, rar, idx: i, r: +(0.26 * Math.pow(1.075, i)).toFixed(3), inc, price: nice(inc * 25 * Math.pow(1.15, i)) };
+});
 export const CR = Object.fromEntries(CREATURES.map((c) => [c.id, c]));
 export const GOLD = { chance: 0.05, mul: 3 };        // gyllene: 3× pris och inkomst, och växer mer när man äter den
 

@@ -1,48 +1,12 @@
 // Alla modeller byggs i kod av enkla former i low poly (få sidor, platt skuggning: MeshLambertMaterial flatShading). Varje brainrot/sak blir EN sammanslagen geometri med vertexfärger,
 // normaliserad så att fotavtrycket har radie 1 och står på y = 0 med ansiktet mot +z. main.js ritar dem instansierat.
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-
-const V = (x, y, z) => new THREE.Vector3(x, y, z);
-const col = new THREE.Color();
-
-class B {
-  constructor() { this.parts = []; }
-  add(geo, c, p = [0, 0, 0], r = [0, 0, 0], s = [1, 1, 1], order = 'XYZ') {
-    const m = new THREE.Matrix4().compose(V(...p), new THREE.Quaternion().setFromEuler(new THREE.Euler(r[0], r[1], r[2], order)), V(...s));
-    const g = (geo.index ? geo.toNonIndexed() : geo.clone()).applyMatrix4(m);
-    for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k);
-    col.setHex(c); const n = g.attributes.position.count, a = new Float32Array(n * 3);
-    for (let i = 0; i < n; i++) { a[i * 3] = col.r; a[i * 3 + 1] = col.g; a[i * 3 + 2] = col.b; }
-    g.setAttribute('color', new THREE.BufferAttribute(a, 3));
-    this.parts.push(g); return this;
-  }
-  box(w, h, d, c, p, r) { return this.add(new THREE.BoxGeometry(w, h, d), c, p, r); }
-  sph(rad, c, p, s, r) { return this.add(new THREE.IcosahedronGeometry(rad, rad > 0.12 ? 1 : 0), c, p, r, s); }   // low poly
-  cyl(rt, rb, h, c, p, r, seg = 7, s, order) { return this.add(new THREE.CylinderGeometry(rt, rb, h, seg), c, p, r, s, order); }
-  cone(rad, h, c, p, r, seg = 6, s) { return this.add(new THREE.ConeGeometry(rad, h, seg), c, p, r, s); }
-  tor(rad, tube, c, p, r, s) { return this.add(new THREE.TorusGeometry(rad, tube, 4, 10), c, p, r, s); }
-  // öga som tittar framåt (+z): vitt + pupill + glans
-  eye(x, y, z, s, look = 1) {
-    this.sph(s, 0xffffff, [x, y, z]);
-    this.sph(s * 0.55, 0x1a1020, [x, y + s * 0.05, z + s * 0.62 * look]);
-    this.sph(s * 0.16, 0xffffff, [x + s * 0.15, y + s * 0.25, z + s * 0.95 * look]);
-    return this;
-  }
-  done() {
-    const g = mergeGeometries(this.parts, false);
-    g.computeBoundingBox();
-    const bb = g.boundingBox, cx = (bb.min.x + bb.max.x) / 2, cz = (bb.min.z + bb.max.z) / 2;
-    const half = Math.max(bb.max.x - cx, bb.max.z - cz, 0.01);
-    g.translate(-cx, -bb.min.y, -cz); g.scale(1 / half, 1 / half, 1 / half);
-    g.computeBoundingSphere();
-    g.userData.height = (bb.max.y - bb.min.y) / half;
-    return g;
-  }
-}
+import { B, PI } from './builder.js';
+import { MORE1 } from './models-more-1.js';
+import { MORE2 } from './models-more-2.js';
+import { MORE3 } from './models-more-3.js';
 
 // ---------------- brainrots ----------------
-const PI = Math.PI;
 export const CREATURE_MODELS = {
   toast() {   // Toastolino Frogetti – rostbröd med grodben
     const b = new B(), crust = 0xb5702f, tan = 0xf2c36b, frog = 0x5cc94a;
@@ -155,18 +119,6 @@ export const CREATURE_MODELS = {
     b.cyl(0.04, 0.04, 0.5, 0xe8b060, [0, 0.5, -0.62], [-1.0, 0, 0]).sph(0.12, mane, [0, 0.66, -0.85]);
     return b.done();
   },
-  cactus() {  // Cactusso Elefanto – kaktuselefant
-    const b = new B(), g = 0x4caf50, d = 0x3a8f3e;
-    b.sph(0.55, g, [0, 0.78, 0], [1, 0.85, 1.2]);
-    for (const [x, z] of [[0.3, 0.35], [-0.3, 0.35], [0.3, -0.35], [-0.3, -0.35]]) b.cyl(0.17, 0.19, 0.48, g, [x, 0.24, z]);
-    b.sph(0.38, g, [0, 1.05, 0.62]);
-    for (const s of [-1, 1]) { b.cyl(0.32, 0.32, 0.05, d, [s * 0.4, 1.08, 0.5], [0, -s * 0.3, PI / 2]); b.cone(0.04, 0.22, 0xfffbe8, [s * 0.13, 0.78, 0.95], [1.3, 0, 0], 6); }
-    b.cyl(0.11, 0.13, 0.4, g, [0, 0.8, 0.95], [0.35, 0, 0]).cyl(0.08, 0.1, 0.32, g, [0, 0.52, 1.03], [-0.1, 0, 0]);
-    b.eye(-0.17, 1.15, 0.9, 0.09).eye(0.17, 1.15, 0.9, 0.09);
-    for (let i = 0; i < 14; i++) { const a = i * 2.4, yy = 0.6 + (i % 4) * 0.15; b.cone(0.025, 0.12, 0xfffbe8, [Math.sin(a) * 0.52, yy, Math.cos(a) * 0.6 - 0.1], [Math.cos(a) * 1.2, 0, -Math.sin(a) * 1.2], 5); }
-    b.sph(0.12, 0xff5aa0, [0.05, 1.5, 0.45]).sph(0.05, 0xffe14d, [0.05, 1.58, 0.47]);
-    return b.done();
-  },
   sofa() {    // Divano Dinosauro – soffa som är dinosaurie
     const b = new B(), red = 0xd8434a, dino = 0x5ccf6a;
     b.box(1.6, 0.35, 0.8, red, [0, 0.45, 0]).box(1.6, 0.62, 0.22, red, [0, 0.86, -0.32]);
@@ -235,6 +187,9 @@ export const CREATURE_MODELS = {
     return b.done();
   },
 };
+// de nya brainrotsen (0.3) ligger i egna filer
+Object.assign(CREATURE_MODELS, MORE1, MORE2, MORE3);
+CREATURE_MODELS.cactus = MORE3.chameleon;   // Cactusso Camaleonte
 // ---------------- saker i världen ----------------
 export const PROP_MODELS = {
   flower() { const b = new B(); b.cyl(0.03, 0.03, 0.42, 0x3fa34a, [0, 0.21, 0]); for (let i = 0; i < 5; i++) { const a = i / 5 * PI * 2; b.sph(0.09, 0xff7ab6, [Math.sin(a) * 0.1, 0.46, Math.cos(a) * 0.1]); } b.sph(0.07, 0xffe14d, [0, 0.48, 0]).box(0.12, 0.02, 0.06, 0x3fa34a, [0.07, 0.15, 0], [0, 0, 0.5]); return b.done(); },

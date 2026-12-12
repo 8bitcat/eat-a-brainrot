@@ -66,6 +66,9 @@ function spawnBelt(w, z = MAP.beltZ0) {
     const tier = RAR_ORDER.indexOf(c.rar);
     let v = RARITY[c.rar].w * Math.pow(1 + luck * 0.22, tier);
     if (c.price <= money * 2 && c.price >= money * 0.1) v *= 2.5;
+    else if (c.price < money * 0.01) v *= 0.15;        // småsaker man vuxit ifrån kommer mer sällan
+    // det man kan äta får lite extra chans, så att det alltid finns mat på bandet
+    if (canEat(w.player.r, c) && c.price <= money) v *= 1.5;
     return v;
   });
   const sum = ws.reduce((a, b) => a + b, 0); let x = w.R() * sum, k = 0; while (k < ws.length - 1 && x > ws[k]) { x -= ws[k]; k++; }
@@ -104,7 +107,7 @@ function eat(w, o, i) {
 }
 // det som är mycket mindre än en själv ger mindre tillväxt, så att man måste äta större för att fortsätta växa
 export const smallFood = (r, c) => Math.min(1, (c.r / (r * 0.6)) ** 2);
-export const eatNeed =(w, c) => (0.7 + c.r * 0.45) / (1 + (w.up.mouth || 0) * 0.25);
+export const eatNeed = (w, c) => (1.2 + c.r * 0.5) / (1 + (w.up.mouth || 0) * 0.25);   // fyra tuggor: ~1,3 s för de små
 
 // input: { x, z, act (tryckt nu), hold (hålls), sell (tryckt nu) }
 export function step(w, dt, input = {}) {

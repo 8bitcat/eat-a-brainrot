@@ -12,8 +12,12 @@ brainrots är egna påhitt med egna pseudoitalienska namn och byggs i kod som lo
   $/s ovanför sig. Ställ dig vid kanten och tryck **KÖP**, så går brainroten hem till din bas.
 - **Basen** är ditt hus (6 hus, ett är ditt och fem är rivalers, bottar nu och kompisar senare). Brainrots på
   socklarna tjänar pengar hela tiden. Pengarna samlas på sockeln och plockas upp när du går förbi.
-- **Äta**: inne i ditt hus HÅLLER du **ÄT** vid en brainrot som är mindre än du (en ring fylls). Du växer, och den
-  sockelns pengar följer med. Är den för stor står det FÖR STOR och vilken storlek som krävs.
+- **Äta** (0.3, Carl: «man ska ju få äta upp dem»): inne i ditt hus HÅLLER du **ÄT** vid en brainrot som är mindre
+  än du (en ring fylls). Den tas i fyra tuggor: varje tugga ger «MUMS!», smulor i brainrotens egna färger, skak och
+  ljud, och brainroten krymper och darrar. Chomp lutar sig fram och tuggar. Sist rapar Chomp och växer med ett ryck.
+  Sockelns pengar följer med. Är den för stor står det FÖR STOR och vilken storlek som krävs.
+- **🍴 GÅ OCH ÄT!**: så fort något i basen går att äta dyker en rosa knapp upp; den går hem åt dig, in genom dörren
+  och fram till brainroten (styr du själv tar du över). Brainrots som går att äta har en grön, pulserande ring.
 - **Att växa lönar sig två gånger**: alla brainrots i basen tjänar mer (×(r/0,5)^0,5), och du kan äta större och
   sällsyntare brainrots. Det som är mycket mindre än du ger mindre tillväxt, så man måste äta större för att växa.
 - **SÄLJ** ger halva priset tillbaka plus det som ligger på sockeln. Behövs när basen är full.
@@ -25,8 +29,9 @@ brainrots är egna påhitt med egna pseudoitalienska namn och byggs i kod som lo
 
 ## Progression (alltid synlig)
 - Storlek i meter och inkomstfaktor syns överst, med nästa mål: «Väx till 2,4 m för att äta Gelatino Giraffino».
-- **14 brainrots** i sex sällsyntheter (Vanlig, Sällsynt, Episk, Legendarisk, Mytisk, Kosmisk).
-  Pris = inkomst × 25 s × 1,42^nivå.
+- **42 brainrots** (0.3) i sex sällsyntheter (Vanlig 10, Sällsynt 9, Episk 8, Legendarisk 6, Mytisk 5, Kosmisk 4).
+  Storlek 0,26 × 1,075^nivå, inkomst 1,42^nivå, pris = inkomst × 25 s × 1,15^nivå. Med perfekt spel: sällsynt
+  ~9 min, episk ~29 min, legendarisk ~1,5 h, mytisk ~3 h, kosmisk ~4 h.
 - **Brainrot-boken**: siluett tills man köpt eller ätit en, med räknare för köpta och uppätna.
 - **Krafter** för pengar: fler socklar (6 → 10), bandtur, fart och stor mun (äta fortare).
 - **Slem** låses upp av storleken eller köps.

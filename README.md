@@ -17,7 +17,7 @@ Styrning: dra var som helst (eller WASD/piltangenter), knappen nere till höger 
 |---|---|
 | `js/game.js` | Logiken utan grafik (bandet, köp, inkomst, äta, rivaler). Körs också i node. |
 | `js/data.js` | Brainrots, priser, kartan, husen, socklarna, krafter, slem. |
-| `js/models.js` | Alla modeller i kod (low poly, sammanslagna) och Chomp. |
+| `js/models.js` | Modeller i kod (low poly, sammanslagna), Chomp och föremålen. `models-more-1/2/3.js` har resten av de 42 brainrotsen, `builder.js` byggklassen. |
 | `js/main.js` | Grafik, kamera, styrning, HUD, etiketter, rutor. |
 | `js/save.js` | Sparfil `eatabrainrot.save2`, boken, dagens gåva, streak, köp. |
 | `js/shop.js`, `js/notify.js` | Köp i appen (StoreKit via @capgo/native-purchases) och lokala notiser. |
@@ -26,8 +26,8 @@ Styrning: dra var som helst (eller WASD/piltangenter), knappen nere till höger 
 ## Prov
 ```
 node tools/economy.mjs [minuter] [ätkvot]          # ekonomin med en perfekt bot, utan grafik
-node tools/shot.mjs start|bot|base|belt|panel:<namn> [bredd] [höjd]   # skärmbild (servern måste köra)
-node tools/shot-models.mjs cr|prop                 # alla modeller
+node tools/shot.mjs start|bot|base|belt|eat|panel:<namn> [bredd] [höjd]   # skärmbild (servern måste köra)
+node tools/shot-models.mjs cr|prop [vinkel] [id,id] [namn]   # modellerna (alla eller valda)
 node tools/dbg.mjs "<uttryck>"                      # kör ett uttryck i sidan
 ```
 
