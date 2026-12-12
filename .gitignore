@@ -1,0 +1,6 @@
+node_modules/
+shots/
+app/node_modules/
+app/ios/App/Pods/
+app/out/
+.DS_Store

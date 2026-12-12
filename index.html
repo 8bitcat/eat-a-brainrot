@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2b1240">
+<title>Eat a Brainrot</title>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<!-- i rundan -->
+<div id="hud" hidden>
+  <div class="htop">
+    <button id="btnPause" class="hbtn" aria-label="Pause"><i class="ic ic-pause"></i></button>
+    <div id="timer" class="chip">1:30</div>
+    <div id="place" class="chip">#1</div>
+    <div class="chip coinchip"><i class="coin"></i><b id="hudCoins">0</b></div>
+  </div>
+  <div id="sizebar">
+    <div class="sz"><b id="hudSize">1.0</b><small>m</small></div>
+    <div class="track"><i id="sizeFill"></i><span class="star s1"></span><span class="star s2"></span><span class="star s3"></span></div>
+  </div>
+  <div id="floaters"></div>
+  <div id="labels"></div>
+  <div id="toast"></div>
+</div>
+<div id="joy" hidden><i id="knob"></i></div>
+<button id="btnBurp" hidden aria-label="Burp"><span data-t="burp">BURP!</span><i id="burpCD"></i></button>
+
+<!-- startskärmen: allt viktigt ett tryck bort -->
+<div id="menu" hidden>
+  <header class="mtop">
+    <button id="btnCoins" class="pill"><i class="coin"></i><b id="menuCoins">0</b><span class="plus">+</span></button>
+    <button id="btnStreak" class="pill streak" hidden><i class="ic ic-fire"></i><b id="streakN">0</b></button>
+    <div class="mtop-r">
+      <button id="btnDaily" class="blob-btn" data-panel="daily" aria-label="Daily gift"><i class="ic ic-gift"></i><i id="dailyBadge" class="badge" hidden>!</i></button>
+      <button id="btnSettings" class="blob-btn" data-panel="settings" aria-label="Settings"><i class="ic ic-gear"></i></button>
+    </div>
+  </header>
+  <div class="logo" aria-label="Eat a Brainrot"><span class="l1">EAT A</span><span class="l2">BRAINROT</span><span class="drips"></span></div>
+  <nav class="side">
+    <button class="side-btn" data-panel="book"><i class="ic ic-book"></i><b data-t="tabBook"></b><i id="bookBadge" class="badge" hidden>!</i></button>
+    <button class="side-btn" data-panel="upgrades"><i class="ic ic-up"></i><b data-t="tabUp"></b><i id="upBadge" class="badge" hidden>!</i></button>
+    <button class="side-btn" data-panel="skins"><i class="ic ic-skin"></i><b data-t="tabSkins"></b></button>
+  </nav>
+  <nav class="side r">
+    <button class="side-btn" data-panel="shop"><i class="ic ic-shop"></i><b data-t="tabShop"></b></button>
+    <button class="side-btn" data-panel="map"><i class="ic ic-map"></i><b data-t="tabMap"></b></button>
+  </nav>
+  <div class="mbottom">
+    <div class="goal" id="goalLine"></div>
+    <div class="lvlbar">
+      <button id="lvlPrev" class="arrow" aria-label="Previous">◀</button>
+      <button id="btnPlay" class="play"><span class="pl" data-t="play">PLAY</span><small id="lvlName"></small><span id="lvlStars" class="stars"></span></button>
+      <button id="lvlNext" class="arrow" aria-label="Next">▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- rutor (öppnas från startskärmen) -->
+<div id="panel" hidden>
+  <div class="pbox">
+    <div class="phead"><h2 id="ptitle"></h2><button id="pclose" class="xbtn" aria-label="Close">✕</button></div>
+    <div id="pbody"></div>
+  </div>
+</div>
+
+<!-- resultat efter rundan -->
+<div id="result" hidden>
+  <div class="rbox">
+    <div class="rplace" id="rPlace"></div>
+    <div class="rstars" id="rStars"><span class="star"></span><span class="star"></span><span class="star"></span></div>
+    <div class="rsize"><span data-t="finalSize"></span> <b id="rSize"></b></div>
+    <div class="rcoins"><i class="coin"></i> <b id="rCoins"></b></div>
+    <div class="rnew" id="rNew"></div>
+    <div class="rbtns">
+      <button id="rHome" class="goo small" data-t="home"></button>
+      <button id="rRetry" class="goo small alt" data-t="retry"></button>
+      <button id="rNext" class="goo" data-t="next"></button>
+    </div>
+  </div>
+</div>
+
+<!-- paus -->
+<div id="pause" hidden>
+  <div class="rbox">
+    <h2 data-t="paused"></h2>
+    <button id="pResume" class="goo" data-t="resume"></button>
+    <button id="pQuit" class="goo small alt" data-t="quit"></button>
+  </div>
+</div>
+
+<!-- belöningsruta -->
+<div id="reward" hidden><div class="rwbox"><div id="rwIcon" class="rwicon"></div><h3 id="rwTitle"></h3><p id="rwText"></p><button id="rwOk" class="goo small" data-t="yay"></button></div></div>
+
+<div id="boot"><div class="logo"><span class="l1">EAT A</span><span class="l2">BRAINROT</span></div></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
