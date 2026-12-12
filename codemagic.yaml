@@ -1,6 +1,6 @@
 # Eat a Brainrot som iOS-app: Codemagic bygger app/ (Capacitor) på en Mac i molnet och skickar bygget till App Store
 # Connect/TestFlight – samma upplägg som Santa Surfer. Se D:\GamesProjects\APPSTORE-AUTOMATION.md.
-#   Starta: node D:/GamesProjects/snabbfilen/app/tools/codemagic.mjs start 6b1c7022510cb965516fe8f3 ios-testflight main
+#   Starta: node D:/GamesProjects/snabbfilen/app/tools/codemagic.mjs start 6b1d65348bab86f184e8f20b ios-testflight main
 #   Codemagic-appen och signeringsnyckeln skapades av app/tools/ny-app.mjs.
 workflows:
   ios-testflight:
