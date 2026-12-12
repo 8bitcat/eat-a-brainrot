@@ -36,7 +36,7 @@ try {
     w.events.push({ type: 'buy', owner: pl, item: { c: epic, gold: false, x: 0, z: 0, price: 1 } }); E.handleEvents(); w.events.length = 0;
     w.events.push({ type: 'collect', x: 0, z: 0, value: 5 }); E.handleEvents(); w.events.length = 0;
     const epic2 = CREATURES.filter((c) => c.rar === 'epic')[1];
-    pl.r = 3;   // stort nog för många nya sorter
+    pl.r = 3;   // stort nog för många nya sorter (n ≥ 20)
     w.events.push({ type: 'eat', owner: pl, slot: 0, c: epic2, gold: false, before: 1, after: 3 }); E.handleEvents(); w.events.length = 0;
     return { tut: E.save.tut, betyg: JSON.parse(localStorage.getItem('eatabrainrot.betyg') || '{}') };
   });

@@ -327,7 +327,8 @@ function handleEvents() {
         if (n > lastEdible && lastEdible >= 0) {
           setTimeout(() => { sfx('star'); toast(t('canEatNow', { name: CREATURES[n - 1].name })); }, 1900);
           if (!save.st8vinst) { save.st8vinst = 1; st8('forsta_vinst'); }   // första gången slemmet vuxit till en ny sort
-          if (n >= 6) st8('kan_ata_' + n); glad('vaxte');
+          if ([5, 10, 20, 30, 45, 60, 69].includes(n)) st8('kan_ata_' + n);   // milstolpar i tratten
+          if (n >= 20) glad('vaxte');   // tidigt växer man ofta – räknas först när man kommit en bit
         }
         lastEdible = n;
         if (save.tut === 2) { save.tut = 3; st8('intro_klar'); }
