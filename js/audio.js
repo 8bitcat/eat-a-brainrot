@@ -1,7 +1,9 @@
-// Ljud. Riktiga ljud och musik görs av vår lokala AI (D:\GamesProjects\ai-ljud) och läggs i audio/<namn>.mp3 –
-// listan FILES fylls i när de finns. Tills dess spelas syntljud som reserv (Web Audio, ingen fil).
+// Ljud: ljudeffekterna och musiken är gjorda av vår lokala AI (D:\GamesProjects\ai-ljud: gen_eab_sfx.py = Stable Audio
+// Open 1.0, gen_eab_musik.py = ACE-Step, eab_valj.py trimmar/kodar; källor och frön i audio/README.md). Saknas en fil
+// (eller går den inte att avkoda) spelas syntljudet nedan som reserv.
 import { save } from './save.js';
-const FILES = {};            // t.ex. { chomp: ['chomp1.mp3', 'chomp2.mp3'], music_menu: 'menu.mp3' }
+const SFX = ['chomp', 'gulp', 'burp', 'coin', 'buy', 'bump', 'click', 'open', 'star', 'win', 'gift'];
+const FILES = Object.fromEntries([...SFX.map((n) => [n, `sfx/${n}.m4a`]), ['music_game', 'music/game.m4a']]);
 let ctx = null, master = null;
 const buffers = {};
 function ac() {
@@ -42,6 +44,7 @@ const SYNTH = {
   lose: () => { [392, 330, 262].forEach((f, i) => tone('triangle', f, f * 0.98, 0.25, 0.18, i * 0.18)); },
   tick: () => tone('square', 1200, 1200, 0.04, 0.06),
   grow: () => { tone('sine', 200, 600, 0.3, 0.2); },
+  gift: () => { [660, 880, 1320, 1760].forEach((f, i) => tone('triangle', f, f * 1.01, 0.16, 0.18, i * 0.07)); },
 };
 export function sfx(name, arg) {
   if (save.mute) return;

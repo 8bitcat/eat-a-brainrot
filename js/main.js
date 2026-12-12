@@ -300,7 +300,7 @@ function handleEvents() {
       sync();
     } else if (ev.type === 'pity' && ev.owner === p) { sfx('coin'); toast(t('pity')); sync(); }
     else if (ev.type === 'cant') { sfx('bump'); toast(ev.why === 'full' ? t('full') : ev.why === 'money' ? t('noMoney') : t('tooBig')); }
-    else if (ev.type === 'gift' && ev.owner === p) { sfx('star'); const h = HOUSES[0]; burst(0, 1.2, h.z, 1.2, [0xffe14d, 0xff7ab6, 0x9be24f], 26); if (dexAdd(ev.c.id, 'buy', ev.gold)) setTimeout(() => toast(t('newBrainrot')), 2000); }
+    else if (ev.type === 'gift' && ev.owner === p) { sfx('gift'); const h = HOUSES[0]; burst(0, 1.2, h.z, 1.2, [0xffe14d, 0xff7ab6, 0x9be24f], 26); if (dexAdd(ev.c.id, 'buy', ev.gold)) setTimeout(() => toast(t('newBrainrot')), 2000); }
     else if (ev.type === 'gave' && ev.owner === p) { sfx('click'); const [x, z] = slotPos(0, ev.slot); burst(x, 1, z, 1, [0xffffff, 0x9be24f], 14); }
     else if (ev.type === 'arrive' && ev.owner === p) { sfx('click'); const [x, z] = slotPos(0, ev.slot); burst(x, 1, z, 0.6, [0xffffff, HOUSE_COLORS[0]], 8); }
     else if (ev.type === 'collect') {
