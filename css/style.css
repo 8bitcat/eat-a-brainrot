@@ -270,3 +270,9 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .row.friend .dot { display: block; width: 18px; height: 18px; border-radius: 50%; background: #c8c0d8; border: 3px solid #2b1240; }
 .row.friend .dot.on { background: #6bdc4a; }
 .goo.tiny { font-size: 14px; padding: 4px 12px; margin: 10px auto 0; display: block; }
+
+/* 0.4.1 – Fler spel från 8bitcat (rutan i inställningarna) */
+.row.more { text-decoration: none; color: inherit; }
+.row.more img.ri { padding: 0; object-fit: cover; background: #fff; }
+.row.more .goo { pointer-events: none; }
+#btnMore, #btnRate { flex: 1; }

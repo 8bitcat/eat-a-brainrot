@@ -10,6 +10,13 @@ import { sfx, unlock, playMusic, refreshMusic } from './audio.js';
 import { buy as iapBuy, restore, priceText, canBuy, startShop } from './shop.js';
 import { VERSION } from './config.js';
 import { startNotify, askOnce, canAsk } from './notify.js';
+import { betygOgonblick, BETYG_LANK } from './betyg.js';
+import { flerSpel } from '../flerspel/data.js';
+// 📊 anonym statistik till stats.8bitcat.io (js/stats8.js, laddas i index.html före spelet)
+const st8 = (n) => { try { globalThis.stats8?.h(n); } catch { /* ok */ } };
+// ⭐ glatt ögonblick → kanske Apples betygsruta (js/betyg.js)
+const glad = (orsak) => { if (!Q.has('bot')) betygOgonblick(orsak, { dagar: save.days }); };
+const STOR = ['epic', 'legendary', 'mythic', 'cosmic'];
 
 const $ = (s) => document.querySelector(s);
 const Q = new URLSearchParams(location.search);
@@ -295,18 +302,18 @@ function handleEvents() {
   for (const ev of world.events) {
     if (ev.type === 'buy' && ev.owner === p) {
       sfx('buy'); floater(ev.item.x, 2, ev.item.z, '-' + money(ev.item.price), 'bad');
-      if (dexAdd(ev.item.c.id, 'buy', ev.item.gold)) toast(t('newBrainrot'));
-      if (save.tut === 0) save.tut = 1;
+      if (dexAdd(ev.item.c.id, 'buy', ev.item.gold)) { toast(t('newBrainrot')); if (STOR.includes(ev.item.c.rar)) glad('ny_' + ev.item.c.rar); }
+      if (save.tut === 0) { save.tut = 1; st8('forsta_brainrot'); }
       sync();
     } else if (ev.type === 'pity' && ev.owner === p) { sfx('coin'); toast(t('pity')); sync(); }
     else if (ev.type === 'cant') { sfx('bump'); toast(ev.why === 'full' ? t('full') : ev.why === 'money' ? t('noMoney') : t('tooBig')); }
-    else if (ev.type === 'gift' && ev.owner === p) { sfx('gift'); const h = HOUSES[0]; burst(0, 1.2, h.z, 1.2, [0xffe14d, 0xff7ab6, 0x9be24f], 26); if (dexAdd(ev.c.id, 'buy', ev.gold)) setTimeout(() => toast(t('newBrainrot')), 2000); }
+    else if (ev.type === 'gift' && ev.owner === p) { sfx('gift'); const h = HOUSES[0]; burst(0, 1.2, h.z, 1.2, [0xffe14d, 0xff7ab6, 0x9be24f], 26); if (dexAdd(ev.c.id, 'buy', ev.gold)) setTimeout(() => toast(t('newBrainrot')), 2000); st8('byte_fick'); glad('byte'); }
     else if (ev.type === 'gave' && ev.owner === p) { sfx('click'); const [x, z] = slotPos(0, ev.slot); burst(x, 1, z, 1, [0xffffff, 0x9be24f], 14); }
     else if (ev.type === 'arrive' && ev.owner === p) { sfx('click'); const [x, z] = slotPos(0, ev.slot); burst(x, 1, z, 0.6, [0xffffff, HOUSE_COLORS[0]], 8); }
     else if (ev.type === 'collect') {
       sfx('coin'); floater(ev.x, 2.2, ev.z, '+' + money(ev.value));
       const mb = $('.moneybox'); mb.classList.remove('bump'); void mb.offsetWidth; mb.classList.add('bump');
-      if (save.tut === 1) save.tut = 2;
+      if (save.tut === 1) { save.tut = 2; st8('forsta_pengar'); }
     } else if (ev.type === 'sell' && ev.owner === p) { sfx('coin'); const [x, z] = slotPos(0, ev.slot); floater(x, 2, z, '+' + money(ev.value)); sync(); }
     else if (ev.type === 'eat') {
       const o = ev.owner, [x, z] = slotPos(o.house, ev.slot);
@@ -315,11 +322,15 @@ function handleEvents() {
       if (o === p) {
         sfx('gulp', ev.c.r * 2); views[0].pop = 1; setTimeout(() => sfx('burp'), 750); lastBite = 0; burst(x, 1, z, 1.4, crumbs(ev.c.id), 22); shake = 0.3;
         floater(p.x, visPlayer(p.r) * 2 + 0.5, p.z, `+${(sizeM(ev.after) - sizeM(ev.before)).toFixed(2)} m`, 'big');
-        if (dexAdd(ev.c.id, 'eat', ev.gold)) toast(t('newBrainrot')); else toast(t('grew', { m: sizeM(ev.after).toFixed(1) }));
+        if (dexAdd(ev.c.id, 'eat', ev.gold)) { toast(t('newBrainrot')); if (STOR.includes(ev.c.rar)) glad('at_' + ev.c.rar); } else toast(t('grew', { m: sizeM(ev.after).toFixed(1) }));
         const n = CREATURES.filter((c) => canEat(p.r, c)).length;
-        if (n > lastEdible && lastEdible >= 0) setTimeout(() => { sfx('star'); toast(t('canEatNow', { name: CREATURES[n - 1].name })); }, 1900);
+        if (n > lastEdible && lastEdible >= 0) {
+          setTimeout(() => { sfx('star'); toast(t('canEatNow', { name: CREATURES[n - 1].name })); }, 1900);
+          if (!save.st8vinst) { save.st8vinst = 1; st8('forsta_vinst'); }   // första gången slemmet vuxit till en ny sort
+          if (n >= 6) st8('kan_ata_' + n); glad('vaxte');
+        }
         lastEdible = n;
-        if (save.tut === 2) save.tut = 3;
+        if (save.tut === 2) { save.tut = 3; st8('intro_klar'); }
         sync();
         if (canAsk() && !Q.has('bot')) setTimeout(() => ask(t('notifAskT'), t('notifAskB'), () => askOnce()), 2600);
       }
@@ -481,7 +492,7 @@ function openPanel(name) {
       b.addEventListener('click', async () => {
         if (!canBuy()) { toast('App Store'); return; }
         const r = await iapBuy(k);
-        if (r === 'ok') { sfx('buy'); applyKop(); reward('<i class="ic ic-gift"></i>', t('bought'), nm); openPanel('shop'); }
+        if (r === 'ok') { st8('kop'); sfx('buy'); applyKop(); reward('<i class="ic ic-gift"></i>', t('bought'), nm); openPanel('shop'); }
       });
       row.appendChild(b); body.appendChild(row);
     }
@@ -516,9 +527,29 @@ function openPanel(name) {
     const lr = document.createElement('div'); lr.className = 'row'; lr.innerHTML = `<div class="rt"><b>${t('lang')}</b></div>`;
     for (const l of LANGS) { const b = document.createElement('button'); b.className = 'goo small' + (l === lang ? '' : ' alt'); b.textContent = l.toUpperCase(); b.addEventListener('click', () => { setLang(l); sfx('click'); texts(); clearLabels(); openPanel('settings'); }); lr.appendChild(b); }
     body.appendChild(lr);
+    const ex = document.createElement('div'); ex.className = 'frbtns';
+    const mb = document.createElement('button'); mb.className = 'goo small'; mb.id = 'btnMore'; mb.textContent = '🎮 ' + t('more');
+    mb.addEventListener('click', () => { sfx('open'); openPanel('more'); });
+    const rb = document.createElement('button'); rb.className = 'goo small gold'; rb.id = 'btnRate'; rb.textContent = t('rate');
+    rb.addEventListener('click', () => { sfx('click'); oppnaLank(BETYG_LANK); });   // aldrig Apples ruta från en knapp
+    ex.append(mb, rb); body.appendChild(ex);
     body.insertAdjacentHTML('beforeend', `<p class="hint"><a href="privacy.html" target="_blank">${t('privacy')}</a> · ${t('version')} ${VERSION}</p>`);
+  } else if (name === 'more') {
+    // «Fler spel från 8bitcat» – i spelets egen stil (slemrader), ikonerna ligger i appen (flerspel/)
+    title.textContent = t('moreGames');
+    for (const a of flerSpel(lang)) {
+      const row = document.createElement('a'); row.className = 'row more'; row.href = a.lank; row.target = '_blank'; row.rel = 'noopener'; row.dataset.app = a.id;
+      row.innerHTML = `<img class="ri" src="${a.ikon}" alt=""><div class="rt"><b dir="auto"></b><small>App Store ↗</small></div><span class="goo small gold">${t('get')}</span>`;
+      row.querySelector('b').textContent = a.namn;
+      row.addEventListener('click', (e) => { e.preventDefault(); sfx('click'); oppnaLank(a.lank); });
+      body.appendChild(row);
+    }
+    const back = document.createElement('button'); back.className = 'goo small alt'; back.style.margin = '6px auto'; back.style.display = 'flex'; back.textContent = t('frBack');
+    back.addEventListener('click', () => { sfx('click'); openPanel('settings'); }); body.appendChild(back);
   }
 }
+// i appen öppnar Capacitor target=_blank utanför appen (App Store); på webben en ny flik
+function oppnaLank(u) { if (window.__flerTest) return void window.__flerTest(u); try { window.open(u, '_blank'); } catch { location.href = u; } }
 function clearLabels() { for (const el of labelPool.values()) el.remove(); labelPool.clear(); }
 function applyKop() { world.player.boost = incomeBoost(); world.up = upNow(); setPlayerSkin(); }
 let rwYes = null;
@@ -527,7 +558,7 @@ $('#rwOk').addEventListener('click', () => { $('#reward').hidden = true; sfx('cl
 function ask(title, text, yes) {
   reward('<i class="ic ic-gift"></i>', title, text); rwYes = yes; $('#rwOk').textContent = t('notifYes');
   const no = document.createElement('button'); no.id = 'rwNo'; no.className = 'goo small alt'; no.textContent = t('notifNo');
-  no.addEventListener('click', () => { $('#reward').hidden = true; rwYes = null; no.remove(); }); $('#rwOk').after(no);
+  no.addEventListener('click', () => { $('#reward').hidden = true; rwYes = null; no.remove(); if (title === t('notifAskT')) st8('notis_nej'); }); $('#rwOk').after(no);
 }
 const texts = () => document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
 
@@ -569,7 +600,7 @@ function friendsPanel(body, title) {
     body.insertAdjacentHTML('beforeend', `<p class="hint big">${t('frIntro')}</p><div class="frme"><small>${t('frYouAre')}</small><b>${FR.myName()}</b></div>`);
     const row = document.createElement('div'); row.className = 'frbtns';
     row.append(btn(t('frReroll'), 'alt', () => { save.net.namn = FR.randomName(); persist(); sfx('click'); openPanel('friends'); }),
-      btn(t('frStart'), 'gold', async (e) => { e.target.disabled = true; try { await FR.register(); sfx('win'); if (canAsk()) askOnce(); frSync(true); openPanel('friends'); } catch (err) { e.target.disabled = false; frError(err); } }));
+      btn(t('frStart'), 'gold', async (e) => { e.target.disabled = true; try { await FR.register(); st8('van_borjat'); sfx('win'); if (canAsk()) askOnce(); frSync(true); openPanel('friends'); } catch (err) { e.target.disabled = false; frError(err); } }));
     body.appendChild(row); return;
   }
   // en vän vald: välj byte
@@ -624,7 +655,7 @@ function friendsPanel(body, title) {
   add.appendChild(btn(t('frAdd'), 'gold', async (e) => {
     const v = $('#frCodeIn').value; if (v.replace(/[^A-Za-z0-9]/g, '').length < 6) { sfx('bump'); return; }
     e.target.disabled = true;
-    try { const r = await FR.addFriend(v); sfx('win'); toast(t('frAdded', { name: r.van.namn })); if (canAsk()) askOnce(); frSync(true); }
+    try { const r = await FR.addFriend(v); st8('van_tillagd'); sfx('win'); toast(t('frAdded', { name: r.van.namn })); if (canAsk()) askOnce(); frSync(true); }
     catch (err) { frError(err); } finally { e.target.disabled = false; }
   }));
   body.appendChild(add);
@@ -642,7 +673,7 @@ function friendsPanel(body, title) {
       e.target.disabled = true;
       const i = p.slots.findIndex((s) => s && !s.walk && s.t === b.vill.t && (s.g ? 1 : 0) === (b.vill.g ? 1 : 0));
       if (i < 0) { frError(); return; }
-      try { await FR.answerBid(b.id, true); giveAway(world, p, i); handleEvents(); sfx('win'); toast(t('frDone', { name: crName(b.ge) })); sync(); frSync(true); }
+      try { await FR.answerBid(b.id, true); giveAway(world, p, i); handleEvents(); sfx('win'); toast(t('frDone', { name: crName(b.ge) })); st8('byte_klart'); sync(); frSync(true); }
       catch (err) { e.target.disabled = false; frError(err); }
     }));
     row.appendChild(r2); body.appendChild(row);
@@ -741,11 +772,12 @@ if (save.lastSeen > 0) {
   }
 }
 if (markStreak() && save.streak.n > 1) setTimeout(() => toast(t('streakInfo', { n: save.streak.n, p: Math.round(streakBonus() * 100) })), 2200);
-startNotify((d) => { if (d?.open && d.open !== 'play') openPanel(d.open); });
-startShop(() => { applyKop(); if (!panelEl.hidden && $('#ptitle').textContent === t('shop')) openPanel('shop'); });
+try { globalThis.stats8?.start('eatabrainrot', { version: VERSION, befintlig: save.firstDay !== '' && (save.days > 1 || save.tut > 0 || dexCount() > 0) && !localStorage.getItem('stats8:eatabrainrot:id'), forsta: save.firstDay || undefined }); } catch { /* ok */ }
+startNotify((d) => { st8('notis_oppnad'); if (d?.open && d.open !== 'play') openPanel(d.open); });
+startShop((k) => { if (k) st8('kop'); applyKop(); if (!panelEl.hidden && $('#ptitle').textContent === t('shop')) openPanel('shop'); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) sync(); });
 addEventListener('pagehide', sync);
 camX = world.player.x; camZ = world.player.z;
 requestAnimationFrame(frame);
 (document.fonts?.ready || Promise.resolve()).then(() => setTimeout(() => $('#boot').classList.add('gone'), 400));
-window.__eab = { get world() { return world; }, save, openPanel, sync, FR, setSpeed: (s) => { speed = s; } };
+window.__eab = { get world() { return world; }, save, openPanel, handleEvents, sync, FR, setSpeed: (s) => { speed = s; } };

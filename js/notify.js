@@ -61,6 +61,7 @@ export async function askOnce() {
   const ln = LN(); if (!ln || save.notisAsked) return;
   save.notisAsked = true; persist();
   try { if ((await ln.checkPermissions())?.display === 'prompt') await ln.requestPermissions(); } catch { /* ok */ }
+  try { globalThis.stats8?.h((await ln.checkPermissions())?.display === 'granted' ? 'notis_ja' : 'notis_nej'); } catch { /* ok */ }   // 📊
   registerPush();
 }
 async function registerPush() {
