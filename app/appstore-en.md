@@ -1,0 +1,76 @@
+# Eat a Brainrot – App Store texts (en-US, primary language)
+
+Read by `node app/tools/asc-app.mjs info|version|granskning` (the code blocks under the bold headings).
+No character names or other games' names in the store texts (trademarks).
+
+**Name**
+```
+Eat a Brainrot
+```
+
+**Subtitle**
+```
+Eat, grow & collect brainrots
+```
+
+**Promotional Text**
+```
+Buy brainrots off the belt, let them earn money in your base – then hold EAT to gobble them up and grow! 69 brainrots from Common to Cosmic. Trade with friends!
+```
+
+**Description**
+```
+Eat a Brainrot is a silly, colourful low poly game about a hungry slime called Chomp. Buy brainrots, build up your base and eat your way to the top!
+
+BUY FROM THE BELT
+A conveyor belt runs through the middle of the map and carries brainrots of every rarity. Walk up to one and tap BUY – it walks home to a pedestal in your base and starts earning money.
+
+EAT TO GROW
+Inside your house, HOLD EAT next to a brainrot that is smaller than you. Four big bites, crumbs everywhere, a loud burp – and Chomp grows. The bigger you are, the bigger and rarer the brainrots you can eat, and the more money your whole base makes.
+
+69 BRAINROTS TO COLLECT
+Common, Rare, Epic, Legendary, Mythic and Cosmic – plus Golden ones that earn three times as much. Every brainrot you buy or eat is added to your Brainrot Book.
+
+TRADE WITH FRIENDS
+Add friends with a friend code, send them brainrots as gifts or make trade offers. You get a notification when a friend answers.
+
+POWER-UPS, SLIMES AND DAILY GIFTS
+Unlock more pedestals and better belt luck, dress Chomp in eight different slimes and come back every day for a bigger gift.
+
+Made by 8bitcat Productions. No ads. Music and sound effects made for this game.
+```
+
+**Keywords**
+```
+brainrot,italian brainrot,meme,eat,grow,slime,tycoon,idle,conveyor,base,collect,trade,friends,funny
+```
+
+**Support URL**
+```
+https://8bitcat.github.io/eat-a-brainrot/
+```
+
+**Marketing URL**
+```
+https://8bitcat.github.io/eat-a-brainrot/
+```
+
+**Copyright**
+```
+2026 8bitcat Productions
+```
+
+**Notes**
+```
+1) Screen recording: attached if available. The app starts straight into the game (no login). A short tutorial shows the three steps: tap BUY at the conveyor belt, walk past your pedestals to collect money, and HOLD EAT next to a smaller brainrot in your house. Drag anywhere to move; the big action button (BUY / EAT) is bottom right, and the pink GO EAT! button walks you home to something you can eat. The buttons on the left are Book, Friends, Power, Slimes and Shop; the gift and settings buttons are at the top right.
+
+2) Purpose and audience: Eat a Brainrot is a casual collecting and growing game for all ages (4+). Brainrots are silly cartoon creatures; "eating" them is shown as cartoon bites with crumbs and a burp – no blood, no weapons, no chat.
+
+3) How to use it: no account or login is needed. Money (an in-game currency) is earned all the time by the brainrots in your base and from the daily gift, and is spent on brainrots on the belt and on power-ups. In-app purchases are in SHOP: money packs (consumable) and Starter Pack, Double Income, VIP Luck and All Slimes (non-consumable, RESTORE PURCHASES in the shop). Everything can also be earned by playing.
+
+4) External services: our own server eatabrainrot.8bitcat.io (Cloudflare Workers) stores the random friend code, player name, friend list, trade offers and push token for the friend and trading feature. Push notifications (APNs) are used for trade offers and gifts from friends; local notifications for the daily gift. Anonymous gameplay statistics (a random id and milestone events, no personal data) go to our own server stats.8bitcat.io. No ads, no third-party analytics SDKs, no third-party login.
+
+5) Regional differences: none. The game is in English and Swedish and follows the device language. Not offered in China mainland.
+
+6) Regulated industry / third-party content: none. All 3D models are built from scratch in code by 8bitcat Productions; no assets from other games. Some brainrots are our own low poly takes on popular "Italian brainrot" internet memes, the rest are original characters. Music and sound effects were generated for this game with locally run AI models.
+```
