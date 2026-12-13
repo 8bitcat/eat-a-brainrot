@@ -71,7 +71,7 @@ function spawnBelt(w, z = MAP.beltZ0) {
     if (canEat(w.player.r, c) && c.price <= money) v *= 1.5;
     return v;
   });
-  // finns inget på bandet som spelaren har råd med nu, kommer nästa ur det hen har råd med (69 brainrots gjorde
+  // finns inget på bandet som spelaren har råd med nu, kommer nästa ur det hen har råd med (83 brainrots gjorde
   // starten seg: första köpet dröjde 2 min)
   const cash = w.player.money;
   if (!w.belt.some((it) => it.price <= cash) && CREATURES[0].price <= cash) CREATURES.forEach((c, i) => { if (c.price > cash) ws[i] = 0; });

@@ -8,6 +8,8 @@ import { MORE3 } from './models-more-3.js';
 import { MEME1 } from './models-meme-1.js';
 import { MEME2 } from './models-meme-2.js';
 import { MEME3 } from './models-meme-3.js';
+import { MEME4 } from './models-meme-4.js';
+import { MEME5 } from './models-meme-5.js';
 
 // ---------------- brainrots ----------------
 export const CREATURE_MODELS = {
@@ -191,7 +193,7 @@ export const CREATURE_MODELS = {
   },
 };
 // de nya brainrotsen (0.3) ligger i egna filer
-Object.assign(CREATURE_MODELS, MORE1, MORE2, MORE3, MEME1, MEME2, MEME3);
+Object.assign(CREATURE_MODELS, MORE1, MORE2, MORE3, MEME1, MEME2, MEME3, MEME4, MEME5);
 CREATURE_MODELS.cactus = MORE3.chameleon;   // Cactusso Camaleonte
 // ---------------- saker i världen ----------------
 export const PROP_MODELS = {

@@ -123,84 +123,80 @@ export const MEME2 = {
     }
     return b.done();
   },
-  assassino() {    // Cappuccino Assassino – kaffekopp till huvud, ninja med två katanor
-    const b = new B(), nin = 0x1e1e28, ninL = 0x343444, cup = 0xf8f8f4, foam = 0xf0dcb8, cof = 0x8a5a32, band = 0xd02a34, steel = 0xdfe6ee, gold = 0xe8b830;
-    // ben, fötter
+  brush() {      // Pennello Puzzola – skunk vars svans är en målarpensel med rosa färg på spetsen, färgklickar runt fötterna
+    const b = new B(), blk = 0x2a2a38, wh = 0xf8f8fa, pink = 0xff4fa0, blue = 0x3a8cff, yel = 0xffd23a, grn = 0x5ad04a, steel = 0xc8d0da, beret = 0xe8343e, nose = 0xff8aa8;
+    // färgklickar på marken
+    for (const [x, z, r, c] of [[-0.34, 0.3, 0.13, blue], [0.36, 0.28, 0.1, yel], [0.1, 0.42, 0.08, pink], [-0.3, -0.3, 0.1, grn], [0.36, -0.2, 0.09, pink]]) b.sph(r, c, [x, 0.01, z], [1, 0.12, 1]);
+    // kroppen sitter, två vita ränder på ryggen
+    b.sph(0.3, blk, [0, 0.38, 0], [1, 1.15, 0.95]);
+    for (const s of [-1, 1]) chain(b, [[s * 0.09, 0.66, -0.16], [s * 0.09, 0.46, -0.27], [s * 0.09, 0.24, -0.26]], [0.055, 0.06, 0.05], wh);
+    for (const [x, y, c] of [[0.12, 0.48, blue], [-0.1, 0.32, yel], [0.06, 0.22, pink]]) b.sph(0.04, c, [x, y, 0.27], [1, 1, 0.5]);
+    for (const s of [-1, 1]) b.sph(0.1, blk, [s * 0.16, 0.05, 0.2], [0.9, 0.55, 1.3]);
+    // huvudet med vit bläs, rosa nos och röd basker
+    b.sph(0.24, blk, [0, 0.9, 0.04]);
+    b.sph(0.06, wh, [0, 1.0, 0.26], [0.6, 1.8, 0.5]);
+    b.sph(0.11, blk, [0, 0.83, 0.24], [1, 0.8, 1.1]).sph(0.045, nose, [0, 0.86, 0.36]);
+    b.box(0.09, 0.02, 0.02, D, [0, 0.77, 0.31], [0, 0, 0]);
     for (const s of [-1, 1]) {
-      link(b, [s * 0.13, 0.62, 0], [s * 0.18, 0.12, 0.02], 0.1, 0.08, nin);
-      b.cyl(0.085, 0.09, 0.08, ninL, [s * 0.18, 0.3, 0.02], [0, 0, 0], 6);
-      b.sph(0.11, nin, [s * 0.19, 0.06, 0.08], [0.9, 0.55, 1.4]);
+      b.eye(s * 0.1, 0.94, 0.23, 0.085);
+      b.sph(0.04, nose, [s * 0.16, 0.82, 0.22], [1, 0.6, 0.5]);
+      b.sph(0.07, blk, [s * 0.21, 1.04, 0], [1, 1, 0.6]).sph(0.04, nose, [s * 0.21, 1.04, 0.03], [1, 1, 0.5]);
     }
-    // kropp med skärp och kors över bröstet
-    b.cyl(0.26, 0.2, 0.52, nin, [0, 0.86, 0], [0, 0, 0], 8);
-    b.cyl(0.215, 0.215, 0.08, band, [0, 0.66, 0], [0, 0, 0], 8);
-    link(b, [0.06, 0.66, 0.22], [0.18, 0.5, 0.26], 0.03, 0.02, band, 4);
-    for (const s of [-1, 1]) link(b, [s * 0.2, 1.08, 0.17], [-s * 0.14, 0.74, 0.22], 0.025, 0.025, ninL, 4);
-    b.cyl(0.14, 0.16, 0.12, nin, [0, 1.15, 0], [0, 0, 0], 7);
-    // koppen är huvudet
-    b.cyl(0.36, 0.27, 0.5, cup, [0, 1.46, 0], [0, 0, 0], 12);
-    b.tor(0.355, 0.03, cup, [0, 1.71, 0], [PI / 2, 0, 0]);
-    b.sph(0.34, foam, [0, 1.71, 0], [1, 0.28, 1]);
-    b.sph(0.08, cof, [0.04, 1.8, 0.05], [1.2, 0.3, 1]).sph(0.05, cof, [-0.05, 1.8, -0.05], [1, 0.3, 1]);
-    b.tor(0.12, 0.04, cup, [0.42, 1.46, 0]);
-    // arga ögon, ögonbryn, mun
-    for (const s of [-1, 1]) {
-      b.eye(s * 0.12, 1.42, 0.29, 0.1);
-      b.box(0.17, 0.04, 0.04, D, [s * 0.12, 1.53, 0.33], [0, 0, s * 0.4]);
+    b.sph(0.19, beret, [-0.03, 1.13, -0.02], [1, 0.3, 1], [0, 0, 0.2]).sph(0.03, beret, [-0.06, 1.2, -0.02]);
+    // ena tassen håller en palett, den andra vilar på magen
+    link(b, [-0.24, 0.56, 0.08], [-0.36, 0.44, 0.24], 0.06, 0.055, blk);
+    const Pc = [-0.44, 0.46, 0.3];
+    b.cyl(0.18, 0.18, 0.03, 0xf2d8a8, Pc, [PI / 2, 0, 0], 10);
+    for (const [dx, dy, c] of [[-0.08, 0.07, pink], [0.03, 0.1, blue], [0.1, 0.02, yel], [-0.1, -0.04, grn]]) b.sph(0.035, c, [Pc[0] + dx, Pc[1] + dy, Pc[2] + 0.02], [1, 1, 0.5]);
+    b.sph(0.06, blk, [-0.36, 0.42, 0.28]);
+    link(b, [0.24, 0.56, 0.08], [0.2, 0.4, 0.26], 0.06, 0.055, blk); b.sph(0.06, blk, [0.18, 0.38, 0.27]);
+    // svansen: träskaft, plåthylsa, svart tofs med vit rand och rosa färgspets
+    const T = [[0, 0.24, -0.24], [0.06, 0.34, -0.48], [0.16, 0.62, -0.6], [0.24, 0.98, -0.56], [0.28, 1.3, -0.4], [0.28, 1.46, -0.18]];
+    link(b, T[0], T[1], 0.07, 0.08, 0xc8803a, 7);
+    const F = [0.12, 0.515, -0.555];
+    link(b, T[1], F, 0.15, 0.15, steel, 8); b.sph(0.08, 0xc8803a, T[1]);
+    chain(b, [F, T[2], T[3], T[4]], [0.13, 0.2, 0.24, 0.22], blk, 8);
+    const C = [0.2, 0.95, -0.3], W = [];
+    for (const [k, r] of [[2, 0.2], [3, 0.24], [4, 0.22]]) {
+      const P = T[k], o = [P[0] - C[0], P[1] - C[1], P[2] - C[2]], L = Math.hypot(...o);
+      W.push([P[0] + o[0] / L * r * 0.6, P[1] + o[1] / L * r * 0.6, P[2] + o[2] / L * r * 0.6]);
     }
-    b.box(0.14, 0.03, 0.03, D, [0, 1.29, 0.3], [0, 0, 0]);
-    for (const s of [-1, 1]) b.box(0.05, 0.03, 0.03, D, [s * 0.08, 1.275, 0.3], [0, 0, -s * 0.5]);
-    // pannband med knut och flaggor bak
-    b.tor(0.35, 0.035, band, [0, 1.62, 0], [PI / 2, 0, 0]);
-    b.sph(0.06, band, [0, 1.62, -0.35]);
-    for (const s of [-1, 1]) link(b, [s * 0.03, 1.62, -0.36], [s * 0.16, 1.44, -0.58], 0.045, 0.03, band, 4, [1, 1, 0.4]);
-    // armar och katanor
-    for (const s of [-1, 1]) {
-      const sh = [s * 0.3, 1.06, 0], el = [s * 0.44, 0.86, 0.12], h = [s * 0.46, 0.84, 0.32];
-      b.sph(0.09, nin, sh); link(b, sh, el, 0.08, 0.07, nin); b.sph(0.07, nin, el); link(b, el, h, 0.07, 0.06, nin);
-      b.sph(0.08, ninL, h);
-      const dir = [s * 0.32, 0.86, 0.28], L = Math.hypot(...dir), u = dir.map((v) => v / L);
-      const at = (t) => [h[0] + u[0] * t, h[1] + u[1] * t, h[2] + u[2] * t];
-      link(b, at(-0.14), at(0.08), 0.035, 0.035, 0x2a1a20, 5);
-      link(b, at(0.08), at(0.11), 0.09, 0.09, gold, 8, [1, 1, 0.6]);
-      link(b, at(0.11), at(0.82), 0.04, 0.02, steel, 4, [1.6, 1, 0.5]);
-      link(b, at(0.82), at(0.92), 0.02, 0.0, steel, 4, [1.6, 1, 0.5]);
-    }
+    chain(b, W, [0.11, 0.13, 0.12], wh, 7);
+    link(b, T[4], T[5], 0.22, 0.17, pink, 8); b.sph(0.17, pink, T[5]);
+    link(b, T[5], [0.27, 1.58, 0.1], 0.17, 0.0, pink, 8);
+    b.sph(0.045, pink, [0.3, 1.36, -0.2], [1, 1.4, 1]);
     return b.done();
   },
-  patapim() {      // Brr Brr Patapim – trädstam med apansikte, bladkrona och människofötter
-    const b = new B(), bark = 0x8a5a32, barkD = 0x5e3a1e, face = 0xe8c49a, nose = 0xe09878, leaf = 0x4caf3a, leafD = 0x2f8a2a, skin = 0xf2c6a0, hat = 0x6a4a2a;
-    // stammen
-    b.cyl(0.3, 0.38, 1.0, bark, [0, 0.78, 0], [0, 0, 0], 9);
-    for (const [a, y, h] of [[0.3, 0.6, 0.5], [1.7, 0.75, 0.6], [2.7, 0.55, 0.4], [3.6, 0.8, 0.6], [4.6, 0.6, 0.5], [5.5, 0.7, 0.4], [-0.5, 0.48, 0.3]]) b.box(0.04, h, 0.04, barkD, [Math.sin(a) * 0.34, y, Math.cos(a) * 0.34], [0, a, 0]);
-    // ansiktet med stor näsa
-    b.sph(0.27, face, [0, 1.06, 0.2], [1.05, 1.05, 0.6]);
+  lantern() {    // Lanterna Lemure – röd papperslykta som är en lemur, med ringad svans upp över huvudet
+    const b = new B(), red = 0xe8423a, redD = 0xb02a28, gold = 0xffc83a, grey = 0x9a98a4, greyD = 0x6a6874, wh = 0xf8f8fa, blk = 0x24222c;
+    // lyktan = kroppen: ribbor, guldlock, tofs
+    b.sph(0.42, red, [0, 0.68, 0], [1, 0.85, 1]);
+    for (const [y, r] of [[0.5, 0.37], [0.68, 0.42], [0.86, 0.37]]) b.tor(r + 0.005, 0.02, redD, [0, y, 0], [PI / 2, 0, 0]);
+    for (let k = 0; k < 8; k++) b.sph(0.42, redD, [0, 0.68, 0], [0.04, 0.86, 1.01], [0, k * PI / 8, 0]);
+    b.cyl(0.2, 0.25, 0.08, gold, [0, 1.06, 0], [0, 0, 0], 10).cyl(0.25, 0.2, 0.08, gold, [0, 0.31, 0], [0, 0, 0], 10);
+    link(b, [0, 0.27, 0.05], [0, 0.1, 0.12], 0.025, 0.06, gold, 6);
+    // lemurhuvudet ovanpå: vit mask, mörka ögonringar, spetsig nos
+    b.sph(0.24, grey, [0, 1.3, 0.02]);
+    b.sph(0.19, wh, [0, 1.28, 0.13], [1.05, 1, 0.7]);
     for (const s of [-1, 1]) {
-      b.eye(s * 0.11, 1.16, 0.33, 0.1);
-      b.box(0.13, 0.03, 0.03, barkD, [s * 0.11, 1.27, 0.35], [0, 0, -s * 0.2]);
-      b.sph(0.1, face, [s * 0.34, 1.08, 0.08], [0.45, 1, 0.8]).sph(0.06, nose, [s * 0.37, 1.08, 0.1], [0.4, 1, 0.7]);
+      b.sph(0.075, blk, [s * 0.085, 1.31, 0.23], [1, 1, 0.6]);
+      b.eye(s * 0.085, 1.31, 0.26, 0.07);
+      b.sph(0.09, grey, [s * 0.2, 1.48, -0.02], [0.8, 1, 0.45], [0, 0, -s * 0.4]).sph(0.05, wh, [s * 0.2, 1.48, 0.02], [0.8, 1, 0.4], [0, 0, -s * 0.4]);
     }
-    b.sph(0.13, nose, [0, 1.0, 0.43], [1, 1.35, 0.9]);
-    for (const s of [-1, 1]) b.sph(0.025, D, [s * 0.04, 0.88, 0.47]);
-    b.box(0.16, 0.025, 0.03, D, [0, 0.8, 0.36]);
-    // bladkronan och den lilla hatten
-    for (const [x, y, z, r, c] of [[0, 1.48, 0, 0.3, leaf], [-0.24, 1.38, 0.08, 0.22, leafD], [0.24, 1.38, 0.08, 0.22, leaf], [-0.2, 1.4, -0.2, 0.22, leaf], [0.2, 1.42, -0.2, 0.22, leafD], [0, 1.36, 0.22, 0.2, leaf], [0, 1.62, -0.06, 0.2, leafD]]) b.sph(r, c, [x, y, z]);
-    b.cyl(0.2, 0.2, 0.03, hat, [0.04, 1.8, 0], [0, 0, -0.15], 10);
-    b.cyl(0.11, 0.13, 0.14, hat, [0.05, 1.87, 0], [0, 0, -0.15], 8).cyl(0.135, 0.135, 0.04, 0x2a1a10, [0.045, 1.83, 0], [0, 0, -0.15], 8);
-    // långa grenarmar med kvistfingrar
+    b.sph(0.08, greyD, [0, 1.2, 0.3], [0.8, 0.7, 1.2]).sph(0.035, blk, [0, 1.22, 0.39]);
+    b.box(0.08, 0.015, 0.02, D, [0, 1.13, 0.31], [0, 0, 0]);
+    // armar som kramar lyktan, ben och fötter
     for (const s of [-1, 1]) {
-      const A = [[s * 0.28, 1.0, 0], [s * 0.52, 0.94, 0.06], [s * 0.6, 0.7, 0.12], [s * 0.62, 0.44, 0.16]];
-      chain(b, A, [0.07, 0.06, 0.05, 0.04], bark);
-      for (const [dx, dz] of [[0.1, 0.0], [0.0, 0.1], [-0.06, 0.06]]) link(b, A[3], [A[3][0] + s * dx, 0.3, A[3][2] + dz], 0.03, 0.01, barkD, 4);
-      link(b, A[1], [s * 0.66, 1.12, -0.04], 0.03, 0.01, barkD, 4);
-      b.sph(0.07, leaf, [s * 0.68, 1.15, -0.05], [1, 0.5, 1.4]);
+      chain(b, [[s * 0.36, 0.88, 0.08], [s * 0.42, 0.7, 0.22], [s * 0.2, 0.62, 0.38]], [0.06, 0.055, 0.05], grey);
+      b.sph(0.055, blk, [s * 0.18, 0.62, 0.39]);
+      link(b, [s * 0.24, 0.36, 0.06], [s * 0.28, 0.06, 0.1], 0.07, 0.06, grey);
+      b.sph(0.08, blk, [s * 0.28, 0.04, 0.16], [0.9, 0.5, 1.4]);
     }
-    // ben och stora människofötter
-    for (const s of [-1, 1]) {
-      link(b, [s * 0.16, 0.32, 0.02], [s * 0.2, 0.1, 0.04], 0.08, 0.07, skin);
-      b.sph(0.2, skin, [s * 0.21, 0.08, 0.16], [0.75, 0.42, 1.5]);
-      for (let t = 0; t < 5; t++) b.sph(0.045 - t * 0.004, skin, [s * (0.12 + t * 0.045), 0.07, 0.43 - t * 0.02]);
-    }
+    // lång ringad svans bakom, upp över huvudet
+    const P = [];
+    for (let i = 0; i <= 14; i++) { const f = -1.2 + i / 14 * 3.1; P.push([0, 1.15 + Math.sin(f) * 0.7, -0.4 - Math.cos(f) * 0.32]); }
+    link(b, [0, 0.58, -0.3], P[0], 0.085, 0.085, wh, 7); b.sph(0.085, wh, P[0]);
+    for (let i = 0; i < P.length - 1; i++) { link(b, P[i], P[i + 1], 0.085, 0.085, i % 2 ? blk : wh, 7); b.sph(0.085, i % 2 ? blk : wh, P[i + 1]); }
     return b.done();
   },
   trippi() {       // Trippi Troppi – räka med katthuvud

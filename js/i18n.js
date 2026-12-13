@@ -88,7 +88,7 @@ export function t(k, vars) {
 }
 // pengar: $1,234 / $12.3K / $4.5M
 export function money(n) {
-  n = Math.floor(n);
+  n = Math.floor(n); if (!Number.isFinite(n)) n = 0;   // trasig sparfil får aldrig krascha etiketterna
   if (n < 10000) return '$' + n.toLocaleString(lang === 'sv' ? 'sv-SE' : 'en-US');
   const u = [[1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e3, 'K']].find(([v]) => n >= v);
   const x = n / u[0]; return '$' + (x >= 100 ? x.toFixed(0) : x.toFixed(1)) + u[1];

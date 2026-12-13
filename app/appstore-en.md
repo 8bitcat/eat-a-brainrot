@@ -15,7 +15,7 @@ Eat, grow & collect brainrots
 
 **Promotional Text**
 ```
-Buy brainrots off the belt, let them earn money in your base – then hold EAT to gobble them up and grow! 69 brainrots from Common to Cosmic. Trade with friends!
+Buy brainrots off the belt, let them earn money in your base – then hold EAT to gobble them up and grow! 83 brainrots from Common to Cosmic. Trade with friends!
 ```
 
 **Description**
@@ -28,7 +28,7 @@ A conveyor belt runs through the middle of the map and carries brainrots of ever
 EAT TO GROW
 Inside your house, HOLD EAT next to a brainrot that is smaller than you. Four big bites, crumbs everywhere, a loud burp – and Chomp grows. The bigger you are, the bigger and rarer the brainrots you can eat, and the more money your whole base makes.
 
-69 BRAINROTS TO COLLECT
+83 BRAINROTS TO COLLECT
 Common, Rare, Epic, Legendary, Mythic and Cosmic – plus Golden ones that earn three times as much. Every brainrot you buy or eat is added to your Brainrot Book.
 
 TRADE WITH FRIENDS
@@ -72,5 +72,5 @@ https://8bitcat.github.io/eat-a-brainrot/
 
 5) Regional differences: none. The game is in English and Swedish and follows the device language. Not offered in China mainland.
 
-6) Regulated industry / third-party content: none. All 3D models are built from scratch in code by 8bitcat Productions; no assets from other games. Some brainrots are our own low poly takes on popular "Italian brainrot" internet memes, the rest are original characters. Music and sound effects were generated for this game with locally run AI models.
+6) Regulated industry / third-party content: none. All 3D models are built from scratch in code by 8bitcat Productions; no assets from other games. Some brainrots are our own low poly takes on public "Italian brainrot" internet memes; characters with trademark applications or ownership claims (e.g. Tung Tung Tung Sahur, Tralalero Tralala, Ballerina Cappuccina) are not in the game. The rest are original characters (an everyday object combined with an animal). No characters, names or assets from other games. Music and sound effects were generated for this game with locally run AI models.
 ```

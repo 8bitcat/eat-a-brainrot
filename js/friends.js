@@ -6,6 +6,7 @@
 //     save.net.queue först och kvitteras i nästa synk, så inget försvinner om nätet går ner mitt i.
 import { save, persist } from './save.js';
 import { lang } from './i18n.js';
+import { nyId } from './data.js';
 
 const SERVER = 'https://eatabrainrot.8bitcat.io';
 export const net = { vanner: [], bud: [], online: false, err: '', last: 0 };
@@ -61,11 +62,14 @@ export function sync(baseOf) {
     for (const it of j.lada || []) {
       n.ack.push(it.id);
       if (n.got.includes(it.id)) continue;
-      n.got.push(it.id); n.queue.push({ id: it.id, t: it.t, g: it.g, namn: it.namn || '', varfor: it.varfor }); fresh = true;
+      n.got.push(it.id); n.queue.push({ id: it.id, t: nyId(it.t), g: it.g, namn: it.namn || '', varfor: it.varfor }); fresh = true;
     }
     if (n.got.length > 300) n.got = n.got.slice(-300);
     const before = new Set(net.bud.map((b) => b.id));
-    net.vanner = j.vanner || []; net.bud = j.bud || []; net.last = Date.now(); net.err = '';
+    // vänner med äldre spel kan skicka de gamla id:na för de omritade figurerna
+    const ny = (x) => (x && x.t ? { ...x, t: nyId(x.t) } : x);
+    net.vanner = (j.vanner || []).map((v) => ({ ...v, bas: (v.bas || []).map(ny) }));
+    net.bud = (j.bud || []).map((b) => ({ ...b, ge: ny(b.ge), vill: ny(b.vill) })); net.last = Date.now(); net.err = '';
     if (net.bud.some((b) => !before.has(b.id) && b.till === n.kod)) fresh = true;
     persist(); sendToken().catch(() => {});
     return fresh;

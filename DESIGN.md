@@ -29,12 +29,19 @@ brainrots är egna påhitt med egna pseudoitalienska namn och byggs i kod som lo
 
 ## Progression (alltid synlig)
 - Storlek i meter och inkomstfaktor syns överst, med nästa mål: «Väx till 2,4 m för att äta Gelatino Giraffino».
-- **69 brainrots** i sex sällsyntheter (Vanlig 16, Sällsynt 15, Episk 14, Legendarisk 10, Mytisk 7, Kosmisk 7), de mest kända memesen högst
+- **83 brainrots** i sex sällsyntheter (Vanlig 19, Sällsynt 19, Episk 17, Legendarisk 13, Mytisk 8, Kosmisk 7), de mest kända memesen högst
   upp (Tung Tung Tung Sahur mytisk; Tralalero, Bombardiro och La Vaca Saturno kosmiska):
   27 riktiga brainrot-memes (0.4, Carl: «brainrot är allas … det finns ingen copyright på dem») – Tung Tung Tung Sahur,
   Tralalero Tralala, Bombardiro Crocodilo, Ballerina Cappuccina, Lirilì Larilà, La Vaca Saturno Saturnita m.fl. – och
   42 egna (0.3). Inget tas från andra spel (Steal a Brainrot, Fortnite). Obs: namnet TUNG TUNG TUNG SAHUR har
-  varumärkesansökningar i USA (2025–26); Carl har valt att ta med det ändå.
+  varumärkesansökningar i USA (2025–26). **2026-12-13 (Carl):** memes med varumärkesansökningar eller
+  rättighetsanspråk ritades om till egna figurer: Tung Tung Tung Sahur → Semaforo Suricato, Ta Ta Ta Ta Sahur → Dado Dalmata,
+  Tralalero → Sottomarino Narvalo, Ballerina Cappuccina → Candela Cigno, Boneca Ambalabu → Annaffiatoio Anatra,
+  Cappuccino Assassino → Pennello Puzzola, Brr Brr Patapim → Lanterna Lemure (`RENAMED` i js/data.js). Tim Cheese (från spelet Steal a Brainrot) → Gomma Bruchina. **+14 riktiga TikTok-memes** (Carl «det ska finnas många fler»):
+  Rhino Toasterino, Tigrrullini Watermellini, Gorillo Watermellondrillo, Girafa Celestre, Talpa di Ferro, Zibra Zubra Zibralini,
+  Graipussi Medussi, Tric Trac Baraboom, Bobrini Cocosini, Barontin Baronto, Frulli Frulla, Chimpanzini Capuchini, Tigroligre
+  Frutonni, Tracotocutulo (js/models-meme-4/5.js). Nu 83 brainrots: 33 memes + 50 egna, K_STEG = 41/82. Ikonen visar
+  vår egen trumma (Tamburino Tok-Tok) igen, inte Tung Tung.
   Storlek 0,26 × 1,075^(i·41/68), inkomst 1,42^(i·41/68), pris = inkomst × 25 s × 1,15^(i·41/68). Med perfekt spel:
   sällsynt ~10 min, episk ~34 min, legendarisk ~1¾ h, mytisk ~3 h, kosmisk ~5 h.
 - **Brainrot-boken**: siluett tills man köpt eller ätit en, med räknare för köpta och uppätna.

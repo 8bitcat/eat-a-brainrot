@@ -16,8 +16,8 @@ const BARA = process.env.BARA ? process.env.BARA.split(',').map(Number) : null;
 const med = (n) => !BARA || BARA.includes(n);
 const ENHET = { iphone: { vp: [402, 874], dpr: 3 }, ipad: { vp: [1032, 1376], dpr: 2 } };
 const RUBRIK = {
-  en: ['Buy brainrots off the belt', 'Hold EAT and grow bigger!', 'Build your brainrot base', 'Collect all 69 brainrots', 'Trade with your friends'],
-  sv: ['Köp brainrots från bandet', 'Håll ÄT och väx dig större!', 'Bygg din brainrot-bas', 'Samla alla 69 brainrots', 'Byt med dina kompisar'],
+  en: ['Buy brainrots off the belt', 'Hold EAT and grow bigger!', 'Build your brainrot base', 'Collect all 83 brainrots', 'Trade with your friends'],
+  sv: ['Köp brainrots från bandet', 'Håll ÄT och väx dig större!', 'Bygg din brainrot-bas', 'Samla alla 83 brainrots', 'Byt med dina kompisar'],
 };
 const browser = await chromium.launch({ headless: true, channel: 'msedge', args: ['--use-angle=d3d11', '--ignore-gpu-blocklist'] });
 const fel = [];

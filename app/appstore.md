@@ -15,7 +15,7 @@ Eat a Brainrot
 
 **Promotional Text**
 ```
-Köp brainrots från bandet, låt dem tjäna pengar i basen – håll sedan ÄT och sluka dem! 69 brainrots från Vanlig till Kosmisk. Byt med kompisar!
+Köp brainrots från bandet, låt dem tjäna pengar i basen – håll sedan ÄT och sluka dem! 83 brainrots från Vanlig till Kosmisk. Byt med kompisar!
 ```
 
 **Description**
@@ -28,7 +28,7 @@ Ett rullband går genom kartan och bär brainrots av alla sällsyntheter. Gå fr
 ÄT FÖR ATT VÄXA
 Inne i ditt hus HÅLLER du ÄT bredvid en brainrot som är mindre än du. Fyra stora tuggor, smulor överallt, en rejäl rap – och Chomp växer. Ju större du är, desto större och sällsyntare brainrots kan du äta, och desto mer tjänar hela basen.
 
-69 BRAINROTS ATT SAMLA
+83 BRAINROTS ATT SAMLA
 Vanlig, Sällsynt, Episk, Legendarisk, Mytisk och Kosmisk – och gyllene som tjänar tre gånger så mycket. Varje brainrot du köper eller äter hamnar i Brainrot-boken.
 
 BYT MED KOMPISAR

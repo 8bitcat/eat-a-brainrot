@@ -1,5 +1,5 @@
 // Sparfilen (localStorage – alla 8bitcat-spel på samma domän delar lagring, därav prefixet) och ekonomin runt den.
-import { SKINS, CREATURES, K, SLOT_START, SLOTS } from './data.js';
+import { SKINS, CREATURES, K, SLOT_START, SLOTS, nyId } from './data.js';
 export const KEY = 'eatabrainrot.save2';      // .save2 = rullbandsversionen (0.2); den gamla rundversionen sparades i .save
 
 const DEF = () => ({
@@ -18,6 +18,10 @@ export const save = (() => {
   if (!Array.isArray(out.base.slots) || out.base.slots.length !== SLOTS.length) out.base.slots = SLOTS.map((_, i) => out.base.slots?.[i] || null);
   for (const sl of out.base.slots) if (sl) delete sl.walk;   // en brainrot som var på väg hem står på sin sockel
   if (!Array.isArray(out.tx)) out.tx = [];
+  // de omritade figurerna (2026-12-13): gamla id:n i socklar, boken och brevlådekön → nya
+  for (const sl of out.base.slots) if (sl) sl.t = nyId(sl.t);
+  for (const k of ['dex', 'seen']) out[k] = Object.fromEntries(Object.entries(out[k] || {}).map(([id, v]) => [nyId(id), v]));
+  for (const q of out.net.queue || []) q.t = nyId(q.t);
   return out;
 })();
 export const persist = () => { save.lastSeen = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { /* privat läge */ } };

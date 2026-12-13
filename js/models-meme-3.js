@@ -197,35 +197,38 @@ export const MEME3 = {
     b.box(0.36, 0.03, 0.03, 0x5a4a6a, [0, 1.3, 0.6], [0, 0, 0]);
     return b.done();
   },
-  tata() {        // Ta Ta Ta Ta Sahur – tekittel med ansikte, ånga ur pipen och en pinne
-    const b = new B(), met = 0xc8ced8, metD = 0x8a93a0, metL = 0xffffff, blk = 0x2a2a33, wood = 0xa8743a, st = 0xf4f8ff;
-    // kitteln
-    b.sph(0.5, met, [0, 0.86, 0], [1, 0.85, 0.95]);
-    b.cyl(0.4, 0.34, 0.1, metD, [0, 0.47, 0], [0, 0, 0], 12);
-    b.cyl(0.29, 0.34, 0.08, metD, [0, 1.25, 0], [0, 0, 0], 12);
-    b.sph(0.28, met, [0, 1.28, 0], [1, 0.45, 1]).sph(0.07, blk, [0, 1.43, 0]);
-    b.sph(0.1, metL, [-0.25, 1.08, 0.32], [1, 1.5, 0.5]);
-    // handtaget över locket
-    const P = []; for (let i = 0; i <= 6; i++) { const t = i / 6 * PI; P.push([Math.cos(t) * 0.34, 1.24 + Math.sin(t) * 0.34, -0.08]); }
-    for (let i = 0; i < 6; i++) { link(b, P[i], P[i + 1], 0.04, 0.04, blk, 5); b.sph(0.04, blk, P[i + 1]); }
-    // pipen + ånga
-    chain(b, [[0.38, 0.8, 0.14], [0.56, 0.95, 0.2], [0.66, 1.12, 0.22]], [0.11, 0.08, 0.06], met);
-    b.tor(0.06, 0.02, metD, [0.66, 1.12, 0.22], [PI / 2, 0, 0]);
-    for (const [x, y, z, r] of [[0.7, 1.26, 0.2, 0.08], [0.76, 1.42, 0.16, 0.11], [0.68, 1.62, 0.12, 0.13], [0.56, 1.78, 0.1, 0.09]]) b.sph(r, st, [x, y, z]);
-    // ansikte
-    b.eye(-0.17, 1.0, 0.42, 0.14).eye(0.17, 1.0, 0.42, 0.14);
-    for (const s of [-1, 1]) b.box(0.14, 0.03, 0.02, blk, [s * 0.17, 1.2, 0.44], [0, 0, -s * 0.25]);
-    b.sph(0.1, 0x5a1a2a, [0, 0.75, 0.43], [1.2, 0.8, 0.4]).sph(0.05, 0xff7a8a, [0, 0.72, 0.46], [1.2, 0.6, 0.3]);
-    for (const s of [-1, 1]) b.sph(0.06, 0xffa0a0, [s * 0.3, 0.86, 0.38], [1, 0.6, 0.4]);
-    // tunna armar, pinnen i vänster hand
-    chain(b, [[0.46, 0.82, 0.04], [0.58, 0.62, 0.1], [0.5, 0.48, 0.24]], [0.03, 0.03, 0.03], blk, 5);
-    b.sph(0.07, 0xffffff, [0.5, 0.46, 0.26]);
-    chain(b, [[-0.46, 0.82, 0.04], [-0.62, 0.7, 0.14], [-0.56, 0.6, 0.3]], [0.03, 0.03, 0.03], blk, 5);
-    b.sph(0.07, 0xffffff, [-0.56, 0.6, 0.3]);
-    link(b, [-0.54, 0.26, 0.28], [-0.6, 1.2, 0.34], 0.05, 0.06, wood, 7);
-    b.sph(0.06, wood, [-0.6, 1.2, 0.34]);
-    // tunna ben + skor
-    for (const s of [-1, 1]) { link(b, [s * 0.16, 0.46, 0], [s * 0.18, 0.08, 0.02], 0.03, 0.03, blk, 5); shoe(b, s * 0.18, 0.0, blk, 0x6a6a74); }
+  dice() {        // Dado Dalmata – stor vit tärning som är en dalmatiner: ettan är nosen, prickarna är fläckarna
+    const b = new B(), wh = 0xfdfdfd, sp = 0x22222e, pink = 0xff8aa8;
+    const C = [0, 0.82, 0], S = 0.5;
+    // rundad tärning av tre korsade lådor
+    b.box(2 * S, 2 * S - 0.1, 2 * S - 0.1, wh, C).box(2 * S - 0.1, 2 * S, 2 * S - 0.1, wh, C).box(2 * S - 0.1, 2 * S - 0.1, 2 * S, wh, C);
+    // prickar: sida (x, y eller z med tecken), u och v i sidans plan
+    const pip = (ax, sg, u, v, r = 0.075) => {
+      const p = ax === 'x' ? [sg * S, u, v] : ax === 'y' ? [u, sg * S, v] : [u, v, sg * S];
+      b.sph(r, sp, [C[0] + p[0], C[1] + p[1], C[2] + p[2]], ax === 'x' ? [0.3, 1, 1] : ax === 'y' ? [1, 0.3, 1] : [1, 1, 0.3]);
+    };
+    const q = 0.25;
+    pip('x', 1, q, -q); pip('x', 1, 0, 0); pip('x', 1, -q, q);
+    for (const u of [-q, q]) for (const v of [-q, q]) pip('x', -1, u, v);
+    pip('y', 1, -q, -q); pip('y', 1, q, q);
+    for (const u of [-0.2, 0.2]) for (const v of [-q, 0, q]) pip('z', -1, u, v);
+    // ansiktet på framsidan: ettan är nosen
+    b.sph(0.15, sp, [C[0] + 0.19, C[1] + 0.16, S - 0.01], [1, 1, 0.25]);
+    b.eye(-0.19, C[1] + 0.16, S + 0.03, 0.12).eye(0.19, C[1] + 0.16, S + 0.03, 0.12);
+    b.sph(0.11, sp, [0, C[1] - 0.06, S + 0.01], [1.25, 0.85, 0.45]);
+    for (const s of [-1, 1]) b.box(0.13, 0.025, 0.02, D, [s * 0.07, C[1] - 0.2, S + 0.01], [0, 0, s * 0.35]);
+    b.sph(0.07, pink, [0.02, C[1] - 0.27, S + 0.01], [1, 0.75, 0.4]);
+    // hängöron som sticker ut åt sidorna
+    for (const s of [-1, 1]) b.sph(0.2, sp, [s * (S + 0.035), C[1] + 0.28, 0.26], [0.22, 1, 0.65], [0, 0, s * 0.22]);
+    // fyra ben med fläckar och tassar
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+      b.cyl(0.1, 0.1, 0.32, wh, [sx * 0.28, 0.16, sz * 0.24], [0, 0, 0], 7);
+      b.sph(0.11, wh, [sx * 0.28, 0.05, sz * 0.24 + 0.05], [1, 0.6, 1.3]);
+      if (sx * sz > 0) b.sph(0.045, sp, [sx * 0.37, 0.2, sz * 0.24], [0.4, 1, 1]);
+    }
+    // svans som viftar uppåt, svart spets
+    chain(b, [[0, C[1] - 0.1, -S + 0.02], [0.06, C[1] + 0.04, -S - 0.24], [0.13, C[1] + 0.3, -S - 0.32]], [0.065, 0.05, 0.04], wh, 6);
+    b.sph(0.05, sp, [0.14, C[1] + 0.34, -S - 0.33]);
     return b.done();
   },
   trulimero() {   // Trulimero Trulicina – fisk (på tvären) med katthuvud på kort hals och fyra människoben

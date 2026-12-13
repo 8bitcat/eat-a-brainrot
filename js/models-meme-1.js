@@ -19,169 +19,179 @@ function smile(b, cx, cy, z, w, curve, r, c = D) {
 }
 
 export const MEME1 = {
-  tungtung() {   // Tung Tung Tung Sahur – trästock med basebollträ
-    const b = new B(), wood = 0xd9a86c, woodD = 0x9a6634, woodL = 0xf3d8a4, ring = 0xb07a44, bat = 0xb87434, batL = 0xe0a85a;
-    // stocken
-    b.cyl(0.34, 0.36, 1.5, wood, [0, 1.2, 0], [0, 0, 0], 12);
-    b.cyl(0.335, 0.335, 0.03, woodL, [0, 1.96, 0], [0, 0, 0], 12);
-    for (const r of [0.24, 0.14]) b.tor(r, 0.016, ring, [0, 1.975, 0], [PI / 2, 0, 0]);
-    b.sph(0.035, ring, [0, 1.975, 0], [1, 0.4, 1]);
-    // bark: mörka ränder runt om, inte över ansiktet
-    for (let i = 0; i < 14; i++) {
-      const a = i / 14 * PI * 2; if (Math.cos(a) > 0.45) continue;
-      b.box(0.045, 1.0 + (i % 3) * 0.16, 0.035, woodD, [Math.sin(a) * 0.35, 1.2 + (i % 2 ? 0.08 : -0.1), Math.cos(a) * 0.35], [0, a, 0]);
-    }
-    for (const [x, y] of [[-0.28, 0.72], [0.27, 1.88], [-0.3, 1.86]]) b.sph(0.06, woodD, [x, y, Math.sqrt(0.36 * 0.36 - x * x) - 0.02], [1, 1.3, 0.6]);
-    // ansiktet: stora ögon, arga bryn, näsa, brett flin
-    b.eye(-0.14, 1.58, 0.29, 0.15).eye(0.14, 1.58, 0.29, 0.15);
-    for (const s of [-1, 1]) b.box(0.2, 0.05, 0.05, woodD, [s * 0.15, 1.78, 0.34], [0, 0, s * 0.35]);
-    b.sph(0.065, 0xc48a50, [0, 1.42, 0.36], [1, 1.2, 0.9]);
-    smile(b, 0, 1.22, 0.345, 0.22, 0.08, 0.055);
-    for (let i = -2; i <= 2; i++) { const t = i / 3; b.box(0.055, 0.04, 0.03, 0xffffff, [t * 0.22, 1.24 + 0.08 * t * t + 0.015, 0.365]); }
-    // vänster arm hänger, höger arm håller trät högt
-    chain(b, [[-0.33, 1.15, 0], [-0.5, 0.88, 0.06], [-0.47, 0.6, 0.12]], [0.045, 0.04, 0.04], wood);
-    b.sph(0.07, wood, [-0.47, 0.57, 0.12]);
-    chain(b, [[0.33, 1.2, 0], [0.6, 1.42, 0.06], [0.63, 1.78, 0.1]], [0.045, 0.04, 0.04], wood);
-    link(b, [0.62, 1.62, 0.1], [0.76, 2.62, -0.04], 0.035, 0.1, bat, 8);
-    b.sph(0.1, bat, [0.76, 2.62, -0.04]).sph(0.055, batL, [0.62, 1.6, 0.1]);
-    link(b, [0.66, 1.95, 0.07], [0.74, 2.5, -0.02], 0.03, 0.05, batL, 5);
-    b.sph(0.075, wood, [0.63, 1.8, 0.1]);
-    // ben och fötter
+  trafficlight() {   // Semaforo Suricato – grönt trafikljus med tre lampor, en surikat står vakt på toppen
+    const b = new B(), box = 0x2f9a5e, boxD = 0x1f6a40, pole = 0x9aa6b8, poleD = 0x5f6a7c, fur = 0xdca65e, furL = 0xf6dfb2, furD = 0x6a4424;
+    // fot och stolpe
+    b.cyl(0.5, 0.5, 0.07, poleD, [0, 0.035, 0], [0, 0, 0], 10);
+    b.cyl(0.3, 0.38, 0.08, pole, [0, 0.11, 0], [0, 0, 0], 10);
+    b.cyl(0.07, 0.08, 0.32, pole, [0, 0.3, 0], [0, 0, 0], 8);
+    b.tor(0.085, 0.016, poleD, [0, 0.3, 0], [PI / 2, 0, 0]);
+    // lådan med röd, gul och grön lampa under skärmar
+    const Y0 = 0.42, T = Y0 + 0.865;
+    b.box(0.56, 0.84, 0.4, box, [0, Y0 + 0.42, 0]);
+    b.box(0.62, 0.05, 0.46, boxD, [0, Y0 + 0.84, 0]).box(0.62, 0.05, 0.46, boxD, [0, Y0, 0]);
+    [0xff3a3a, 0xffb020, 0x3aef6a].forEach((c, i) => {
+      const y = Y0 + 0.68 - i * 0.26;
+      b.cyl(0.115, 0.115, 0.04, boxD, [0, y, 0.205], [PI / 2, 0, 0], 12);
+      b.sph(0.1, c, [0, y, 0.215], [1, 1, 0.45]).sph(0.028, 0xffffff, [-0.04, y + 0.04, 0.26]);
+      b.box(0.27, 0.025, 0.13, boxD, [0, y + 0.115, 0.27], [0.35, 0, 0]);
+    });
+    for (const s of [-1, 1]) b.box(0.03, 0.7, 0.03, boxD, [s * 0.28, Y0 + 0.42, 0.2]);
+    // surikaten står på bakbenen och spanar
+    b.sph(0.19, fur, [0, T + 0.36, -0.02], [0.9, 1.6, 0.85]);
+    b.sph(0.14, furL, [0, T + 0.33, 0.06], [0.9, 1.6, 0.7]);
+    for (const s of [-1, 1]) { b.sph(0.1, fur, [s * 0.11, T + 0.09, 0], [1, 0.9, 1.3]); b.sph(0.065, furD, [s * 0.11, T + 0.03, 0.1], [1, 0.5, 1.4]); }
+    const H = T + 0.8;
+    b.sph(0.16, fur, [0, H, 0.01]);
+    link(b, [0, H - 0.03, 0.1], [0, H - 0.08, 0.33], 0.09, 0.03, fur, 6);
+    b.sph(0.035, furD, [0, H - 0.08, 0.33]);
+    for (const s of [-1, 1]) { b.sph(0.075, furD, [s * 0.075, H + 0.03, 0.11], [1, 1.15, 0.6]); b.sph(0.05, furD, [s * 0.15, H + 0.07, -0.01], [0.6, 1, 1]); }
+    b.eye(-0.075, H + 0.035, 0.13, 0.075).eye(0.075, H + 0.035, 0.13, 0.075);
+    smile(b, 0, H - 0.12, 0.2, 0.04, 0.02, 0.014);
+    // tassarna hålls framför bröstet
     for (const s of [-1, 1]) {
-      chain(b, [[s * 0.15, 0.5, 0], [s * 0.17, 0.27, 0.03], [s * 0.18, 0.07, 0.02]], [0.05, 0.045, 0.045], wood);
-      b.sph(0.11, woodD, [s * 0.18, 0.05, 0.1], [0.9, 0.5, 1.5]);
+      chain(b, [[s * 0.14, T + 0.55, 0.04], [s * 0.15, T + 0.42, 0.17], [s * 0.06, T + 0.47, 0.2]], [0.045, 0.04, 0.035], fur);
+      b.sph(0.04, furD, [s * 0.06, T + 0.47, 0.21]);
+    }
+    // svansen hänger ner längs baksidan
+    chain(b, [[0, T + 0.12, -0.15], [0.05, T - 0.02, -0.26], [0.09, T - 0.3, -0.27], [0.11, T - 0.55, -0.26]], [0.065, 0.05, 0.04, 0.025], fur);
+    b.sph(0.03, furD, [0.11, T - 0.57, -0.26]);
+    return b.done();
+  },
+  submarine() {      // Sottomarino Narvalo – gul ubåt som är en narval, med horn, periskop och stjärtfena
+    const b = new B(), yel = 0xffc81e, yelD = 0xe09a10, yelL = 0xfff0b0, glass = 0x5ad0ff, rim = 0x8a96a8, spot = 0x6f86b8, iv = 0xfff3d6, ivD = 0xd8c49a, Y = 0.56;
+    const X = 0.475, H = 0.45, Z = 0.725, k = (z) => Math.sqrt(1 - (z / Z) ** 2);
+    // skrovet med ljus buk och ringar
+    b.sph(0.5, yel, [0, Y, 0], [X * 2, H * 2, Z * 2]);
+    b.sph(0.5, yelL, [0, Y - 0.09, 0.03], [X * 1.82, H * 1.78, Z * 1.9]);
+    for (const z of [0.3, -0.3]) b.tor(X * k(z), 0.022, yelD, [0, Y, z], [0, 0, 0], [1, H / X, 1]);
+    // fönster på sidorna
+    for (const s of [-1, 1]) for (const z of [0.08, -0.2]) {
+      const r = X * k(z) - 0.01;
+      b.cyl(0.075, 0.075, 0.05, rim, [s * r, Y + 0.06, z], [0, 0, PI / 2], 10);
+      b.sph(0.058, glass, [s * (r + 0.02), Y + 0.06, z], [0.5, 1, 1]);
+    }
+    // narvalsfläckar på ryggen
+    for (const [a, z] of [[-0.7, -0.15], [0.5, -0.4], [0.9, 0.15], [-0.3, -0.5], [0.35, 0.05], [-1.1, 0.25]]) b.sph(0.055, spot, [Math.sin(a) * X * k(z), Y + Math.cos(a) * H * k(z), z], [1, 0.45, 1]);
+    // ansiktet i fören
+    b.eye(-0.15, Y + 0.12, 0.6, 0.14).eye(0.15, Y + 0.12, 0.6, 0.14);
+    smile(b, 0, Y - 0.13, 0.685, 0.1, 0.04, 0.025);
+    for (const s of [-1, 1]) b.sph(0.05, 0xff9a6a, [s * 0.28, Y - 0.06, 0.56], [1, 0.6, 0.4]);
+    // spiralhornet i pannan, ränder i två toner
+    const h0 = [0, Y + 0.28, 0.5], h1 = [0, Y + 0.86, 0.88];
+    for (let i = 0; i < 5; i++) {
+      const t0 = i / 5, t1 = (i + 1) / 5, P = (t) => [0, h0[1] + (h1[1] - h0[1]) * t, h0[2] + (h1[2] - h0[2]) * t];
+      link(b, P(t0), P(t1), 0.075 * (1 - t0) + 0.001, 0.075 * (1 - t1) + 0.001, i % 2 ? ivD : iv, 6);
+    }
+    // tornet med periskop
+    b.cyl(0.13, 0.17, 0.3, yel, [0, Y + 0.52, -0.08], [0, 0, 0], 8, [0.8, 1, 1.5]);
+    b.cyl(0.14, 0.14, 0.04, yelD, [0, Y + 0.68, -0.08], [0, 0, 0], 8, [0.8, 1, 1.5]);
+    for (const s of [-1, 1]) b.cyl(0.035, 0.035, 0.03, rim, [s * 0.11, Y + 0.54, -0.08], [0, 0, PI / 2], 8);
+    link(b, [0, Y + 0.68, -0.16], [0, Y + 1.0, -0.16], 0.03, 0.03, rim, 6);
+    link(b, [0, Y + 1.0, -0.19], [0, Y + 1.0, -0.01], 0.045, 0.045, rim, 6);
+    b.sph(0.034, glass, [0, Y + 1.0, 0.0], [1, 1, 0.5]);
+    // korta bröstfenor som fötter
+    for (const s of [-1, 1]) {
+      link(b, [s * 0.32, Y - 0.22, 0.22], [s * 0.42, 0.06, 0.3], 0.08, 0.06, yelD, 6);
+      b.sph(0.13, yelD, [s * 0.43, 0.05, 0.34], [0.8, 0.3, 1.4], [0, -s * 0.25, 0]);
+    }
+    // stjärten böjer ner och vilar på flukorna
+    chain(b, [[0, Y - 0.05, -0.6], [0, Y - 0.18, -0.8], [0, 0.12, -0.86]], [0.17, 0.1, 0.07], yel, 7);
+    for (const s of [-1, 1]) b.sph(0.17, yelD, [s * 0.16, 0.05, -0.9], [1.2, 0.25, 0.55], [0, s * 0.45, 0]);
+    return b.done();
+  },
+  candle() {         // Candela Cigno – stearinljus som är en vit svan, lågan på huvudet och vaxdroppar
+    const b = new B(), wax = 0xfdfaf0, waxS = 0xece4d4, drip = 0xfff2cf, plate = 0x2fa6c8, gold = 0xf0c040, beak = 0xff8a1a;
+    // ljusfat med handtag och en vaxpöl
+    b.cyl(0.46, 0.4, 0.07, plate, [0, 0.035, 0], [0, 0, 0], 12);
+    b.tor(0.44, 0.03, gold, [0, 0.075, 0], [PI / 2, 0, 0]);
+    b.tor(0.09, 0.028, gold, [0.52, 0.06, 0], [PI / 2, 0, 0]);
+    b.sph(0.34, drip, [0.04, 0.08, 0.06], [1, 0.12, 1]);
+    // svankroppen
+    b.sph(0.36, wax, [0, 0.36, -0.02], [1, 0.78, 1.25]);
+    for (const s of [-1, 1]) {
+      b.sph(0.3, waxS, [s * 0.27, 0.48, -0.1], [0.32, 0.72, 1.1], [0.35, 0, -s * 0.3]);
+      b.sph(0.2, wax, [s * 0.3, 0.6, -0.26], [0.3, 0.6, 1.0], [0.7, 0, -s * 0.35]);
+    }
+    link(b, [0, 0.42, -0.42], [0, 0.66, -0.64], 0.13, 0.0, wax, 5, [1, 1, 0.4]);
+    // halsen: en tjock vaxpelare i en båge
+    chain(b, [[0, 0.48, 0.26], [0, 0.82, 0.35], [0, 1.14, 0.24], [0, 1.4, 0.22]], [0.13, 0.12, 0.11, 0.11], wax, 8);
+    // huvudet med näbb och svart knöl
+    const H = 1.48;
+    b.sph(0.17, wax, [0, H, 0.24]);
+    link(b, [0, H - 0.04, 0.36], [0, H - 0.08, 0.58], 0.07, 0.02, beak, 6);
+    b.sph(0.04, D, [0, H - 0.03, 0.4], [1.3, 1, 0.8]);
+    b.eye(-0.085, H + 0.05, 0.35, 0.085).eye(0.085, H + 0.05, 0.35, 0.085);
+    for (const s of [-1, 1]) b.sph(0.035, 0xffa0b8, [s * 0.14, H - 0.05, 0.33], [1, 0.6, 0.4]);
+    // veken och lågan
+    b.cyl(0.014, 0.014, 0.1, D, [0, H + 0.2, 0.22]);
+    b.sph(0.09, 0xff8a1a, [0, H + 0.33, 0.22], [1, 1.6, 1]);
+    b.cone(0.065, 0.16, 0xff8a1a, [0, H + 0.48, 0.22]);
+    b.sph(0.06, 0xffd23a, [0, H + 0.32, 0.27], [1, 1.5, 1]).sph(0.03, 0xffffff, [0, H + 0.28, 0.32], [1, 1.4, 1]);
+    // vaxdroppar som runnit ner
+    for (const [x, y, z, l] of [[-0.13, H - 0.02, 0.16, 1], [0.12, H - 0.04, 0.12, 0.8], [0.1, 1.1, 0.33, 1.2], [-0.1, 0.85, 0.42, 1], [0.25, 0.4, 0.3, 1.1], [-0.27, 0.36, 0.26, 0.9]]) {
+      b.sph(0.032, drip, [x, y, z], [0.9, 1.6 * l, 0.8]).sph(0.036, drip, [x, y - 0.05 * l, z + 0.005]);
     }
     return b.done();
   },
-  tralalero() {  // Tralalero Tralala – blågrå haj på tre ben i blå sneakers
-    const b = new B(), grey = 0x6f90b4, greyD = 0x4f6f92, wht = 0xf4f6fa, shoe = 0x2f6fe0, shoeD = 0x1f4fb0, gum = 0x8a2030, T = -0.25;
-    // kroppen, nosen lite uppåt
-    b.sph(0.5, grey, [0, 1.0, 0], [0.64, 0.64, 1.25], [T, 0, 0]);
-    b.sph(0.5, wht, [0, 0.93, 0.05], [0.57, 0.57, 1.15], [T, 0, 0]);
-    // ögon på sidan av huvudet
-    for (const s of [-1, 1]) b.eye(s * 0.2, 1.22, 0.3, 0.13);
-    // munnen med tänder, ett stort leende
-    b.sph(0.2, D, [0, 0.99, 0.55], [1.2, 0.36, 0.55], [T, 0, 0]);
-    b.sph(0.16, gum, [0, 0.96, 0.57], [1.1, 0.2, 0.55], [T, 0, 0]);
-    for (let i = -3; i <= 3; i++) { const z = 0.66 - i * i * 0.012; b.cone(0.028, 0.07, wht, [i * 0.05, 1.03 - i * i * 0.004, z], [PI, 0, 0], 4); }
-    for (let i = -2; i <= 2; i++) { const z = 0.63 - i * i * 0.014; b.cone(0.025, 0.055, wht, [i * 0.055, 0.93, z], [0, 0, 0], 4); }
-    // gälar
-    for (const s of [-1, 1]) for (const dz of [0.06, -0.03, -0.12]) b.box(0.02, 0.15, 0.025, greyD, [s * 0.3, 1.04, dz], [0.2, 0, 0]);
-    // ryggfena, bröstfenor, stjärt
-    b.cone(0.24, 0.48, grey, [0, 1.48, -0.16], [-0.45, 0, 0], 4, [0.35, 1, 1]);
-    for (const s of [-1, 1]) b.sph(0.22, greyD, [s * 0.36, 0.88, 0.08], [1, 0.2, 0.6], [0, s * 0.5, -s * 0.45]);
-    link(b, [0, 0.86, -0.42], [0, 0.82, -0.6], 0.15, 0.07, grey, 7);
-    link(b, [0, 0.82, -0.58], [0, 1.16, -0.78], 0.13, 0.0, grey, 5, [0.3, 1, 1]);
-    link(b, [0, 0.82, -0.58], [0, 0.6, -0.72], 0.1, 0.0, grey, 5, [0.3, 1, 1]);
-    // tre ben i blå sneakers
-    for (const [x, z] of [[-0.18, 0.16], [0.18, 0.16], [0, -0.3]]) {
-      chain(b, [[x, 0.78, z], [x * 1.1, 0.45, z + 0.02], [x * 1.1, 0.16, z]], [0.085, 0.075, 0.065], grey);
-      const X = x * 1.1;
-      b.box(0.2, 0.06, 0.36, wht, [X, 0.03, z + 0.06]);
-      b.sph(0.13, shoe, [X, 0.11, z + 0.04], [0.78, 0.55, 1.3]);
-      b.sph(0.08, wht, [X, 0.08, z + 0.2], [1, 0.6, 0.7]);
-      b.tor(0.065, 0.02, shoeD, [X, 0.17, z - 0.02], [PI / 2, 0, 0]);
-      for (const dz of [0.06, 0.12]) b.box(0.1, 0.018, 0.025, wht, [X, 0.17 - dz * 0.25, z + dz]);
+  wateringcan() {    // Annaffiatoio Anatra – mintgrön vattenkanna som är en anka, pipen är näbben
+    const b = new B(), can = 0x4fc39a, canD = 0x2f9a74, met = 0xc8d0dc, metD = 0x8a94a4, wht = 0xfdfdf8, whtS = 0xe2e6ee, org = 0xff9a1a, orgD = 0xe0701a, Y = 0.16;
+    // ankfötter med simhud
+    for (const s of [-1, 1]) {
+      link(b, [s * 0.18, Y + 0.12, 0.08], [s * 0.2, 0.04, 0.12], 0.045, 0.04, org, 5);
+      b.sph(0.14, org, [s * 0.2, 0.03, 0.24], [1, 0.22, 1.2]);
+      for (const a of [-0.45, 0, 0.45]) b.sph(0.03, orgD, [s * 0.2 + Math.sin(a) * 0.12, 0.04, 0.24 + Math.cos(a) * 0.15], [1, 0.6, 1]);
     }
+    // kannan: botten, kropp, metallband och kupigt lock
+    b.cyl(0.42, 0.44, 0.06, metD, [0, Y + 0.03, 0], [0, 0, 0], 12, [1, 1, 1.15]);
+    b.cyl(0.39, 0.43, 0.72, can, [0, Y + 0.42, 0], [0, 0, 0], 12, [1, 1, 1.15]);
+    b.tor(0.43, 0.026, met, [0, Y + 0.13, 0], [PI / 2, 0, 0], [1, 1.15, 1]);
+    b.tor(0.395, 0.026, met, [0, Y + 0.76, 0], [PI / 2, 0, 0], [1, 1.15, 1]);
+    b.sph(0.39, canD, [0, Y + 0.78, 0], [1, 0.25, 1.15]);
+    b.sph(0.12, 0x6ad0ff, [0, Y + 0.45, 0.47], [1, 1.3, 0.3]).sph(0.04, 0xffffff, [-0.03, Y + 0.5, 0.5]);
+    // handtaget bak, med stjärtfjädrar på toppen
+    chain(b, [[0, Y + 0.7, -0.4], [0, Y + 0.92, -0.62], [0, Y + 0.7, -0.8], [0, Y + 0.42, -0.74], [0, Y + 0.26, -0.48]], [0.045, 0.045, 0.045, 0.045, 0.045], met);
+    for (const a of [-0.35, 0, 0.35]) link(b, [Math.sin(a) * 0.03, Y + 0.92, -0.64], [Math.sin(a) * 0.14, Y + 1.12, -0.74], 0.06, 0.0, wht, 5);
+    // vingar på sidorna
+    for (const s of [-1, 1]) {
+      b.sph(0.3, wht, [s * 0.42, Y + 0.45, -0.06], [0.24, 0.68, 1.1], [0.2, 0, s * 0.1]);
+      for (const dy of [-0.08, 0.06]) link(b, [s * 0.45, Y + 0.38 + dy, -0.22], [s * 0.47, Y + 0.32 + dy, -0.45], 0.07, 0.0, whtS, 4);
+    }
+    // ankhuvudet på toppen
+    const H = Y + 1.08;
+    b.cyl(0.13, 0.17, 0.3, wht, [0, Y + 0.86, 0.18]);
+    b.sph(0.25, wht, [0, H, 0.2]);
+    b.eye(-0.1, H + 0.06, 0.39, 0.1).eye(0.1, H + 0.06, 0.39, 0.1);
+    for (const s of [-1, 1]) b.sph(0.045, 0xffa0b8, [s * 0.18, H - 0.07, 0.36], [1, 0.6, 0.4]);
+    b.sph(0.06, wht, [0.02, H + 0.25, 0.18], [1, 1.4, 1]);
+    // pipen = näbben, platt och orange, med stril i spetsen
+    const p0 = [0, H - 0.06, 0.38], p1 = [0, H - 0.16, 0.72], p2 = [0, H - 0.19, 0.82];
+    link(b, p0, p1, 0.09, 0.055, org, 8, [1, 1, 0.55]);
+    link(b, p1, p2, 0.06, 0.11, orgD, 8, [1, 1, 0.6]);
+    for (const x of [-0.05, 0, 0.05]) for (const t of [-0.03, 0.03]) b.sph(0.014, D, [x, p2[1] + t * 0.96, p2[2] + 0.012 - t * 0.28]);
     return b.done();
   },
-  ballerina() {  // Ballerina Cappuccina – ballerina med cappuccinokopp som huvud
-    const b = new B(), skin = 0xf3c9a5, pink = 0xff7fb6, pinkL = 0xffc2de, cup = 0xfbfbfb, cupD = 0xdedee6, coffee = 0x7a4a28, foam = 0xf1dcb8;
-    // ben på tå
-    for (const s of [-1, 1]) {
-      link(b, [s * 0.075, 0.9, 0], [s * 0.06, 0.22, 0.01], 0.055, 0.04, skin, 6);
-      link(b, [s * 0.06, 0.26, 0.01], [s * 0.055, 0.0, 0.03], 0.048, 0.022, pink, 6);
-      for (const dy of [0.3, 0.36]) b.tor(0.045, 0.012, pink, [s * 0.062, dy, 0.01], [PI / 2, 0, 0]);
-    }
-    // höfter, tutu, kropp
-    b.sph(0.18, pink, [0, 0.98, 0], [1, 0.8, 0.75]);
-    b.cyl(0.2, 0.5, 0.12, pinkL, [0, 0.99, 0], [0, 0, 0], 12);
-    b.cyl(0.46, 0.4, 0.06, pink, [0, 1.06, 0], [0, 0, 0], 12);
-    for (let i = 0; i < 12; i++) { const a = i / 12 * PI * 2; b.sph(0.075, i % 2 ? pinkL : pink, [Math.sin(a) * 0.5, 0.95, Math.cos(a) * 0.5], [1.2, 0.6, 1.2]); }
-    b.cyl(0.17, 0.12, 0.42, pink, [0, 1.25, 0], [0, 0, 0], 8);
-    b.sph(0.17, pink, [0, 1.44, 0], [1, 0.4, 0.7]);
-    b.cyl(0.05, 0.05, 0.12, skin, [0, 1.5, 0]);
-    // koppen som huvud, med fat
-    b.cyl(0.34, 0.28, 0.04, cupD, [0, 1.54, 0], [0, 0, 0], 12);
-    b.cyl(0.3, 0.22, 0.38, cup, [0, 1.75, 0], [0, 0, 0], 12);
-    b.tor(0.3, 0.02, cupD, [0, 1.94, 0], [PI / 2, 0, 0]);
-    b.cyl(0.285, 0.285, 0.03, coffee, [0, 1.93, 0], [0, 0, 0], 12);
-    b.sph(0.25, foam, [0, 1.95, 0], [1, 0.28, 1]);
-    for (const [x, z] of [[0.12, 0.08], [-0.1, -0.1], [0.06, -0.14], [-0.14, 0.06]]) b.sph(0.07, 0xfff4e0, [x, 1.99, z], [1, 0.5, 1]);
-    b.sph(0.05, coffee, [-0.03, 2.01, 0.03], [1, 0.4, 1]).sph(0.05, coffee, [0.04, 2.01, 0.03], [1, 0.4, 1]);
-    b.cone(0.05, 0.07, coffee, [0.005, 2.01, 0.08], [PI / 2, 0, 0], 4, [1, 1, 0.4]);
-    b.tor(0.1, 0.032, cup, [0.33, 1.77, 0], [0, 0, 0]);
-    // ansiktet på koppen
-    b.eye(-0.1, 1.79, 0.24, 0.095).eye(0.1, 1.79, 0.24, 0.095);
-    for (const s of [-1, 1]) for (const k of [-1, 0, 1]) b.box(0.012, 0.05, 0.012, D, [s * 0.1 + k * 0.035, 1.89, 0.28], [0, 0, -k * 0.4]);
-    b.sph(0.04, 0xe8305a, [0, 1.65, 0.27], [1.4, 0.7, 0.5]);
-    for (const s of [-1, 1]) b.sph(0.045, 0xffa0b8, [s * 0.18, 1.68, 0.23], [1, 0.6, 0.4]);
-    // armarna i en båge över huvudet
-    for (const s of [-1, 1]) {
-      chain(b, [[s * 0.16, 1.4, 0], [s * 0.42, 1.78, 0.02], [s * 0.36, 2.1, 0.03], [s * 0.08, 2.24, 0.04]], [0.04, 0.034, 0.032, 0.03], skin);
-      b.sph(0.045, skin, [s * 0.07, 2.24, 0.04]);
-    }
-    return b.done();
-  },
-  boneca() {     // Boneca Ambalabu – groda i ett bildäck på människoben
-    const b = new B(), tire = 0x26262c, tread = 0x3e3e48, frog = 0x5cbf4a, frogD = 0x3a8f30, belly = 0xcdeb98, skin = 0xe0a47c, skinD = 0xc08060, Y = 1.18;
-    // människobenen under däcket
-    for (const s of [-1, 1]) {
-      chain(b, [[s * 0.16, Y - 0.35, 0], [s * 0.19, 0.42, 0.06], [s * 0.18, 0.1, 0]], [0.1, 0.08, 0.065], skin);
-      b.sph(0.11, skin, [s * 0.18, 0.05, 0.1], [0.9, 0.5, 1.6]);
-      for (const t of [-1, 0, 1]) b.sph(0.03, skinD, [s * 0.18 + t * 0.04, 0.04, 0.26], [1, 0.8, 1]);
-      for (const [dy, dx] of [[0.3, 0.02], [0.22, -0.03], [0.5, 0.0]]) b.box(0.012, 0.05, 0.012, 0x6a4030, [s * 0.18 + dx, dy, 0.1], [0.3, 0, dx * 10]);
-    }
-    // grodkroppen i hålet
-    b.sph(0.3, frog, [0, Y, 0], [1, 1, 0.8]).sph(0.24, belly, [0, Y - 0.04, 0.1], [1, 1, 0.55]);
-    // däcket
-    b.add(new THREE.TorusGeometry(0.4, 0.19, 8, 16), tire, [0, Y, 0], [0, 0, 0], [1, 1, 1.35]);
-    for (let i = 0; i < 16; i++) { const a = i / 16 * PI * 2; b.box(0.05, 0.1, 0.48, tread, [Math.cos(a) * 0.58, Y + Math.sin(a) * 0.58, 0], [0, 0, a]); }
-    b.tor(0.3, 0.025, 0x5a5a66, [0, Y, 0.22]);
-    // grodhuvudet ovanpå däcket
-    const H = Y + 0.6;
-    b.sph(0.36, frog, [0, H, 0.04], [1.3, 0.78, 1.05]);
-    b.sph(0.3, belly, [0, H - 0.1, 0.12], [1.2, 0.5, 1]);
-    for (const s of [-1, 1]) { b.sph(0.17, frog, [s * 0.22, H + 0.22, 0.08]); b.eye(s * 0.22, H + 0.26, 0.18, 0.15); }
-    b.sph(0.3, D, [0, H - 0.08, 0.31], [1.35, 0.07, 0.4]);
-    for (const s of [-1, 1]) b.sph(0.025, D, [s * 0.32, H - 0.05, 0.27]);
-    for (const s of [-1, 1]) b.sph(0.022, frogD, [s * 0.05, H + 0.06, 0.38]);
-    for (const [x, z] of [[-0.3, -0.1], [0.32, 0.05], [0.1, -0.2], [-0.12, 0.22]]) b.sph(0.05, frogD, [x, H + 0.15, z], [1, 0.4, 1]);
-    // grodarmar som håller i däcket
-    for (const s of [-1, 1]) {
-      chain(b, [[s * 0.22, Y + 0.12, 0.1], [s * 0.38, Y + 0.05, 0.24], [s * 0.46, Y - 0.12, 0.3]], [0.06, 0.05, 0.045], frog);
-      for (const a of [-0.5, 0, 0.5]) link(b, [s * 0.46, Y - 0.12, 0.3], [s * (0.46 + Math.sin(a) * 0.1), Y - 0.12 - Math.cos(a) * 0.1, 0.33], 0.025, 0.02, frog, 4);
-    }
-    return b.done();
-  },
-  tim() {        // Tim Cheese – mus av en ostbit
-    const b = new B(), yel = 0xffd23a, rind = 0xf0b020, hole = 0xc8901a, pink = 0xff9eb0;
-    // kroppen: ett ostblock med hål
-    b.cyl(0.4, 0.4, 0.56, yel, [0, 0.42, -0.02], [0, PI, 0], 3);
-    b.cyl(0.41, 0.41, 0.04, rind, [0, 0.14, -0.02], [0, PI, 0], 3);
-    for (const [x, y, r] of [[-0.15, 0.55, 0.06], [0.14, 0.34, 0.05], [0.05, 0.6, 0.035], [-0.05, 0.28, 0.03]]) b.sph(r, hole, [x, y, 0.18], [1, 1, 0.4]);
-    for (const s of [-1, 1]) for (const [t, y, r] of [[0.3, 0.5, 0.05], [0.6, 0.3, 0.04]]) b.sph(r, hole, [s * (0.35 - t * 0.35), y, 0.18 - t * 0.6], [1, 1, 1]);
-    // huvudet: en ostkil med spetsen framåt = nosen
-    const H = 0.86;
-    b.cyl(0.42, 0.42, 0.36, yel, [0, H, 0.05], [0, 0, 0], 3);
-    for (const [x, z, r] of [[-0.12, -0.05, 0.06], [0.14, -0.08, 0.05], [0.0, 0.22, 0.035]]) b.sph(r, hole, [x, H + 0.18, z], [1, 0.35, 1]);
-    for (const s of [-1, 1]) for (const [t, y, r] of [[0.25, 0.02, 0.06], [0.6, 0.1, 0.045], [0.45, -0.1, 0.035]]) b.sph(r, hole, [s * 0.36 * (1 - t), H + y, -0.16 + t * 0.63]);
-    b.eye(-0.12, H + 0.22, 0.12, 0.13).eye(0.12, H + 0.22, 0.12, 0.13);
-    b.sph(0.06, pink, [0, H + 0.02, 0.48]);
-    b.sph(0.035, D, [0, H - 0.08, 0.38], [1.3, 0.6, 0.6]);
-    for (const s of [-1, 1]) for (const dy of [0.03, -0.03]) b.box(0.24, 0.01, 0.01, D, [s * 0.12, H + dy, 0.42], [0, s * 0.35, s * dy * 4]);
-    // musöron
-    for (const s of [-1, 1]) {
-      b.cyl(0.15, 0.15, 0.04, yel, [s * 0.22, H + 0.36, -0.06], [PI / 2, 0, s * 0.2], 10);
-      b.cyl(0.1, 0.1, 0.045, pink, [s * 0.22, H + 0.36, -0.05], [PI / 2, 0, s * 0.2], 10);
-    }
-    // armar, fötter, svans
-    for (const s of [-1, 1]) {
-      link(b, [s * 0.2, 0.6, 0.12], [s * 0.18, 0.46, 0.3], 0.04, 0.035, pink, 5); b.sph(0.05, pink, [s * 0.18, 0.45, 0.31]);
-      b.sph(0.09, pink, [s * 0.15, 0.06, 0.16], [0.9, 0.5, 1.5]);
-      link(b, [s * 0.15, 0.16, 0.06], [s * 0.15, 0.06, 0.12], 0.04, 0.04, pink, 5);
-    }
-    chain(b, [[0, 0.25, -0.38], [0, 0.22, -0.55], [0, 0.4, -0.66], [0, 0.62, -0.6], [0, 0.72, -0.48]], [0.035, 0.03, 0.025, 0.02, 0.015], pink, 5);
+  eraser() {         // Gomma Bruchina – rosa och blått radergummi som är en larv i segment
+    const b = new B(), pink = 0xff7aa8, pinkL = 0xffb2cc, blue = 0x4a8ef0, blueL = 0x9cc4ff, paper = 0xfaf6ea;
+    // segmenten bakifrån, kroppen svänger i en båge åt sidan
+    const SEG = [[-0.53, 0.13, -0.33, 1.3, 0.28, 0.22, 0.24, blue], [-0.32, 0.15, -0.26, 1.0, 0.32, 0.26, 0.26, pink], [-0.1, 0.16, -0.12, 0.6, 0.34, 0.28, 0.26, blue]];
+    for (const [x, y, z, a, w, h, d, c] of SEG) b.box(w, h, d, c, [x, y, z], [0, a, 0]);
+    b.box(0.34, 0.27, 0.15, paper, [-0.32, 0.15, -0.26], [0, 1.0, 0]).box(0.345, 0.05, 0.155, blue, [-0.32, 0.2, -0.26], [0, 1.0, 0]);
+    b.box(0.34, 0.3, 0.26, pink, [0, 0.38, 0.06], [-0.55, 0, 0]);
+    // huvudet: ett rosa block med nött hörn
+    const H = 0.7;
+    b.box(0.42, 0.36, 0.32, pink, [0, H, 0.14]);
+    b.sph(0.08, pinkL, [0.19, H + 0.16, 0.18], [1, 0.6, 1]);
+    b.eye(-0.1, H + 0.04, 0.31, 0.11).eye(0.1, H + 0.04, 0.31, 0.11);
+    smile(b, 0, H - 0.11, 0.305, 0.07, 0.025, 0.02);
+    for (const s of [-1, 1]) b.sph(0.04, 0xff4a80, [s * 0.17, H - 0.07, 0.3], [1, 0.6, 0.4]);
+    // antenner
+    for (const s of [-1, 1]) { link(b, [s * 0.09, H + 0.17, 0.1], [s * 0.18, H + 0.4, 0.14], 0.02, 0.015, D, 4); b.sph(0.045, blueL, [s * 0.18, H + 0.42, 0.14]); }
+    // små armar och fötter under varje segment
+    for (const s of [-1, 1]) { link(b, [s * 0.16, 0.5, 0.12], [s * 0.21, 0.4, 0.26], 0.035, 0.03, pink, 5); b.sph(0.04, pink, [s * 0.21, 0.4, 0.27]); }
+    for (const [x, , z, a] of SEG) for (const s of [-1, 1]) b.sph(0.04, D, [x + s * 0.11 * Math.cos(a), 0.035, z - s * 0.11 * Math.sin(a)], [1, 0.9, 1.1]);
+    // radersmulor
+    for (const [x, z, c] of [[0.32, 0.2, pinkL], [0.36, 0.08, pink], [-0.22, 0.24, blueL]]) b.sph(0.03, c, [x, 0.03, z]);
     return b.done();
   },
   blueberry() {  // Blueberrinni Octopussini – blåbär med bläckfiskarmar

@@ -327,7 +327,7 @@ function handleEvents() {
         if (n > lastEdible && lastEdible >= 0) {
           setTimeout(() => { sfx('star'); toast(t('canEatNow', { name: CREATURES[n - 1].name })); }, 1900);
           if (!save.st8vinst) { save.st8vinst = 1; st8('forsta_vinst'); }   // första gången slemmet vuxit till en ny sort
-          if ([5, 10, 20, 30, 45, 60, 69].includes(n)) st8('kan_ata_' + n);   // milstolpar i tratten
+          if ([5, 10, 20, 30, 45, 60, 70, 83].includes(n)) st8('kan_ata_' + n);   // milstolpar i tratten
           if (n >= 20) glad('vaxte');   // tidigt växer man ofta – räknas först när man kommit en bit
         }
         lastEdible = n;
@@ -420,7 +420,7 @@ function thumb(id) {
     thumbR.s.add(new THREE.HemisphereLight(0xffffff, 0x88aa66, 1.6)); const d = new THREE.DirectionalLight(0xffffff, 1.8); d.position.set(3, 6, 5); thumbR.s.add(d);
   }
   const g = crGeo[id], h = g.userData.height || 1.5, m = new THREE.Mesh(g, LAM); m.rotation.y = 0.55; thumbR.s.add(m);
-  // ramas in efter figurens storlek (höga figurer som Tung Tung blev pyttesmå med ett fast avstånd)
+  // ramas in efter figurens storlek (höga figurer som trafikljuset (förr Tung Tung) blev pyttesmå med ett fast avstånd)
   const size = Math.max(1.3, Math.hypot(h * 0.5, 1)); thumbR.c.position.set(0, h * 0.5 + size * 0.55, size * 3.6); thumbR.c.lookAt(0, h * 0.5, 0);
   const bg = scene.background; renderer.setRenderTarget(thumbR.rt); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(thumbR.s, thumbR.c);
   renderer.readRenderTargetPixels(thumbR.rt, 0, 0, S, S, thumbR.px); renderer.setRenderTarget(null); thumbR.s.remove(m); scene.background = bg;

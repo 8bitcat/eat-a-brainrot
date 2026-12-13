@@ -1,5 +1,5 @@
 // Byten i spelet på riktigt: två webbläsare (Anna och Bo) mot eatabrainrot.8bitcat.io. Anna lägger till Bo, budar sin
-// gyllene Tung Tung mot Bos Tralalero med knapparna i rutan «Vänner», Bo trycker BYT!, och båda baserna kollas.
+// gyllene Semaforo mot Bos Sottomarino med knapparna i rutan «Vänner», Bo trycker BYT!, och båda baserna kollas.
 //   node tools/trade-test.mjs [bredd] [höjd]      (servern: node tools/serve.mjs)  → shots/trade-*.png
 // Testspelarna tas bort på slutet (/test/stada, nyckeln i C:\Users\palss\.secrets\eatabrainrot-test.txt).
 import { createRequire } from 'node:module';
@@ -26,8 +26,8 @@ async function player(name, slots) {
 const S = (t, g = 0) => ({ t, g, acc: 5 });
 const slotsOf = (p) => p.evaluate(() => window.__eab.world.player.slots.map((s) => s && (s.g ? 'G:' : '') + s.t + (s.walk ? '*' : '')));
 try {
-  const A = await player('Anna', [S('tungtung', 1), S('tim'), S('tomato')]);
-  const B = await player('Bo', [S('tralalero'), S('snail')]);
+  const A = await player('Anna', [S('trafficlight', 1), S('eraser'), S('tomato')]);
+  const B = await player('Bo', [S('submarine'), S('snail')]);
   // Anna: rutan Vänner → skaffa vänkod med knappen
   await A.evaluate(() => window.__eab.openPanel('friends'));
   await A.waitForTimeout(400); await A.screenshot({ path: SHOTS + 'trade-1-start.png' });
@@ -41,14 +41,14 @@ try {
   await A.waitForSelector('.row.friend', { timeout: 15000 });
   await A.screenshot({ path: SHOTS + 'trade-2-friend.png' });
   ok(true, 'Bo syns i Annas vänlista');
-  // välj Bo → vill ha Tralalero, ge gyllene Tung Tung → Skicka bud
+  // välj Bo → vill ha Sottomarino, ge gyllene Semaforo → Skicka bud
   await A.click('.row.friend button'); await A.waitForSelector('.picks');
   await A.locator('.picks').nth(0).locator('.pick').first().click(); await A.waitForTimeout(200);
   await A.locator('.picks').nth(1).locator('.pick').first().click(); await A.waitForTimeout(200);
   await A.screenshot({ path: SHOTS + 'trade-3-pick.png' });
   await A.click('.frbtns button.gold');
   await A.waitForFunction(() => window.__eab.FR.outgoingBids().length === 1, null, { timeout: 15000 });
-  ok((await slotsOf(A))[0] === null, 'Annas Tung Tung ligger som pant (borta ur basen): ' + JSON.stringify(await slotsOf(A)));
+  ok((await slotsOf(A))[0] === null, 'Annas Semaforo ligger som pant (borta ur basen): ' + JSON.stringify(await slotsOf(A)));
   await A.waitForTimeout(600); await A.screenshot({ path: SHOTS + 'trade-4-sent.png' });
   // Bo: rutan Vänner visar budet → BYT!
   await B.evaluate(() => window.__eab.openPanel('friends'));
@@ -56,15 +56,15 @@ try {
   ok(await B.evaluate(() => !document.querySelector('#frBadge').hidden), 'Bo har en bricka på Vänner-knappen');
   await B.screenshot({ path: SHOTS + 'trade-5-offer.png' });
   await B.click('.bid .frbtns button.gold');
-  await B.waitForFunction(() => window.__eab.world.player.slots.some((s) => s && s.t === 'tungtung' && s.g), null, { timeout: 30000 });
-  ok(true, 'Bo fick den gyllene Tung Tung: ' + JSON.stringify(await slotsOf(B)));
-  ok(!(await slotsOf(B)).some((s) => s && s.includes('tralalero')), 'Bos Tralalero är borta');
+  await B.waitForFunction(() => window.__eab.world.player.slots.some((s) => s && s.t === 'trafficlight' && s.g), null, { timeout: 30000 });
+  ok(true, 'Bo fick den gyllene Semaforo: ' + JSON.stringify(await slotsOf(B)));
+  ok(!(await slotsOf(B)).some((s) => s && s.includes('submarine')), 'Bos Sottomarino är borta');
   await B.evaluate(() => window.__eab.openPanel('book')); await B.evaluate(() => document.querySelector('#pclose').click());
   await B.waitForTimeout(1500); await B.screenshot({ path: SHOTS + 'trade-6-arrived.png' });
-  // Anna får Tralalero vid nästa synk (8 s med rutan öppen)
-  await A.waitForFunction(() => window.__eab.world.player.slots.some((s) => s && s.t === 'tralalero'), null, { timeout: 40000 });
-  ok(true, 'Anna fick Tralalero: ' + JSON.stringify(await slotsOf(A)));
-  ok(await A.evaluate(() => !!window.__eab.save.dex.tralalero), 'Tralalero står i Annas bok');
+  // Anna får Sottomarino vid nästa synk (8 s med rutan öppen)
+  await A.waitForFunction(() => window.__eab.world.player.slots.some((s) => s && s.t === 'submarine'), null, { timeout: 40000 });
+  ok(true, 'Anna fick Sottomarino: ' + JSON.stringify(await slotsOf(A)));
+  ok(await A.evaluate(() => !!window.__eab.save.dex.submarine), 'Sottomarino står i Annas bok');
 } catch (e) { ok(false, 'krasch: ' + (e?.stack || e)); }
 finally {
   let nyckel = ''; try { nyckel = readFileSync('C:/Users/palss/.secrets/eatabrainrot-test.txt', 'utf8').trim(); } catch { /* */ }

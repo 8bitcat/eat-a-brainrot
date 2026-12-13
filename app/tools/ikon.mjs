@@ -1,7 +1,7 @@
 // Appikonen och startbilden till Xcode-projektet: spelets eget slem Chomp (js/models.js) med munnen på vid gavel och
 // Tamburino Tok-Tok (trätrumman) på väg in, mot en solstråle i spelets färger (lime, hjärnrosa, mörklila). Samma low poly-modeller som i
 // spelet, renderade med three.js i Playwright och gjorda till RGB med PIL (Apple nekar ikoner med alfakanal).
-//   node app/tools/ikon.mjs [--byte tungtung] [--vinkel 0.45]
+//   node app/tools/ikon.mjs [--byte drum]  (sedan 2026-12-13 vår egen trumma igen, inte Tung Tung Tung Sahur som har varumärkesanspråk) [--vinkel 0.45]
 //   - ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png   1024×1024 RGB
 //   - Splash.imageset/splash-2732x2732*.png                               himmelsblå startbild
 //   - app/out/ikon.png                                                    för granskning
@@ -15,7 +15,7 @@ import { fileURLToPath } from 'url';
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), ROOT = path.resolve(APP, '..');
 const XC = path.join(APP, 'ios/App/App/Assets.xcassets'), OUT = path.join(APP, 'out');
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i >= 0 ? process.argv[i + 1] : d; };
-const BYTE = arg('byte', 'tungtung'), VINKEL = +arg('vinkel', 0.45);
+const BYTE = arg('byte', 'drum'), VINKEL = +arg('vinkel', 0.45);
 fs.mkdirSync(OUT, { recursive: true });
 
 const SIDA = `<!doctype html><meta charset="utf-8">

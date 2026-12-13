@@ -1,5 +1,7 @@
 // Spelets data utan grafik. Delas av game.js (logik, körs även i node) och main.js.
 // Brainrots: de kända memefigurerna (ingen upphovsrätt, Carl 2026-12-12) och våra egna påhitt. Inget från andra spel.
+// Memes med varumärkesansökningar eller rättighetsanspråk (Tung Tung Sahur-familjen, Tralalero, Ballerina Cappuccina,
+// Boneca Ambalabu, Cappuccino Assassino, Brr Brr Patapim) och Tim Cheese (från spelet Steal a Brainrot) ritades om till egna figurer 2026-12-13 (Apple 2.3.10/5.2, Carl).
 
 // Sällsynthet: vikt på rullbandet och färg på skylten
 export const RARITY = {
@@ -11,40 +13,45 @@ export const RARITY = {
   cosmic:    { w: 0.00005, col: '#3affd8' },
 };
 
-// 69 brainrots i storleks- och sällsynthetsordning, de mest kända memesen högst upp (Carl: «lägg dem i sällsynt ordning»): de riktiga brainrot-memen (0.4, Carl: «brainrot är allas») och våra egna (0.3).
+// 83 brainrots (2026-12-13: +14 riktiga TikTok-memes, Carl «det ska finnas många fler») i storleks- och sällsynthetsordning, de mest kända memesen högst upp (Carl: «lägg dem i sällsynt ordning»): de riktiga brainrot-memen (0.4, Carl: «brainrot är allas») och våra egna (0.3).
 // Storlek, inkomst och pris räknas fram ur platsen i listan, så att stegen blir jämna. Exponenten skalas med
-// K_STEG = 41/68 så att den största är lika stor, dyr och långt bort som när listan var 42 lång:
+// K_STEG = 41/82 så att den största är lika stor, dyr och långt bort som när listan var 42 lång:
 //   r = 0,26 × 1,075^(i·K_STEG) (m, radie – avgör vem som kan äta vem)
 //   inc = 1,42^(i·K_STEG) ($/s i basen)    price = inc × 25 s × 1,15^(i·K_STEG)
 const LIST = [
-  ['tim', 'Tim Cheese', 'common'], ['tomato', 'Pomodorino Pulcino', 'common'], ['trippi', 'Trippi Troppi', 'common'],
+  ['eraser', 'Gomma Bruchina', 'common'], ['tomato', 'Pomodorino Pulcino', 'common'], ['trippi', 'Trippi Troppi', 'common'],
   ['toast', 'Toastolino Frogetti', 'common'], ['bubble', 'Bolla Pesciolina', 'common'], ['blueberry', 'Blueberrinni Octopussini', 'common'],
   ['snail', 'Sneakerino Lumacone', 'common'], ['sock', 'Calzino Canguro', 'common'], ['burbaloni', 'Burbaloni Luliloli', 'common'],
   ['cup', 'Cappuccino Ragnetto', 'common'], ['bulb', 'Lampadina Lucciola', 'common'], ['bananita', 'Bananita Dolfinita', 'common'],
   ['slipper', 'Ciabatta Coccinella', 'common'], ['spijuniro', 'Spijuniro Golubiro', 'common'], ['banana', 'Bananello Pinguino', 'common'],
   ['sponge', 'Spugnetto Granchio', 'common'],
-  ['boneca', 'Boneca Ambalabu', 'rare'], ['cone', 'Conetto Coniglio', 'rare'], ['svinino', 'Svinino Bombondino', 'rare'],
+  ['tric', 'Tric Trac Baraboom', 'common'], ['bobrini', 'Bobrini Cocosini', 'common'], ['barontin', 'Barontin Baronto', 'common'],
+  ['wateringcan', 'Annaffiatoio Anatra', 'rare'], ['cone', 'Conetto Coniglio', 'rare'], ['svinino', 'Svinino Bombondino', 'rare'],
   ['brocco', 'Brocco Bombastico', 'rare'], ['clock', 'Sveglino Criceto', 'rare'], ['chimpanzini', 'Chimpanzini Bananini', 'rare'],
-  ['drum', 'Tamburino Tok-Tok', 'rare'], ['pizza', 'Pizzone Pipistrello', 'rare'], ['assassino', 'Cappuccino Assassino', 'rare'],
-  ['umbrella', 'Ombrello Fenicottero', 'rare'], ['ballerina', 'Ballerina Cappuccina', 'rare'], ['teapot', 'Teiera Riccetta', 'rare'],
-  ['tata', 'Ta Ta Ta Ta Sahur', 'rare'], ['donut', 'Ciambella Castoro', 'rare'], ['backpack', 'Zainetto Koala', 'rare'],
+  ['drum', 'Tamburino Tok-Tok', 'rare'], ['pizza', 'Pizzone Pipistrello', 'rare'], ['brush', 'Pennello Puzzola', 'rare'],
+  ['umbrella', 'Ombrello Fenicottero', 'rare'], ['candle', 'Candela Cigno', 'rare'], ['teapot', 'Teiera Riccetta', 'rare'],
+  ['dice', 'Dado Dalmata', 'rare'], ['donut', 'Ciambella Castoro', 'rare'], ['backpack', 'Zainetto Koala', 'rare'],
+  ['frulli', 'Frulli Frulla', 'rare'], ['graipussi', 'Graipussi Medussi', 'rare'], ['capuchini', 'Chimpanzini Capuchini', 'rare'], ['rhino', 'Rhino Toasterino', 'rare'],
   ['trulimero', 'Trulimero Trulicina', 'epic'], ['giraffe', 'Gelatino Giraffino', 'epic'], ['guitar', 'Chitarrina Volpina', 'epic'],
-  ['bobritto', 'Bobritto Bandito', 'epic'], ['scooter', 'Monopattino Maialino', 'epic'], ['patapim', 'Brr Brr Patapim', 'epic'],
+  ['bobritto', 'Bobritto Bandito', 'epic'], ['scooter', 'Monopattino Maialino', 'epic'], ['lantern', 'Lanterna Lemure', 'epic'],
   ['lion', 'Lavatrice Leoncino', 'epic'], ['glorbo', 'Glorbo Fruttodrillo', 'epic'], ['bin', 'Bidone Procione', 'epic'],
   ['orangutini', 'Orangutini Ananassini', 'epic'], ['board', 'Lavagnetta Lama', 'epic'], ['vacuum', 'Aspirino Formichiere', 'epic'],
   ['cacto', 'Il Cacto Hipopotamo', 'epic'], ['pillow', 'Cuscino Panda', 'epic'],
+  ['zibra', 'Zibra Zubra Zibralini', 'epic'], ['talpa', 'Talpa di Ferro', 'epic'], ['tigroligre', 'Tigroligre Frutonni', 'epic'],
   ['lirili', 'Lirilì Larilà', 'legendary'], ['cactus', 'Cactusso Camaleonte', 'legendary'], ['trombone', 'Trombone Tucano', 'legendary'],
   ['cocofanto', 'Cocofanto Elefanto', 'legendary'], ['sofa', 'Divano Dinosauro', 'legendary'], ['cart', 'Carrellone Rinoceronte', 'legendary'],
   ['bicus', 'Brri Brri Bicus Dicus Bombicus', 'legendary'], ['jar', 'Barattolo Medusina', 'legendary'], ['gusini', 'Bombombini Gusini', 'legendary'],
   ['wardrobe', 'Armadione Orsone', 'legendary'],
+  ['tigrrullini', 'Tigrrullini Watermellini', 'legendary'], ['gorillo', 'Gorillo Watermellondrillo', 'legendary'], ['tracoto', 'Tracotocutulo', 'legendary'],
   ['fridge', 'Frigorifero Gorilla', 'mythic'], ['balloon', 'Mongolfiera Gattona', 'mythic'], ['frigo', 'Frigo Camelo', 'mythic'],
-  ['bus', 'Autobus Balena', 'mythic'], ['tractor', 'Trattorone Toro', 'mythic'], ['tungtung', 'Tung Tung Tung Sahur', 'mythic'],
+  ['bus', 'Autobus Balena', 'mythic'], ['tractor', 'Trattorone Toro', 'mythic'], ['trafficlight', 'Semaforo Suricato', 'mythic'],
   ['lighthouse', 'Faro Fenicione', 'mythic'],
+  ['girafa', 'Girafa Celestre', 'mythic'],
   ['tower', 'Torre Tartaruga', 'cosmic'], ['volcano', 'Vulcano Polpo', 'cosmic'], ['castle', 'Castellone Drago', 'cosmic'],
-  ['tralalero', 'Tralalero Tralala', 'cosmic'], ['bombardiro', 'Bombardiro Crocodilo', 'cosmic'], ['planet', 'Pianeta Mantarossa', 'cosmic'],
+  ['submarine', 'Sottomarino Narvalo', 'cosmic'], ['bombardiro', 'Bombardiro Crocodilo', 'cosmic'], ['planet', 'Pianeta Mantarossa', 'cosmic'],
   ['vaca', 'La Vaca Saturno Saturnita', 'cosmic'],
 ];
-const K_STEG = 41 / 68;
+const K_STEG = 41 / 82;
 const nice = (v) => { if (v < 10) return Math.max(1, Math.round(v)); const e = Math.pow(10, Math.floor(Math.log10(v)) - 1); return Math.round(v / e) * e; };
 let lastInc = 0;   // varje steg ska tjäna minst $1/s mer än förra, annars blir de minsta likadana
 export const CREATURES = LIST.map(([id, name, rar], i) => {
@@ -52,6 +59,10 @@ export const CREATURES = LIST.map(([id, name, rar], i) => {
   return { id, name, rar, idx: i, r: +(0.26 * Math.pow(1.075, e)).toFixed(3), inc, price: nice(inc * 25 * Math.pow(1.15, e)) };
 });
 export const CR = Object.fromEntries(CREATURES.map((c) => [c.id, c]));
+// Gamla id:n (memes med varumärkesanspråk, före 2026-12-13) → nya. Sparfiler och vänners data översätts med nyId().
+export const RENAMED = { tungtung: 'trafficlight', tralalero: 'submarine', ballerina: 'candle', boneca: 'wateringcan', assassino: 'brush', patapim: 'lantern', tata: 'dice', tim: 'eraser' };
+export const nyId = (t) => RENAMED[t] || t;
+
 export const GOLD = { chance: 0.05, mul: 3 };        // gyllene: 3× pris och inkomst, och växer mer när man äter den
 
 // Storlek: man kan äta det som är mindre än EAT × ens egen storlek. Massa = r².
