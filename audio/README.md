@@ -20,5 +20,5 @@ Alla ljudeffekter är gjorda lokalt med AI på Carls dator (2026-12-12), utan in
 | sfx/win.m4a | gåva, byte klart, ny vän | 2 |
 | sfx/gift.m4a | present från en kompis | 2 |
 
-- **Musik** (`music/game.m4a`, ACE-Step): kommer när den har gjorts. Tills dess spelar `js/audio.js` sin syntes.
-- **Lyssna på alla varianter:** https://claude.ai/artifact/VVECuiVqV5ygHYdyWqoJgG
+- **Musik** (`music/game.m4a`): ACE-Step v1 3.5B (Apache 2.0), `gen_eab_musik.py game --fro 1` (seed 1). Italiensk brainrot-tarantella, 150 bpm. `eab_valj.py musik game=1` gör en 70 s slinga.
+- **Lyssna på alla varianter:** https://claude.ai/artifact/WRmsvBe9jnbHCrXB1k2DC3
