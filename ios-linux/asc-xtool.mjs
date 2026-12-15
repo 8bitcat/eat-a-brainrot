@@ -63,10 +63,29 @@ async function signering(ut) {
 
   const bid = (await call('GET', `/v1/bundleIds?filter[identifier]=${BUNDLE}&limit=5`)).data.find((b) => b.attributes.identifier === BUNDLE);
   if (!bid) throw new Error(`inget App ID ${BUNDLE}`);
+  // App ID:ts förmågor styr vad profilen tillåter: push (aps-environment i App.entitlements) och köp i appen.
+  // Utan PUSH_NOTIFICATIONS här avvisar Apple bygget med ITMS-90163 (Greenhouse Grid Logic bygge 1, 13 dec; Eat a Brainrot 1.1 bygge 7 stoppade 15 dec utan GAME_CENTER).
+  // 1.1: GAME_CENTER (com.apple.developer.game-center i App.entitlements, Game Center-pluginen). Gratis förmåga.
+  const har = new Set((await alla(`/v1/bundleIds/${bid.id}/bundleIdCapabilities`)).map((c) => c.attributes.capabilityType));
+  for (const typ of ['PUSH_NOTIFICATIONS', 'IN_APP_PURCHASE', 'GAME_CENTER']) {
+    if (har.has(typ)) continue;
+    await call('POST', '/v1/bundleIdCapabilities', { data: { type: 'bundleIdCapabilities', attributes: { capabilityType: typ }, relationships: { bundleId: rel('bundleIds', bid.id) } } });
+    console.log(`förmåga påslagen på App ID: ${typ}`);
+  }
+  // nycklarna som profilen måste tillåta (paketera.sh stoppar annars, Apple svarar ITMS-90163)
+  const KRAV = ['aps-environment', 'com.apple.developer.game-center'];
   const profiler = await alla(`/v1/bundleIds/${bid.id}/profiles?limit=50`);
   let prof = null;
   for (const p of profiler) {
     if (p.attributes.profileType !== 'IOS_APP_STORE' || p.attributes.profileState !== 'ACTIVE') continue;
+    // en profil gjord innan förmågan slogs på saknar nyckeln → ta bort den, en ny skapas nedan
+    const inne = Buffer.from(p.attributes.profileContent || '', 'base64').toString('latin1');
+    const saknas = KRAV.filter((k) => !inne.includes(`<key>${k}</key>`));
+    if (saknas.length) {
+      await call('DELETE', `/v1/profiles/${p.id}`);
+      console.log(`profil utan ${saknas.join(', ')} borttagen: ${p.attributes.name} (${p.id})`);
+      continue;
+    }
     const cs = await call('GET', `/v1/profiles/${p.id}/certificates?limit=50`);
     if (cs.data.some((c) => c.id === cert.id)) { prof = p; break; }
   }
