@@ -23,7 +23,13 @@ function jwt() {
 }
 const API = 'https://api.appstoreconnect.apple.com';
 async function call(method, p, body, forsok = 0) {
-  const r = await fetch(p.startsWith('http') ? p : API + p, { method, headers: { Authorization: `Bearer ${jwt()}`, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  let r;
+  try { r = await fetch(p.startsWith('http') ? p : API + p, { method, headers: { Authorization: `Bearer ${jwt()}`, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }); }
+  catch (e) {
+    // nätverksavbrott («other side closed»): GET/PATCH går att göra om; POST kan ha gått fram, så den får nästa «allt» rätta
+    if (method !== 'POST' && forsok < 4) { await new Promise((res) => setTimeout(res, 10000)); return call(method, p, body, forsok + 1); }
+    throw e;
+  }
   const txt = await r.text(); let j = null; try { j = JSON.parse(txt); } catch { /* tomt */ }
   // 429 (Apple: för många anrop – 9 prestationer × 15 språk × bild blir många): vänta och försök igen
   if (r.status === 429 && forsok < 8) { await new Promise((res) => setTimeout(res, 30000 * (forsok + 1))); return call(method, p, body, forsok + 1); }
