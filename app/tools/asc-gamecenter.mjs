@@ -183,6 +183,8 @@ if (cmd === 'lista' || cmd === 'allt') {
       antal++;
       const b = await tyst404(call('GET', `/v2/gameCenterAchievementLocalizations/${l.id}/image`));
       if (!b?.data) { utan++; console.log(`UTAN BILD ${a.attributes.vendorIdentifier} ${l.attributes.locale}`); }
+      // en avbruten uppladdning lämnar bilden i AWAITING_UPLOAD – den räknas inte (1.1, book60 pl, 409 vid inskick)
+      else if (b.data.attributes?.assetDeliveryState?.state !== 'COMPLETE') { utan++; console.log(`BILD EJ KLAR ${a.attributes.vendorIdentifier} ${l.attributes.locale} ${b.data.attributes?.assetDeliveryState?.state}`); }
     }
   }
   console.log(`${antal} språkversioner, ${utan} utan bild`); if (utan) process.exit(1);

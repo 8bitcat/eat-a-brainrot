@@ -23,4 +23,15 @@ Rekommenderade val som tagits utan att fråga Carl (rules/appstore.md, autonom-k
 - **Ekonomin** (`DT=1 node tools/economy.mjs 180 0.15 30`): legendarisk efter ~134 min. Månbasens minsta (Razzetto
   Riccio $1.2M) ligger bland Ängens episka, och dess största går långt förbi Ängens kosmiska, så spelet blir längre.
 - 2026-12-15 15:50 · Apple-nyckelns timkvot (3600 anrop, delad av alla sessioner) var slut (`user-hour-rem:-1`). Game Center, köpbilderna och händelsen körs av en kö (scratchpad api-ko.sh) som väntar tills minst 600 anrop finns kvar. Byggkön: jobb 151, BYGGKO rad #107.
+- 2026-12-15 21:00 · Inskick av 1.1 (bygge 7, uppladdat 19:05 med Game Center). inskickskoll 0 fel, APPLE-FEL och
+  grundreglerna avbockade. `asc-gamecenter koll` (~360 anrop) stoppades tre gånger av tornets asc-paus och den delade
+  timkvoten. Rekommenderat val: hoppa över kollen och skicka direkt. Saknas en bild svarar Apple 409 och inget skickas in.
+  Kollen körs bara då. Alla anrop går högst ett var 3:e sekund (tornets regel).
+- 2026-12-15 21:26 · **Inskickad till App Review:** 1.1 bygge 7, reviewSubmission `0e1172d4-df38-4d37-a350-d89c4596f3b7`
+  (WAITING_FOR_REVIEW, AFTER_APPROVAL). I inskicket finns versionen, alla 8 köp, 21 av 22 prestationer och 2 topplistor.
+  Första försöket gav 409 BUILD_INDICATES_GAME_CENTER_ENABLED. Rättat med `asc-gamecenter.mjs koppla 1.1` före utkastet.
+- Rekommenderat val: prestationen «Book Worm» (`eatabrainrot.ach.book60`) kom inte med, eftersom den polska bilden stod som
+  AWAITING_UPLOAD (avbruten uppladdning). Den skickas med nästa version. Inskicket väntade inte på den, eftersom spelet
+  fungerar utan den. Rättning före 1.2: ladda upp `app/store/gc/bilder/book60.png` för pl igen och kör `koll`, som nu kräver COMPLETE.
+- TestFlight: bygge 7 IN_BETA_TESTING, Carl INSTALLED ✓.
 - 2026-12-15 15:55 · PPO (rekommenderat val): ett test «Månbasen först» mot originalet, 50 % av trafiken, samma bilder med Månbasen-bilden först (app/store/ppo-manen). Det skapas och skickas in först när 1.1 är READY_FOR_SALE, eftersom en ny version avbryter ett pågående test.
