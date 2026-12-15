@@ -1,0 +1,29 @@
+{
+  "achievements": {
+    "eat10": { "name": "Atıştırma Vakti", "before": "10 brainrot ye.", "after": "10 brainrot yedin." },
+    "eat50": { "name": "Aç Slime", "before": "50 brainrot ye.", "after": "50 brainrot yedin." },
+    "eat250": { "name": "Dipsiz Göbek", "before": "250 brainrot ye.", "after": "250 brainrot yedin." },
+    "eat1000": { "name": "Brainrot Yutucu", "before": "1.000 brainrot ye.", "after": "1.000 brainrot yedin!" },
+    "buy25": { "name": "İlk Müşteri", "before": "Banttan 25 brainrot satın al.", "after": "25 brainrot satın aldın." },
+    "buy150": { "name": "Bandın Müdavimi", "before": "Banttan 150 brainrot satın al.", "after": "150 brainrot satın aldın." },
+    "buy600": { "name": "Bant Kralı", "before": "Banttan 600 brainrot satın al.", "after": "600 brainrot satın aldın." },
+    "book25": { "name": "Koleksiyoncu", "before": "25 farklı brainrot bul.", "after": "Brainrot Kitabında 25 brainrot var." },
+    "book60": { "name": "Kitap Kurdu", "before": "60 farklı brainrot bul.", "after": "Brainrot Kitabında 60 brainrot var." },
+    "book83": { "name": "Çayır Uzmanı", "before": "83 farklı brainrot bul.", "after": "Brainrot Kitabında 83 brainrot var." },
+    "book109": { "name": "Hepsi Tamam", "before": "109 brainrot'un hepsini bul.", "after": "Brainrot Kitabın tamamlandı!" },
+    "size5": { "name": "Büyüyorum", "before": "5 m boyuna ulaş.", "after": "Slime'ın 5 m boyunda." },
+    "size10": { "name": "Büyük Slime", "before": "10 m boyuna ulaş.", "after": "Slime'ın 10 m boyunda." },
+    "size20": { "name": "Kocaman Slime", "before": "20 m boyuna ulaş.", "after": "Slime'ın 20 m boyunda." },
+    "size40": { "name": "Dev Slime", "before": "40 m boyuna ulaş.", "after": "Slime'ın 40 m boyunda!" },
+    "moon": { "name": "Ay'a Doğru", "before": "Ay Üssü'ne uç.", "after": "Ay Üssü'ne ulaştın." },
+    "gold10": { "name": "Altın Dokunuş", "before": "10 altın brainrot kazan.", "after": "10 altın brainrot kazandın." },
+    "coll1": { "name": "İlk Koleksiyon", "before": "Brainrot Kitabında bir koleksiyon tamamla.", "after": "İlk koleksiyonunu tamamladın." },
+    "coll6": { "name": "Set Ustası", "before": "6 koleksiyon tamamla.", "after": "6 koleksiyon tamamladın." },
+    "coll14": { "name": "Usta Koleksiyoncu", "before": "14 koleksiyonun hepsini tamamla.", "after": "Tüm koleksiyonlar tamam!" },
+    "streak7": { "name": "Bir Haftalık Seri", "before": "Üst üste 7 gün oyna.", "after": "Üst üste 7 gün oynadın." }
+  },
+  "leaderboards": {
+    "size": { "name": "En Büyük Slime", "suffix": " m" },
+    "book": { "name": "En Dolu Brainrot Kitabı", "suffix": " brainrot" }
+  }
+}

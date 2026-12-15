@@ -1,0 +1,29 @@
+{
+  "achievements": {
+    "eat10": { "name": "Czas na przekąskę", "before": "Zjedz 10 brainrotów.", "after": "Zjedzono 10 brainrotów." },
+    "eat50": { "name": "Głodny glut", "before": "Zjedz 50 brainrotów.", "after": "Zjedzono 50 brainrotów." },
+    "eat250": { "name": "Brzuch bez dna", "before": "Zjedz 250 brainrotów.", "after": "Zjedzono 250 brainrotów." },
+    "eat1000": { "name": "Pożeracz brainrotów", "before": "Zjedz 1000 brainrotów.", "after": "Zjedzono 1000 brainrotów!" },
+    "buy25": { "name": "Pierwszy klient", "before": "Kup 25 brainrotów z taśmy.", "after": "Kupiono 25 brainrotów." },
+    "buy150": { "name": "Stały klient", "before": "Kup 150 brainrotów z taśmy.", "after": "Kupiono 150 brainrotów." },
+    "buy600": { "name": "Magnat taśmy", "before": "Kup 600 brainrotów z taśmy.", "after": "Kupiono 600 brainrotów." },
+    "book25": { "name": "Kolekcjoner", "before": "Znajdź 25 różnych brainrotów.", "after": "25 brainrotów w Księdze Brainrotów." },
+    "book60": { "name": "Mól książkowy", "before": "Znajdź 60 różnych brainrotów.", "after": "60 brainrotów w Księdze Brainrotów." },
+    "book83": { "name": "Ekspert od Łąki", "before": "Znajdź 83 różne brainroty.", "after": "83 brainroty w Księdze Brainrotów." },
+    "book109": { "name": "Co do jednego", "before": "Znajdź wszystkie 109 brainrotów.", "after": "Twoja Księga Brainrotów jest kompletna!" },
+    "size5": { "name": "Rośnie się", "before": "Urośnij do 5 m.", "after": "Twój glut ma 5 m wzrostu." },
+    "size10": { "name": "Duży glut", "before": "Urośnij do 10 m.", "after": "Twój glut ma 10 m wzrostu." },
+    "size20": { "name": "Ogromny glut", "before": "Urośnij do 20 m.", "after": "Twój glut ma 20 m wzrostu." },
+    "size40": { "name": "Gigantyczny glut", "before": "Urośnij do 40 m.", "after": "Twój glut ma 40 m wzrostu!" },
+    "moon": { "name": "Na Księżyc", "before": "Poleć do Bazy Księżycowej.", "after": "Jesteś w Bazie Księżycowej!" },
+    "gold10": { "name": "Złoty dotyk", "before": "Zdobądź 10 złotych brainrotów.", "after": "Masz 10 złotych brainrotów." },
+    "coll1": { "name": "Pierwsza kolekcja", "before": "Ukończ kolekcję w Księdze Brainrotów.", "after": "Ukończono pierwszą kolekcję." },
+    "coll6": { "name": "Budowniczy zestawów", "before": "Ukończ 6 kolekcji.", "after": "Ukończono 6 kolekcji." },
+    "coll14": { "name": "Mistrz kolekcji", "before": "Ukończ wszystkie 14 kolekcji.", "after": "Wszystkie kolekcje ukończone!" },
+    "streak7": { "name": "Tydzień z rzędu", "before": "Graj 7 dni z rzędu.", "after": "Zagrano 7 dni z rzędu." }
+  },
+  "leaderboards": {
+    "size": { "name": "Największy glut", "suffix": " m" },
+    "book": { "name": "Najpełniejsza Księga", "suffix": " brainrotów" }
+  }
+}

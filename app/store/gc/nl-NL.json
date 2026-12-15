@@ -1,0 +1,29 @@
+{
+  "achievements": {
+    "eat10": { "name": "Snacktijd", "before": "Eet 10 brainrots.", "after": "Je hebt 10 brainrots gegeten." },
+    "eat50": { "name": "Hongerig slijm", "before": "Eet 50 brainrots.", "after": "Je hebt 50 brainrots gegeten." },
+    "eat250": { "name": "Bodemloze buik", "before": "Eet 250 brainrots.", "after": "Je hebt 250 brainrots gegeten." },
+    "eat1000": { "name": "Brainrotverslinder", "before": "Eet 1.000 brainrots.", "after": "Je hebt 1.000 brainrots gegeten!" },
+    "buy25": { "name": "Eerste klant", "before": "Koop 25 brainrots van de band.", "after": "Je hebt 25 brainrots gekocht." },
+    "buy150": { "name": "Vaste klant", "before": "Koop 150 brainrots van de band.", "after": "Je hebt 150 brainrots gekocht." },
+    "buy600": { "name": "Bandmagnaat", "before": "Koop 600 brainrots van de band.", "after": "Je hebt 600 brainrots gekocht." },
+    "book25": { "name": "Verzamelaar", "before": "Vind 25 verschillende brainrots.", "after": "25 brainrots in je Brainrotboek." },
+    "book60": { "name": "Boekenwurm", "before": "Vind 60 verschillende brainrots.", "after": "60 brainrots in je Brainrotboek." },
+    "book83": { "name": "Weide-expert", "before": "Vind 83 verschillende brainrots.", "after": "83 brainrots in je Brainrotboek." },
+    "book109": { "name": "Tot de laatste brainrot", "before": "Vind alle 109 brainrots.", "after": "Je Brainrotboek is compleet!" },
+    "size5": { "name": "Groeispurt", "before": "Groei tot 5 m.", "after": "Je slijm is 5 m groot." },
+    "size10": { "name": "Groot slijm", "before": "Groei tot 10 m.", "after": "Je slijm is 10 m groot." },
+    "size20": { "name": "Enorm slijm", "before": "Groei tot 20 m.", "after": "Je slijm is 20 m groot." },
+    "size40": { "name": "Gigantisch slijm", "before": "Groei tot 40 m.", "after": "Je slijm is 40 m groot!" },
+    "moon": { "name": "Naar de maan", "before": "Vlieg naar de Maanbasis.", "after": "Je hebt de Maanbasis bereikt." },
+    "gold10": { "name": "Gouden aanraking", "before": "Krijg 10 gouden brainrots.", "after": "Je hebt 10 gouden brainrots." },
+    "coll1": { "name": "Eerste collectie", "before": "Maak een collectie in het Brainrotboek compleet.", "after": "Je hebt je eerste collectie compleet." },
+    "coll6": { "name": "Setbouwer", "before": "Maak 6 collecties compleet.", "after": "Je hebt 6 collecties compleet." },
+    "coll14": { "name": "Meesterverzamelaar", "before": "Maak alle 14 collecties compleet.", "after": "Elke collectie is compleet!" },
+    "streak7": { "name": "Weekreeks", "before": "Speel 7 dagen op rij.", "after": "Je speelde 7 dagen op rij." }
+  },
+  "leaderboards": {
+    "size": { "name": "Grootste slijm", "suffix": " m" },
+    "book": { "name": "Volste Brainrotboek", "suffix": " brainrots" }
+  }
+}

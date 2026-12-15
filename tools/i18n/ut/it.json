@@ -1,0 +1,26 @@
+{
+  "iap": {
+    "starter": ["Pacchetto iniziale", "2 ore di guadagni + lo slime Dorato"],
+    "double": ["Guadagni doppi", "2× soldi da ogni brainrot, per sempre"],
+    "luck": ["Fortuna VIP", "Brainrot molto più rari sul nastro"],
+    "allSkins": ["Tutti gli slime", "Sblocca subito tutti gli slime"],
+    "cash1": ["Spuntino di soldi", "30 minuti di guadagni subito"],
+    "cash2": ["Pranzo di soldi", "4 ore di guadagni subito"],
+    "cash3": ["Banchetto di soldi", "12 ore di guadagni subito"],
+    "spacePack": ["Pacchetto spaziale", "Base Lunare, 2 slime, cappello, 4 h di soldi"],
+    "goldRush": ["Febbre dell’oro", "Brainrot dorati il doppio delle volte"]
+  },
+  "push": {
+    "van": "{n} ti ha aggiunto agli amici 🧠",
+    "inne": "{n} sta giocando a Eat a Brainrot proprio ora – vieni a scambiare brainrot! 🔁",
+    "bud": "{n} vuole scambiare il suo {a} con il tuo {b} 🔁",
+    "present": "{n} ti ha regalato {a}! 🎁",
+    "ja": "{n} ha detto sì! {b} sta arrivando nella tua base 🎉",
+    "nej": "{n} ha detto no – {a} torna nella tua base"
+  },
+  "event": {
+    "name": "Lancio della Base Lunare",
+    "short": "Un nuovo mondo con 26 brainrot spaziali",
+    "long": "Vola alla Base Lunare! Un regalo spaziale al giorno, una missione del giorno e il doppio dei brainrot dorati."
+  }
+}

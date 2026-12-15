@@ -1,0 +1,26 @@
+{
+  "iap": {
+    "starter": ["Gói Khởi Đầu", "2 giờ thu nhập + slime Vàng"],
+    "double": ["Thu Nhập Gấp Đôi", "Gấp 2× tiền từ mọi brainrot, mãi mãi"],
+    "luck": ["May Mắn VIP", "Brainrot hiếm hơn nhiều trên băng chuyền"],
+    "allSkins": ["Mọi Slime", "Mở khóa mọi slime ngay"],
+    "cash1": ["Bữa Vặt Tiền", "30 phút thu nhập ngay lập tức"],
+    "cash2": ["Bữa Ăn Tiền", "4 giờ thu nhập ngay lập tức"],
+    "cash3": ["Đại Tiệc Tiền", "12 giờ thu nhập ngay lập tức"],
+    "spacePack": ["Gói Vũ Trụ", "Mặt Trăng ngay, 2 slime, mũ, 4 giờ tiền"],
+    "goldRush": ["Cơn Sốt Vàng", "Brainrot vàng xuất hiện gấp đôi"]
+  },
+  "push": {
+    "van": "{n} đã kết bạn với bạn 🧠",
+    "inne": "{n} đang chơi Eat a Brainrot – vào đổi brainrot nào! 🔁",
+    "bud": "{n} muốn đổi {a} của họ lấy {b} của bạn 🔁",
+    "present": "{n} đã tặng bạn {a}! 🎁",
+    "ja": "{n} đồng ý rồi! {b} đang trên đường về căn cứ của bạn 🎉",
+    "nej": "{n} đã từ chối – {a} đang quay về căn cứ của bạn"
+  },
+  "event": {
+    "name": "Ra mắt Căn cứ Mặt Trăng",
+    "short": "Thế giới mới với 26 brainrot vũ trụ",
+    "long": "Đưa slime bay lên Căn cứ Mặt Trăng! Quà vũ trụ mỗi ngày, nhiệm vụ hằng ngày và brainrot vàng xuất hiện gấp đôi."
+  }
+}

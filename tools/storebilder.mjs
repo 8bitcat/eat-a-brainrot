@@ -16,8 +16,8 @@ const BARA = process.env.BARA ? process.env.BARA.split(',').map(Number) : null;
 const med = (n) => !BARA || BARA.includes(n);
 const ENHET = { iphone: { vp: [402, 874], dpr: 3 }, ipad: { vp: [1032, 1376], dpr: 2 } };
 const RUBRIK = {
-  en: ['Buy brainrots off the belt', 'Hold EAT and grow bigger!', 'Build your brainrot base', 'Collect all 83 brainrots', 'Trade with your friends'],
-  sv: ['Köp brainrots från bandet', 'Håll ÄT och väx dig större!', 'Bygg din brainrot-bas', 'Samla alla 83 brainrots', 'Byt med dina kompisar'],
+  en: ['Buy brainrots off the belt', 'Hold EAT and grow bigger!', 'Build your brainrot base', 'Collect all 109 brainrots', 'Trade with your friends', 'NEW: fly to the Moon Base!'],
+  sv: ['Köp brainrots från bandet', 'Håll ÄT och väx dig större!', 'Bygg din brainrot-bas', 'Samla alla 109 brainrots', 'Byt med dina kompisar', 'NYTT: flyg till Månbasen!'],
 };
 const browser = await chromium.launch({ headless: true, channel: 'msedge', args: ['--use-angle=d3d11', '--ignore-gpu-blocklist'] });
 const fel = [];
@@ -27,7 +27,7 @@ const dex = (ids) => Object.fromEntries(ids.map((id, i) => [id, { n: 1 + (i % 3)
 const MANGA = ['tim', 'tomato', 'trippi', 'toast', 'bubble', 'snail', 'sock', 'cup', 'bulb', 'slipper', 'banana', 'sponge', 'boneca', 'cone', 'brocco', 'clock', 'drum', 'pizza', 'umbrella', 'ballerina', 'tata', 'donut', 'trulimero', 'giraffe', 'bobritto', 'scooter', 'patapim', 'lion', 'glorbo', 'orangutini', 'cacto', 'lirili', 'cactus', 'cocofanto', 'sofa', 'tungtung', 'fridge', 'balloon', 'volcano'];
 // en spelare en bit in i spelet: full bas med sällsynta brainrots
 const RIK = {
-  money: 1834500, r: 2.6, tut: 3, lastSeen: Date.now(), notisAsked: true, days: 4, firstDay: '2026-12-10',
+  money: 1834500, r: 2.6, tut: 3, guide: -1, news11: true, lastSeen: Date.now(), notisAsked: true, days: 4, firstDay: '2026-12-10',
   base: { open: 10, slots: [S('fridge', 0, 42000), S('balloon', 0, 15200), S('sofa', 1, 30900), S('giraffe', 0, 5400), S('lion', 0, 4100), S('guitar', 0, 1800), S('cactus', 0, 3900), S('scooter', 1, 9800), S('pizza', 0, 950), S('drum', 0, 700)] },
   dex: dex(MANGA), seen: Object.fromEntries(MANGA.map((id) => [id, 1])), up: { luck: 6, speed: 4, mouth: 3, slots: 4 },
   net: { sec: '0123456789abcdef0123456789abcdef', kod: 'CHOMP7', namn: 'Hungry Chomp 77', got: [], ack: [], queue: [], tokenSent: '' },
@@ -112,6 +112,14 @@ for (const lang of SPRAK) for (const enhet of ENHETER) {
     await p.evaluate(() => window.__eab.openPanel('friends')); await p.waitForTimeout(2500);
     await p.evaluate(() => window.__eab.openPanel('friends')); await p.waitForTimeout(700);
     await rubrik(p, R[4]); await spara(p, 5); await p.context().close();
+  }
+  // 6 (1.1) Månbasen: rymdbandet och en bas full med rymd-brainrots
+  if (med(6)) {
+    p = await sida(enhet, lang, { ...RIK, r: 2.1, world: 2, moonOpen: true, visited: { 1: true, 2: true }, hat: 'antenna',
+      base: { open: 10, slots: [S('ufo', 0, 9000), S('rocket', 1, 4200), S('alien', 0, 31000), S('moonowl', 0, 18000), S('satellite', 0, 2600), S('comet', 1, 12000), S('helmet', 0, 3100), S('station', 0, 22000), S('meteor', 0, 5200), S('telescope', 0, 7400)] } });
+    await p.evaluate(() => { const pl = window.__eab.world.player; pl.x = -9; pl.z = 1; pl.dir = 0; });
+    await p.waitForTimeout(900);
+    await rubrik(p, R[5]); await spara(p, 6); await p.context().close();
   }
   // granskningsbilden för köpen: butiken
   if (process.env.GRANSKNING && enhet === 'iphone' && lang === 'en') {

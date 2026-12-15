@@ -1,0 +1,29 @@
+{
+  "achievements": {
+    "eat10": { "name": "Waktunya Ngemil", "before": "Makan 10 brainrot.", "after": "Kamu sudah makan 10 brainrot." },
+    "eat50": { "name": "Slime Lapar", "before": "Makan 50 brainrot.", "after": "Kamu sudah makan 50 brainrot." },
+    "eat250": { "name": "Perut Tanpa Dasar", "before": "Makan 250 brainrot.", "after": "Kamu sudah makan 250 brainrot." },
+    "eat1000": { "name": "Pelahap Brainrot", "before": "Makan 1.000 brainrot.", "after": "Kamu sudah makan 1.000 brainrot!" },
+    "buy25": { "name": "Pembeli Pertama", "before": "Beli 25 brainrot dari ban berjalan.", "after": "Kamu sudah membeli 25 brainrot." },
+    "buy150": { "name": "Langganan Ban", "before": "Beli 150 brainrot dari ban berjalan.", "after": "Kamu sudah membeli 150 brainrot." },
+    "buy600": { "name": "Juragan Ban", "before": "Beli 600 brainrot dari ban berjalan.", "after": "Kamu sudah membeli 600 brainrot." },
+    "book25": { "name": "Kolektor", "before": "Temukan 25 brainrot berbeda.", "after": "25 brainrot di Buku Brainrot-mu." },
+    "book60": { "name": "Kutu Buku", "before": "Temukan 60 brainrot berbeda.", "after": "60 brainrot di Buku Brainrot-mu." },
+    "book83": { "name": "Ahli Padang Rumput", "before": "Temukan 83 brainrot berbeda.", "after": "83 brainrot di Buku Brainrot-mu." },
+    "book109": { "name": "Sampai Brainrot Terakhir", "before": "Temukan semua 109 brainrot.", "after": "Buku Brainrot-mu sudah lengkap!" },
+    "size5": { "name": "Mulai Besar", "before": "Tumbuh sampai 5 m.", "after": "Slime-mu setinggi 5 m." },
+    "size10": { "name": "Slime Besar", "before": "Tumbuh sampai 10 m.", "after": "Slime-mu setinggi 10 m." },
+    "size20": { "name": "Slime Raksasa", "before": "Tumbuh sampai 20 m.", "after": "Slime-mu setinggi 20 m." },
+    "size40": { "name": "Slime Super Raksasa", "before": "Tumbuh sampai 40 m.", "after": "Slime-mu setinggi 40 m!" },
+    "moon": { "name": "Ke Bulan", "before": "Terbang ke Markas Bulan.", "after": "Kamu sampai di Markas Bulan." },
+    "gold10": { "name": "Sentuhan Emas", "before": "Dapatkan 10 brainrot emas.", "after": "Kamu dapat 10 brainrot emas." },
+    "coll1": { "name": "Koleksi Pertama", "before": "Selesaikan satu koleksi di Buku Brainrot.", "after": "Kamu menyelesaikan koleksi pertamamu." },
+    "coll6": { "name": "Perakit Set", "before": "Selesaikan 6 koleksi.", "after": "Kamu menyelesaikan 6 koleksi." },
+    "coll14": { "name": "Kolektor Ulung", "before": "Selesaikan semua 14 koleksi.", "after": "Semua koleksi sudah lengkap!" },
+    "streak7": { "name": "Seminggu Penuh", "before": "Main 7 hari berturut-turut.", "after": "Kamu main 7 hari berturut-turut." }
+  },
+  "leaderboards": {
+    "size": { "name": "Slime Terbesar", "suffix": " m" },
+    "book": { "name": "Buku Brainrot Terlengkap", "suffix": " brainrot" }
+  }
+}

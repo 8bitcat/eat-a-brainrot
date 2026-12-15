@@ -1,0 +1,26 @@
+{
+  "iap": {
+    "starter": ["Startpakket", "2 uur inkomen + het Gouden slijm"],
+    "double": ["Dubbel inkomen", "2× geld van elke brainrot, voor altijd"],
+    "luck": ["VIP-geluk", "Veel zeldzamere brainrots op de band"],
+    "allSkins": ["Alle slijmen", "Ontgrendel nu elk slijm"],
+    "cash1": ["Geldhapje", "Meteen 30 minuten inkomen"],
+    "cash2": ["Geldmaaltijd", "Meteen 4 uur inkomen"],
+    "cash3": ["Geldfeestmaal", "Meteen 12 uur inkomen"],
+    "spacePack": ["Ruimtepakket", "Maanbasis nu, 2 slijmen, hoed, 4 u inkomen"],
+    "goldRush": ["Goudkoorts", "Gouden brainrots twee keer zo vaak"]
+  },
+  "push": {
+    "van": "{n} heeft je als vriend toegevoegd 🧠",
+    "inne": "{n} speelt nu Eat a Brainrot – kom brainrots ruilen! 🔁",
+    "bud": "{n} wil {a} ruilen voor jouw {b} 🔁",
+    "present": "{n} gaf je {a}! 🎁",
+    "ja": "{n} zei ja! {b} is onderweg naar je basis 🎉",
+    "nej": "{n} zei nee – {a} gaat terug naar je basis"
+  },
+  "event": {
+    "name": "Lancering Maanbasis",
+    "short": "Een nieuwe wereld met 26 ruimte-brainrots",
+    "long": "Vlieg je slijm naar de Maanbasis! Elke dag een ruimtecadeau, een dagmissie en vaker gouden brainrots."
+  }
+}

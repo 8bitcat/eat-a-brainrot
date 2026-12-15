@@ -1,0 +1,26 @@
+{
+  "iap": {
+    "starter": ["Starterpaket", "2 Stunden Einkommen + goldener Schleim"],
+    "double": ["Doppeltes Einkommen", "2× Geld von jedem Brainrot, für immer"],
+    "luck": ["VIP-Glück", "Viel seltenere Brainrots auf dem Band"],
+    "allSkins": ["Alle Schleime", "Schalte jetzt alle Schleime frei"],
+    "cash1": ["Geld-Snack", "30 Minuten Einkommen, sofort"],
+    "cash2": ["Geld-Mahlzeit", "4 Stunden Einkommen, sofort"],
+    "cash3": ["Geld-Festmahl", "12 Stunden Einkommen, sofort"],
+    "spacePack": ["Weltraumpaket", "Mondbasis jetzt, 2 Schleime, Hut, 4 h Geld"],
+    "goldRush": ["Goldrausch", "Goldene Brainrots doppelt so oft"]
+  },
+  "push": {
+    "van": "{n} hat dich als Freund hinzugefügt 🧠",
+    "inne": "{n} spielt gerade Eat a Brainrot – komm Brainrots tauschen! 🔁",
+    "bud": "{n} will {a} gegen deinen {b} tauschen 🔁",
+    "present": "{n} hat dir {a} geschenkt! 🎁",
+    "ja": "{n} hat Ja gesagt! {b} ist unterwegs zu deiner Basis 🎉",
+    "nej": "{n} hat Nein gesagt – {a} geht zurück in deine Basis"
+  },
+  "event": {
+    "name": "Mondbasis-Start",
+    "short": "Eine neue Welt mit 26 Weltraum-Brainrots",
+    "long": "Flieg zur Mondbasis! Täglich ein Weltraumgeschenk, eine Tagesmission und doppelt so oft goldene Brainrots."
+  }
+}

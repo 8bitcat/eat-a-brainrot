@@ -1,0 +1,29 @@
+{
+  "achievements": {
+    "eat10": { "name": "Snackzeit", "before": "Iss 10 Brainrots.", "after": "Du hast 10 Brainrots gegessen." },
+    "eat50": { "name": "Hungriger Schleim", "before": "Iss 50 Brainrots.", "after": "Du hast 50 Brainrots gegessen." },
+    "eat250": { "name": "Fass ohne Boden", "before": "Iss 250 Brainrots.", "after": "Du hast 250 Brainrots gegessen." },
+    "eat1000": { "name": "Brainrot-Verschlinger", "before": "Iss 1.000 Brainrots.", "after": "Du hast 1.000 Brainrots gegessen!" },
+    "buy25": { "name": "Erster Kunde", "before": "Kauf 25 Brainrots vom Fließband.", "after": "Du hast 25 Brainrots gekauft." },
+    "buy150": { "name": "Stammkunde am Band", "before": "Kauf 150 Brainrots vom Fließband.", "after": "Du hast 150 Brainrots gekauft." },
+    "buy600": { "name": "Fließband-Tycoon", "before": "Kauf 600 Brainrots vom Fließband.", "after": "Du hast 600 Brainrots gekauft." },
+    "book25": { "name": "Sammler", "before": "Finde 25 verschiedene Brainrots.", "after": "25 Brainrots in deinem Brainrot-Buch." },
+    "book60": { "name": "Bücherwurm", "before": "Finde 60 verschiedene Brainrots.", "after": "60 Brainrots in deinem Brainrot-Buch." },
+    "book83": { "name": "Wiesen-Experte", "before": "Finde 83 verschiedene Brainrots.", "after": "83 Brainrots in deinem Brainrot-Buch." },
+    "book109": { "name": "Bis zum letzten Brainrot", "before": "Finde alle 109 Brainrots.", "after": "Dein Brainrot-Buch ist komplett!" },
+    "size5": { "name": "Groß werden", "before": "Werde 5 m groß.", "after": "Dein Schleim ist 5 m groß." },
+    "size10": { "name": "Großer Schleim", "before": "Werde 10 m groß.", "after": "Dein Schleim ist 10 m groß." },
+    "size20": { "name": "Riesenschleim", "before": "Werde 20 m groß.", "after": "Dein Schleim ist 20 m groß." },
+    "size40": { "name": "Gigantischer Schleim", "before": "Werde 40 m groß.", "after": "Dein Schleim ist 40 m groß!" },
+    "moon": { "name": "Ab zum Mond", "before": "Flieg zur Mondbasis.", "after": "Du hast die Mondbasis erreicht." },
+    "gold10": { "name": "Goldenes Händchen", "before": "Hol dir 10 goldene Brainrots.", "after": "Du hast 10 goldene Brainrots bekommen." },
+    "coll1": { "name": "Erste Sammlung", "before": "Schließe eine Sammlung im Brainrot-Buch ab.", "after": "Du hast deine erste Sammlung abgeschlossen." },
+    "coll6": { "name": "Sammelprofi", "before": "Schließe 6 Sammlungen ab.", "after": "Du hast 6 Sammlungen abgeschlossen." },
+    "coll14": { "name": "Meistersammler", "before": "Schließe alle 14 Sammlungen ab.", "after": "Alle Sammlungen sind komplett!" },
+    "streak7": { "name": "Eine Woche am Stück", "before": "Spiel 7 Tage in Folge.", "after": "Du hast 7 Tage in Folge gespielt." }
+  },
+  "leaderboards": {
+    "size": { "name": "Größter Schleim", "suffix": " m" },
+    "book": { "name": "Vollstes Brainrot-Buch", "suffix": " Brainrots" }
+  }
+}

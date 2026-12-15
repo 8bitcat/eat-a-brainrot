@@ -1,0 +1,26 @@
+{
+  "iap": {
+    "starter": ["Başlangıç Paketi", "2 saatlik gelir + Altın slime"],
+    "double": ["Çifte Gelir", "Her brainrot'tan 2× para, sonsuza dek"],
+    "luck": ["VIP Şansı", "Bantta çok daha nadir brainrot'lar"],
+    "allSkins": ["Tüm Slime'lar", "Tüm slime'ların kilidini hemen aç"],
+    "cash1": ["Para Atıştırmalığı", "Hemen 30 dakikalık gelir"],
+    "cash2": ["Para Yemeği", "Hemen 4 saatlik gelir"],
+    "cash3": ["Para Ziyafeti", "Hemen 12 saatlik gelir"],
+    "spacePack": ["Uzay Paketi", "Hemen Ay Üssü, 2 slime, şapka, 4 sa gelir"],
+    "goldRush": ["Altına Hücum", "Altın brainrot'lar iki kat sık"]
+  },
+  "push": {
+    "van": "{n} seni arkadaş olarak ekledi 🧠",
+    "inne": "{n} şu an Eat a Brainrot oynuyor – gel brainrot takas et! 🔁",
+    "bud": "{n}, {b} karşılığında {a} vermek istiyor 🔁",
+    "present": "{n} sana hediye gönderdi: {a}! 🎁",
+    "ja": "{n} evet dedi! {b} üssüne doğru yolda 🎉",
+    "nej": "{n} hayır dedi – {a} üssüne geri dönüyor"
+  },
+  "event": {
+    "name": "Ay Üssü Açılışı",
+    "short": "26 uzay brainrot'uyla yepyeni bir dünya",
+    "long": "Slime'ını Ay Üssü'ne uçur! Her gün uzay hediyesi, günlük görev ve iki kat sık altın brainrot'lar."
+  }
+}

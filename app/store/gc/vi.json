@@ -1,0 +1,29 @@
+{
+  "achievements": {
+    "eat10": { "name": "Giờ Ăn Vặt", "before": "Ăn 10 brainrot.", "after": "Bạn đã ăn 10 brainrot." },
+    "eat50": { "name": "Slime Háu Ăn", "before": "Ăn 50 brainrot.", "after": "Bạn đã ăn 50 brainrot." },
+    "eat250": { "name": "Bụng Không Đáy", "before": "Ăn 250 brainrot.", "after": "Bạn đã ăn 250 brainrot." },
+    "eat1000": { "name": "Kẻ Nuốt Brainrot", "before": "Ăn 1.000 brainrot.", "after": "Bạn đã ăn 1.000 brainrot!" },
+    "buy25": { "name": "Khách Hàng Đầu Tiên", "before": "Mua 25 brainrot từ băng chuyền.", "after": "Bạn đã mua 25 brainrot." },
+    "buy150": { "name": "Khách Quen Băng Chuyền", "before": "Mua 150 brainrot từ băng chuyền.", "after": "Bạn đã mua 150 brainrot." },
+    "buy600": { "name": "Ông Trùm Băng Chuyền", "before": "Mua 600 brainrot từ băng chuyền.", "after": "Bạn đã mua 600 brainrot." },
+    "book25": { "name": "Nhà Sưu Tập", "before": "Tìm 25 brainrot khác nhau.", "after": "Sách Brainrot của bạn có 25 brainrot." },
+    "book60": { "name": "Mọt Sách", "before": "Tìm 60 brainrot khác nhau.", "after": "Sách Brainrot của bạn có 60 brainrot." },
+    "book83": { "name": "Chuyên Gia Đồng Cỏ", "before": "Tìm 83 brainrot khác nhau.", "after": "Sách Brainrot của bạn có 83 brainrot." },
+    "book109": { "name": "Không Sót Con Nào", "before": "Tìm đủ 109 brainrot.", "after": "Sách Brainrot của bạn đã đầy đủ!" },
+    "size5": { "name": "Đang Lớn", "before": "Lớn đến 5 m.", "after": "Slime của bạn cao 5 m." },
+    "size10": { "name": "Slime To", "before": "Lớn đến 10 m.", "after": "Slime của bạn cao 10 m." },
+    "size20": { "name": "Slime Khổng Lồ", "before": "Lớn đến 20 m.", "after": "Slime của bạn cao 20 m." },
+    "size40": { "name": "Slime Siêu Khổng Lồ", "before": "Lớn đến 40 m.", "after": "Slime của bạn cao 40 m!" },
+    "moon": { "name": "Lên Mặt Trăng", "before": "Bay lên Căn cứ Mặt Trăng.", "after": "Bạn đã đến Căn cứ Mặt Trăng." },
+    "gold10": { "name": "Bàn Tay Vàng", "before": "Có 10 brainrot vàng.", "after": "Bạn đã có 10 brainrot vàng." },
+    "coll1": { "name": "Bộ Sưu Tập Đầu Tiên", "before": "Hoàn thành một bộ sưu tập trong Sách Brainrot.", "after": "Bạn đã hoàn thành bộ sưu tập đầu tiên." },
+    "coll6": { "name": "Thợ Gom Bộ", "before": "Hoàn thành 6 bộ sưu tập.", "after": "Bạn đã hoàn thành 6 bộ sưu tập." },
+    "coll14": { "name": "Bậc Thầy Sưu Tập", "before": "Hoàn thành cả 14 bộ sưu tập.", "after": "Mọi bộ sưu tập đã hoàn thành!" },
+    "streak7": { "name": "Chuỗi Một Tuần", "before": "Chơi 7 ngày liên tiếp.", "after": "Bạn đã chơi 7 ngày liên tiếp." }
+  },
+  "leaderboards": {
+    "size": { "name": "Slime To Nhất", "suffix": " m" },
+    "book": { "name": "Sách Brainrot Đầy Nhất", "suffix": " brainrot" }
+  }
+}

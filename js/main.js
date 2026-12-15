@@ -7,13 +7,13 @@ import { CREATURE_MODELS, PROP_MODELS, HAT_MODELS, makeChomp } from './models.js
 import { save, persist, dexAdd, dexCount, unseenDex, skinOpen, curSkin, PRODUCTS, cashFor, incomeBoost, luckBoost, setIncomeSource, dailyReady, claimDaily, dailyValue, DAILY, streakBonus, markStreak,
   worldOpen, collHave, collDone, collReady, collBonus, claimColl, collValue, missionNow, missionDone, missionsReady, claimMission, missionValue, hatOpen, curHat,
   eventOn, eventGiftReady, claimEventGift, eventEaten, eventAte, eventGoalReady, claimEventGoal, goldChance, today } from './save.js';
-import { t, money, lang, setLang, LANGS } from './i18n.js';
+import { t, money, lang, setLang, LANGS, LANG_NAMES } from './i18n.js';
 import { sfx, unlock, playMusic, refreshMusic } from './audio.js';
 import { buy as iapBuy, restore, priceText, canBuy, startShop } from './shop.js';
-import { VERSION } from './config.js';
+import { VERSION, APP_STORE_ID } from './config.js';
 import { startNotify, askOnce, canAsk } from './notify.js';
 import { betygOgonblick, BETYG_LANK } from './betyg.js';
-import { flerSpel } from '../flerspel/data.js';
+import { flerSpel, butikLank } from '../flerspel/data.js';
 import { startGC, showGC, gcTick } from './gamecenter.js';
 import { startGuide, guideTick, guideEvent, guideRestart, guideActive } from './guide.js';
 // 📊 anonym statistik till stats.8bitcat.io (js/stats8.js, laddas i index.html före spelet)
@@ -345,6 +345,7 @@ function updateAction() {
   }
   if (act.className !== cls) act.className = cls;
   ring.style.strokeDashoffset = off;
+  for (const el of [$('#actT'), $('#actS')]) if (el.dataset.fit !== el.textContent) { el.dataset.fit = el.textContent; fit(el, 9); }
 }
 function updateLabels() {
   for (const el of labelPool.values()) el.dataset.used = '';
@@ -689,8 +690,8 @@ function openPanel(name) {
     tog(t('sound'), () => !save.mute, (v) => { save.mute = !v; refreshMusic(); });
     tog(t('music'), () => !save.musicOff, (v) => { save.musicOff = !v; refreshMusic(); });
     tog(t('notif'), () => save.notis.daily, (v) => { save.notis.daily = save.notis.streak = v; });
-    const lr = document.createElement('div'); lr.className = 'row'; lr.innerHTML = `<div class="rt"><b>${t('lang')}</b></div>`;
-    for (const l of LANGS) { const b = document.createElement('button'); b.className = 'goo small' + (l === lang ? '' : ' alt'); b.textContent = l.toUpperCase(); b.addEventListener('click', () => { setLang(l); sfx('click'); texts(); clearLabels(); openPanel('settings'); }); lr.appendChild(b); }
+    const lr = document.createElement('div'); lr.className = 'row langs'; lr.innerHTML = `<div class="rt"><b>${t('lang')}</b></div>`;
+    for (const l of LANGS) { const b = document.createElement('button'); b.className = 'goo small' + (l === lang ? '' : ' alt'); b.textContent = LANG_NAMES[l] || l.toUpperCase(); b.lang = l; b.addEventListener('click', () => { setLang(l); sfx('click'); texts(); clearLabels(); openPanel('settings'); }); lr.appendChild(b); }
     body.appendChild(lr);
     const ex = document.createElement('div'); ex.className = 'frbtns';
     const mb = document.createElement('button'); mb.className = 'goo small'; mb.id = 'btnMore'; mb.textContent = '🎮 ' + t('more');
@@ -703,15 +704,25 @@ function openPanel(name) {
     if (window.Capacitor?.isNativePlatform?.()) { const gb = document.createElement('button'); gb.className = 'goo small alt'; gb.style.margin = '6px auto'; gb.style.display = 'flex'; gb.textContent = '🏆 Game Center'; gb.addEventListener('click', () => showGC()); body.appendChild(gb); }
     body.insertAdjacentHTML('beforeend', `<p class="hint"><a href="privacy.html" target="_blank">${t('privacy')}</a> · ${t('version')} ${VERSION}</p>`);
   } else if (name === 'more') {
-    // «Fler spel från 8bitcat» – i spelets egen stil (slemrader), ikonerna ligger i appen (flerspel/)
+    // «Fler spel från 8bitcat» – i spelets egen stil (slemrader). Listan kommer från appar.8bitcat.io (js/flerspel8.js,
+    // bara våra spel som är ute, namnen på spelarens land); utan nät den inbyggda listan med ikonerna i flerspel/.
     title.textContent = t('moreGames');
-    for (const a of flerSpel(lang)) {
-      const row = document.createElement('a'); row.className = 'row more'; row.href = a.lank; row.target = '_blank'; row.rel = 'noopener'; row.dataset.app = a.id;
-      row.innerHTML = `<img class="ri" src="${a.ikon}" alt=""><div class="rt"><b dir="auto"></b><small>App Store ↗</small></div><span class="goo small gold">${t('get')}</span>`;
-      row.querySelector('b').textContent = a.namn;
-      row.addEventListener('click', (e) => { e.preventDefault(); sfx('click'); oppnaLank(a.lank); });
-      body.appendChild(row);
-    }
+    const list = document.createElement('div'); body.appendChild(list);
+    const reserv = flerSpel(lang).map((a) => ({ id: a.id, namn: a.namn, ikon: a.ikon }));
+    const rita = (appar) => {
+      list.innerHTML = '';
+      for (const a of appar) {
+        const lank = butikLank(a.id), lokal = `flerspel/${a.id}.jpg`;
+        const row = document.createElement('a'); row.className = 'row more'; row.href = lank; row.target = '_blank'; row.rel = 'noopener'; row.dataset.app = a.id;
+        row.innerHTML = `<img class="ri" alt=""><div class="rt"><b dir="auto"></b><small>App Store ↗</small></div><span class="goo small gold">${t('get')}</span>`;
+        const img = row.querySelector('img'); img.src = a.ikon || lokal; img.onerror = () => { if (!img.src.endsWith(lokal)) img.src = lokal; };
+        row.querySelector('b').textContent = a.namn;
+        row.addEventListener('click', (e) => { e.preventDefault(); sfx('click'); oppnaLank(lank); });
+        list.appendChild(row);
+      }
+    };
+    rita(reserv);
+    window.flerspel8?.hamta({ app: 'eatabrainrot', bundle: 'io.eightbitcat.eatabrainrot', reserv }).then((appar) => { if (curPanel === 'more' && appar?.length) rita(appar.filter((a) => String(a.id) !== APP_STORE_ID)); }).catch(() => {});
     const back = document.createElement('button'); back.className = 'goo small alt'; back.style.margin = '6px auto'; back.style.display = 'flex'; back.textContent = t('frBack');
     back.addEventListener('click', () => { sfx('click'); openPanel('settings'); }); body.appendChild(back);
   }
@@ -728,7 +739,9 @@ function ask(title, text, yes) {
   const no = document.createElement('button'); no.id = 'rwNo'; no.className = 'goo small alt'; no.textContent = t('notifNo');
   no.addEventListener('click', () => { $('#reward').hidden = true; rwYes = null; no.remove(); if (title === t('notifAskT')) st8('notis_nej'); }); $('#rwOk').after(no);
 }
-const texts = () => document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
+// 15 språk (1.1): en knapptext som inte får plats krymps tills den gör det (tyska «Schleime», polska «SPRZEDAJ» …)
+const fit = (el, min = 8) => { el.style.fontSize = ''; let fs = parseFloat(getComputedStyle(el).fontSize); const box = el.parentElement; while (fs > min && el.scrollWidth > box.clientWidth - 14) { fs -= 0.5; el.style.fontSize = fs + 'px'; } };
+const texts = () => { document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); }); requestAnimationFrame(() => document.querySelectorAll('.side-btn b').forEach((el) => fit(el))); };
 
 // ================= VÄNNER OCH BYTEN (0.4) =================
 // Rutan «Vänner»: vänkoden, lägg till en kompis, bud till dig (BYT!/Nej), dina bud (Ångra) och vännerna. Ett tryck på
@@ -815,7 +828,9 @@ function friendsPanel(body, title) {
   me.innerHTML = `<small>${t('frCode')} · ${FR.myName()}</small><b class="code">${FR.myCode()}</b>`;
   me.appendChild(btn(t('frShare'), 'alt', async () => {
     const text = t('frShareText', { code: FR.myCode() });
-    try { if (navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(FR.myCode()); toast(t('frCopied')); } } catch { /* avbrutet */ }
+    // regel 9: dela alltid appens riktiga App Store-länk (flerspel8.dela), vänkoden står i texten
+    const r = window.flerspel8 ? await window.flerspel8.dela({ id: APP_STORE_ID, text, titel: 'Eat a Brainrot' }) : 'avbruten';
+    if (r === 'kopierad') toast(t('frCopied'));
   }));
   body.appendChild(me);
   const add = document.createElement('div'); add.className = 'fradd';
@@ -962,5 +977,6 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) sync(
 addEventListener('pagehide', sync);
 camX = world.player.x; camZ = world.player.z;
 requestAnimationFrame(frame);
-(document.fonts?.ready || Promise.resolve()).then(() => setTimeout(() => $('#boot').classList.add('gone'), 400));
+(document.fonts?.ready || Promise.resolve()).then(() => { texts(); setTimeout(() => $('#boot').classList.add('gone'), 400); });
+addEventListener('resize', () => setTimeout(texts, 100));
 window.__eab = { get world() { return world; }, save, openPanel, handleEvents, sync, FR, setSpeed: (s) => { speed = s; }, slotPos };

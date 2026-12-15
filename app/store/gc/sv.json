@@ -1,0 +1,29 @@
+{
+  "achievements": {
+    "eat10": { "name": "Mellanmål", "before": "Ät 10 brainrots.", "after": "Du har ätit 10 brainrots." },
+    "eat50": { "name": "Hungrigt slem", "before": "Ät 50 brainrots.", "after": "Du har ätit 50 brainrots." },
+    "eat250": { "name": "Bottenlös mage", "before": "Ät 250 brainrots.", "after": "Du har ätit 250 brainrots." },
+    "eat1000": { "name": "Brainrot-slukaren", "before": "Ät 1 000 brainrots.", "after": "Du har ätit 1 000 brainrots!" },
+    "buy25": { "name": "Första kunden", "before": "Köp 25 brainrots från rullbandet.", "after": "Du har köpt 25 brainrots." },
+    "buy150": { "name": "Stammis vid bandet", "before": "Köp 150 brainrots från rullbandet.", "after": "Du har köpt 150 brainrots." },
+    "buy600": { "name": "Bandmagnaten", "before": "Köp 600 brainrots från rullbandet.", "after": "Du har köpt 600 brainrots." },
+    "book25": { "name": "Samlare", "before": "Hitta 25 olika brainrots.", "after": "25 brainrots i din Brainrot-bok." },
+    "book60": { "name": "Bokmal", "before": "Hitta 60 olika brainrots.", "after": "60 brainrots i din Brainrot-bok." },
+    "book83": { "name": "Ängsexpert", "before": "Hitta 83 olika brainrots.", "after": "83 brainrots i din Brainrot-bok." },
+    "book109": { "name": "Varenda brainrot", "before": "Hitta alla 109 brainrots.", "after": "Din Brainrot-bok är komplett!" },
+    "size5": { "name": "Växer till sig", "before": "Väx till 5 m.", "after": "Ditt slem är 5 m högt." },
+    "size10": { "name": "Stort slem", "before": "Väx till 10 m.", "after": "Ditt slem är 10 m högt." },
+    "size20": { "name": "Jätteslem", "before": "Väx till 20 m.", "after": "Ditt slem är 20 m högt." },
+    "size40": { "name": "Gigantiskt slem", "before": "Väx till 40 m.", "after": "Ditt slem är 40 m högt!" },
+    "moon": { "name": "Till månen", "before": "Flyg till Månbasen.", "after": "Du har kommit fram till Månbasen." },
+    "gold10": { "name": "Guldhanden", "before": "Få 10 gyllene brainrots.", "after": "Du har fått 10 gyllene brainrots." },
+    "coll1": { "name": "Första samlingen", "before": "Gör klart en samling i Brainrot-boken.", "after": "Du har gjort klart din första samling." },
+    "coll6": { "name": "Samlingsbyggare", "before": "Gör klart 6 samlingar.", "after": "Du har gjort klart 6 samlingar." },
+    "coll14": { "name": "Mästersamlare", "before": "Gör klart alla 14 samlingar.", "after": "Alla samlingar är klara!" },
+    "streak7": { "name": "En vecka i rad", "before": "Spela 7 dagar i rad.", "after": "Du har spelat 7 dagar i rad." }
+  },
+  "leaderboards": {
+    "size": { "name": "Största slemmet", "suffix": " m" },
+    "book": { "name": "Fullaste Brainrot-boken", "suffix": " brainrots" }
+  }
+}

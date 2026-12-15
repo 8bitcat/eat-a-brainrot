@@ -1,0 +1,29 @@
+{
+  "achievements": {
+    "eat10": { "name": "Snacktid", "before": "Spis 10 brainrots.", "after": "Du spiste 10 brainrots." },
+    "eat50": { "name": "Sultent slim", "before": "Spis 50 brainrots.", "after": "Du spiste 50 brainrots." },
+    "eat250": { "name": "Bundløs mave", "before": "Spis 250 brainrots.", "after": "Du spiste 250 brainrots." },
+    "eat1000": { "name": "Brainrot-sluger", "before": "Spis 1.000 brainrots.", "after": "Du spiste 1.000 brainrots!" },
+    "buy25": { "name": "Første kunde", "before": "Køb 25 brainrots fra båndet.", "after": "Du købte 25 brainrots." },
+    "buy150": { "name": "Stamkunde", "before": "Køb 150 brainrots fra båndet.", "after": "Du købte 150 brainrots." },
+    "buy600": { "name": "Båndmagnat", "before": "Køb 600 brainrots fra båndet.", "after": "Du købte 600 brainrots." },
+    "book25": { "name": "Samler", "before": "Find 25 forskellige brainrots.", "after": "25 brainrots i din Brainrot-bog." },
+    "book60": { "name": "Bogorm", "before": "Find 60 forskellige brainrots.", "after": "60 brainrots i din Brainrot-bog." },
+    "book83": { "name": "Engekspert", "before": "Find 83 forskellige brainrots.", "after": "83 brainrots i din Brainrot-bog." },
+    "book109": { "name": "Hver eneste brainrot", "before": "Find alle 109 brainrots.", "after": "Din Brainrot-bog er komplet!" },
+    "size5": { "name": "Vokseværk", "before": "Voks til 5 m.", "after": "Dit slim er 5 m højt." },
+    "size10": { "name": "Stort slim", "before": "Voks til 10 m.", "after": "Dit slim er 10 m højt." },
+    "size20": { "name": "Kæmpe slim", "before": "Voks til 20 m.", "after": "Dit slim er 20 m højt." },
+    "size40": { "name": "Gigantisk slim", "before": "Voks til 40 m.", "after": "Dit slim er 40 m højt!" },
+    "moon": { "name": "Til månen", "before": "Flyv til Månebasen.", "after": "Du nåede Månebasen." },
+    "gold10": { "name": "Guldfingre", "before": "Få 10 gyldne brainrots.", "after": "Du fik 10 gyldne brainrots." },
+    "coll1": { "name": "Første samling", "before": "Fuldfør en samling i Brainrot-bogen.", "after": "Du fuldførte din første samling." },
+    "coll6": { "name": "Sætbygger", "before": "Fuldfør 6 samlinger.", "after": "Du fuldførte 6 samlinger." },
+    "coll14": { "name": "Mestersamler", "before": "Fuldfør alle 14 samlinger.", "after": "Alle samlinger er fuldført!" },
+    "streak7": { "name": "Ugestime", "before": "Spil 7 dage i træk.", "after": "Du spillede 7 dage i træk." }
+  },
+  "leaderboards": {
+    "size": { "name": "Største slim", "suffix": " m" },
+    "book": { "name": "Fyldigste Brainrot-bog", "suffix": " brainrots" }
+  }
+}

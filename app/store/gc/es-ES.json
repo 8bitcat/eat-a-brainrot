@@ -1,0 +1,29 @@
+{
+  "achievements": {
+    "eat10": { "name": "Hora del tentempié", "before": "Cómete 10 brainrots.", "after": "Te has comido 10 brainrots." },
+    "eat50": { "name": "Slime hambriento", "before": "Cómete 50 brainrots.", "after": "Te has comido 50 brainrots." },
+    "eat250": { "name": "Estómago sin fondo", "before": "Cómete 250 brainrots.", "after": "Te has comido 250 brainrots." },
+    "eat1000": { "name": "Devorador de brainrots", "before": "Cómete 1000 brainrots.", "after": "¡Te has comido 1000 brainrots!" },
+    "buy25": { "name": "Primer cliente", "before": "Compra 25 brainrots en la cinta.", "after": "Has comprado 25 brainrots." },
+    "buy150": { "name": "Cliente habitual", "before": "Compra 150 brainrots en la cinta.", "after": "Has comprado 150 brainrots." },
+    "buy600": { "name": "Magnate de la cinta", "before": "Compra 600 brainrots en la cinta.", "after": "Has comprado 600 brainrots." },
+    "book25": { "name": "Coleccionista", "before": "Encuentra 25 brainrots distintos.", "after": "25 brainrots en tu Libro de brainrots." },
+    "book60": { "name": "Ratón de biblioteca", "before": "Encuentra 60 brainrots distintos.", "after": "60 brainrots en tu Libro de brainrots." },
+    "book83": { "name": "Experto de la Pradera", "before": "Encuentra 83 brainrots distintos.", "after": "83 brainrots en tu Libro de brainrots." },
+    "book109": { "name": "Hasta el último brainrot", "before": "Encuentra los 109 brainrots.", "after": "¡Tu Libro de brainrots está completo!" },
+    "size5": { "name": "Pegando el estirón", "before": "Crece hasta 5 m.", "after": "Tu slime mide 5 m." },
+    "size10": { "name": "Slime grande", "before": "Crece hasta 10 m.", "after": "Tu slime mide 10 m." },
+    "size20": { "name": "Slime enorme", "before": "Crece hasta 20 m.", "after": "Tu slime mide 20 m." },
+    "size40": { "name": "Slime gigantesco", "before": "Crece hasta 40 m.", "after": "¡Tu slime mide 40 m!" },
+    "moon": { "name": "Rumbo a la Luna", "before": "Vuela a la Base Lunar.", "after": "Has llegado a la Base Lunar." },
+    "gold10": { "name": "Toque de oro", "before": "Consigue 10 brainrots dorados.", "after": "Has conseguido 10 brainrots dorados." },
+    "coll1": { "name": "Primera colección", "before": "Completa una colección del Libro de brainrots.", "after": "Has completado tu primera colección." },
+    "coll6": { "name": "Coleccionista experto", "before": "Completa 6 colecciones.", "after": "Has completado 6 colecciones." },
+    "coll14": { "name": "Maestro coleccionista", "before": "Completa las 14 colecciones.", "after": "¡Todas las colecciones están completas!" },
+    "streak7": { "name": "Una semana seguida", "before": "Juega 7 días seguidos.", "after": "Has jugado 7 días seguidos." }
+  },
+  "leaderboards": {
+    "size": { "name": "El slime más grande", "suffix": " m" },
+    "book": { "name": "Libro de brainrots más completo", "suffix": " brainrots" }
+  }
+}

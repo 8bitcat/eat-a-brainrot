@@ -67,7 +67,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .side-btn { width: 78px; padding: 8px 4px 6px; background: var(--cream); border: 4px solid var(--ink); border-radius: 22px 22px 26px 26px; box-shadow: 0 5px 0 var(--ink); display: flex; flex-direction: column; align-items: center; gap: 2px; position: relative; }
 .side-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
 .side-btn .ic { width: 36px; height: 36px; }
-.side-btn b { font-size: 13px; font-weight: 700; }
+.side-btn b { font-size: 13px; font-weight: 700; white-space: nowrap; max-width: 100%; }
 
 .mbottom { position: absolute; bottom: calc(var(--sab) + 18px); left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; width: min(560px, 92vw); }
 .goal { background: rgba(43,18,64,.82); color: var(--cream); border-radius: 16px; padding: 6px 14px; font-weight: 600; font-size: 15px; text-align: center; }
@@ -225,7 +225,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 #btnAct svg { position: absolute; inset: -9px; width: calc(100% + 18px); height: calc(100% + 18px); transform: rotate(-90deg); pointer-events: none; }
 #btnAct circle { fill: none; stroke-width: 8; } #btnAct .bg { stroke: transparent; }
 #btnAct .fg { stroke: var(--gold); stroke-dasharray: 276.5; stroke-dashoffset: 276.5; stroke-linecap: round; }
-#actT { font-family: 'Modak'; font-size: 34px; line-height: .9; color: var(--cream); -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; }
+#actT { white-space: nowrap; max-width: 92%; font-family: 'Modak'; font-size: 34px; line-height: .9; color: var(--cream); -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; }
 #actS { font-weight: 700; font-size: 14px; max-width: 100px; line-height: 1.05; }
 #btnAct:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--ink); }
 #btnSell { height: 52px; padding: 0 14px; border-radius: 18px; background: linear-gradient(180deg, #fff1a0, var(--gold) 55%, #e6a51a); border: 4px solid var(--ink); box-shadow: 0 4px 0 var(--ink); font-weight: 700; font-size: 16px; }
@@ -330,3 +330,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 @keyframes gpuls { 50% { transform: scale(1.07); } }
 @keyframes ghand { 50% { translate: 0 -8px; } }
 @media (max-height: 500px) { #guide .gbub { width: min(320px, 60vw); padding: 8px 12px 6px; border-radius: 18px; } #guide .gbub p { font-size: 15px; margin: 0 0 6px; } #guide .gbub::before { display: none; } #guide .gskip { font-size: 12px; padding: 2px 6px; } #guide .ghand { font-size: 34px; } }
+/* 15 språk (1.1): väljaren radbryts, arabiska texter läses höger till vänster utan att layouten spegelvänds */
+#pbody .row.langs { flex-wrap: wrap; gap: 6px; }
+#pbody .row.langs .rt { flex-basis: 100%; }
+html.rtl #pbody, html.rtl #goal, html.rtl #toast, html.rtl #guide .gbub p, html.rtl .rwbox p, html.rtl .rwbox h3 { unicode-bidi: plaintext; }

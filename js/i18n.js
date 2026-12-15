@@ -1,4 +1,9 @@
-// Texter på spelarens språk (engelska först, svenska). Brainrot-namnen är egennamn och översätts inte.
+// Texter på spelarens språk: engelska och svenska här, de övriga 13 i js/lang/<kod>.js (1.1, 15 språk som Imperium och
+// Jupiter Incident). Brainrot-namnen är egennamn och översätts inte. Kolla översättningarna: node tools/i18n-kolla.mjs
+import es from './lang/es.js'; import de from './lang/de.js'; import fr from './lang/fr.js'; import pl from './lang/pl.js';
+import it from './lang/it.js'; import pt from './lang/pt.js'; import nl from './lang/nl.js'; import nb from './lang/nb.js';
+import da from './lang/da.js'; import id from './lang/id.js'; import tr from './lang/tr.js'; import vi from './lang/vi.js';
+import ar from './lang/ar.js';
 const T = {
   en: {
     you: 'You', perSec: '/s', mult: '×{m} income', yourBase: 'YOUR BASE',
@@ -115,22 +120,36 @@ const T = {
     g5: 'Tryck på Kraft för att göra basen bättre.', g6: 'Tryck på pokalen – uppdragen ger stora belöningar.', gDone: 'Bra jobbat! Guiden finns kvar i Inställningar.',
     gNext: 'Nästa', gSkip: 'Hoppa över guiden', guideAgain: 'Visa guiden', gGift: 'Guiden bjuder!',
   },
+  es, de, fr, pl, it, pt, nl, nb, da, id, tr, vi, ar,
 };
-const pick = () => { try { const s = localStorage.getItem('eatabrainrot.lang'); if (s && T[s]) return s; } catch { /* */ } return (navigator.language || 'en').toLowerCase().startsWith('sv') ? 'sv' : 'en'; };
+// språkets eget namn i väljaren
+export const LANG_NAMES = { en: 'English', sv: 'Svenska', es: 'Español', de: 'Deutsch', fr: 'Français', pl: 'Polski', it: 'Italiano', pt: 'Português', nl: 'Nederlands', nb: 'Norsk', da: 'Dansk', id: 'Indonesia', tr: 'Türkçe', vi: 'Tiếng Việt', ar: 'العربية' };
+// telefonens språk → spelets (norska: nb/no/nn)
+const fromDevice = () => {
+  for (const l of [...(navigator.languages || []), navigator.language || 'en']) {
+    const k = String(l).toLowerCase().split(/[-_]/)[0], m = k === 'no' || k === 'nn' ? 'nb' : k;
+    if (T[m]) return m;
+  }
+  return 'en';
+};
+const pick = () => { try { const s = localStorage.getItem('eatabrainrot.lang'); if (s && T[s]) return s; } catch { /* */ } return fromDevice(); };
 export let lang = pick();
+const markLang = () => { try { document.documentElement.lang = lang; document.documentElement.classList.toggle('rtl', lang === 'ar'); } catch { /* node */ } };
+markLang();
 export const LANGS = Object.keys(T);
 export const TEXTS = T;   // tools/i18n-kalla.mjs läser texterna härifrån
-export function setLang(l) { if (!T[l]) return; lang = l; try { localStorage.setItem('eatabrainrot.lang', l); } catch { /* */ } }
+export function setLang(l) { if (!T[l]) return; lang = l; markLang(); try { localStorage.setItem('eatabrainrot.lang', l); } catch { /* */ } }
 export function t(k, vars) {
   let s = T[lang][k] ?? T.en[k] ?? k;
   if (vars && typeof s === 'string') for (const [a, b] of Object.entries(vars)) s = s.replaceAll(`{${a}}`, b);
   return s;
 }
+const numLoc = () => (lang === 'ar' ? 'en-US' : lang === 'en' ? 'en-US' : lang === 'nb' ? 'nb-NO' : lang);
 // pengar: $1,234 / $12.3K / $4.5M
 export function money(n) {
   n = Math.floor(n); if (!Number.isFinite(n)) n = 0;   // trasig sparfil får aldrig krascha etiketterna
-  if (n < 10000) return '$' + n.toLocaleString(lang === 'sv' ? 'sv-SE' : 'en-US');
+  if (n < 10000) return '$' + n.toLocaleString(numLoc());
   const u = [[1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e3, 'K']].find(([v]) => n >= v);
   const x = n / u[0]; return '$' + (x >= 100 ? x.toFixed(0) : x.toFixed(1)) + u[1];
 }
-export const num = (n) => Math.floor(n).toLocaleString(lang === 'sv' ? 'sv-SE' : 'en-US');
+export const num = (n) => Math.floor(n).toLocaleString(numLoc());
