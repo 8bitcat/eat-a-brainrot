@@ -94,14 +94,16 @@ async function prestationer(did, skapa) {
     let nyaBilder = 0;
     for (const [loc, t] of Object.entries(TEXT)) {
       const x = t.achievements[kort(id)]; if (!x) continue;
-      let l = harLoc[loc];
+      let l = harLoc[loc], ny = false;
       if (!l && skapa && v.attributes.state === 'PREPARE_FOR_SUBMISSION') {
         l = (await call('POST', '/v2/gameCenterAchievementLocalizations', { data: { type: 'gameCenterAchievementLocalizations',
           attributes: { locale: loc, name: x.name, beforeEarnedDescription: x.before, afterEarnedDescription: x.after },
           relationships: { version: rel('gameCenterAchievementVersions', v.id) } } })).data;
+        ny = true;
       }
       if (!l) continue;
-      const bild = await tyst404(call('GET', `/v2/gameCenterAchievementLocalizations/${l.id}/image`));
+      // en nyss skapad språkversion har ingen bild – spara anropet (den delade nyckeln har 3600 i timmen)
+      const bild = ny ? null : await tyst404(call('GET', `/v2/gameCenterAchievementLocalizations/${l.id}/image`));
       if (!bild?.data && skapa) { await laddaUppBild(l.id, path.join(GC, 'bilder', kort(id) + '.png')); nyaBilder++; }
     }
     const efter = skapa ? (await alla(`/v2/gameCenterAchievementVersions/${v.id}/localizations?limit=50`)).length : locs.length;
