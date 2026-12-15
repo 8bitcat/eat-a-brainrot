@@ -22,3 +22,5 @@ Rekommenderade val som tagits utan att fråga Carl (rules/appstore.md, autonom-k
   Prestationer = uppdragen (`eatabrainrot.ach.<id>`), topplistor `eatabrainrot.lb.size` (cm) och `.lb.book`.
 - **Ekonomin** (`DT=1 node tools/economy.mjs 180 0.15 30`): legendarisk efter ~134 min. Månbasens minsta (Razzetto
   Riccio $1.2M) ligger bland Ängens episka, och dess största går långt förbi Ängens kosmiska, så spelet blir längre.
+- 2026-12-15 15:50 · Apple-nyckelns timkvot (3600 anrop, delad av alla sessioner) var slut (`user-hour-rem:-1`). Game Center, köpbilderna och händelsen körs av en kö (scratchpad api-ko.sh) som väntar tills minst 600 anrop finns kvar. Byggkön: jobb 151, BYGGKO rad #107.
+- 2026-12-15 15:55 · PPO (rekommenderat val): ett test «Månbasen först» mot originalet, 50 % av trafiken, samma bilder med Månbasen-bilden först (app/store/ppo-manen). Det skapas och skickas in först när 1.1 är READY_FOR_SALE, eftersom en ny version avbryter ett pågående test.
