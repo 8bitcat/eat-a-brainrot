@@ -34,7 +34,7 @@ const json = (s, def) => { try { return JSON.parse(s); } catch { return def; } }
 const fmtTim = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Stockholm', hour: '2-digit', hourCycle: 'h23' });
 const natt = (t = Date.now()) => { const h = +fmtTim.format(new Date(t)); return h >= 21 || h < 8; };   // ingen «inne»-/present-push 21–08
 
-// Notistexterna (svenska och engelska; övriga språk får engelska). Titeln är alltid «Eat a Brainrot».
+// Notistexterna: svenska och engelska här, de 13 andra språken (1.1) som mallar i FLER ({n} namn, {a}/{b} brainrots). Titeln är alltid «Eat a Brainrot».
 const TEXT = {
   van: { sv: (n) => `${n} lade till dig som vän 🧠`, en: (n) => `${n} added you as a friend 🧠` },
   inne: { sv: (n) => `${n} spelar Eat a Brainrot just nu – kom och byt brainrots! 🔁`, en: (n) => `${n} is playing Eat a Brainrot right now – come trade brainrots! 🔁` },
@@ -43,7 +43,117 @@ const TEXT = {
   ja: { sv: (n, b) => `${n} sa ja! ${b} är på väg till din bas 🎉`, en: (n, b) => `${n} said yes! ${b} is on its way to your base 🎉` },
   nej: { sv: (n, a) => `${n} sa nej – ${a} går tillbaka till din bas`, en: (n, a) => `${n} said no – ${a} is going back to your base` },
 };
-const text = (typ, lang, ...a) => (TEXT[typ][lang] || TEXT[typ].en)(...a);
+const FLER = {
+ "ar": {
+  "van": "{n} أضافك صديقًا 🧠",
+  "inne": "{n} يلعب Eat a Brainrot الآن – تعال وبادل البرينروت! 🔁",
+  "bud": "{n} يريد مبادلة {a} الخاص به بـ {b} الخاص بك 🔁",
+  "present": "{n} أهداك {a}! 🎁",
+  "ja": "{n} وافق! {b} في طريقه إلى قاعدتك 🎉",
+  "nej": "{n} رفض – {a} يعود إلى قاعدتك"
+ },
+ "da": {
+  "van": "{n} har tilføjet dig som ven 🧠",
+  "inne": "{n} spiller Eat a Brainrot lige nu – kom og byt brainrots! 🔁",
+  "bud": "{n} vil bytte sin {a} for din {b} 🔁",
+  "present": "{n} gav dig {a}! 🎁",
+  "ja": "{n} sagde ja! {b} er på vej til din base 🎉",
+  "nej": "{n} sagde nej – {a} går tilbage til din base"
+ },
+ "de": {
+  "van": "{n} hat dich als Freund hinzugefügt 🧠",
+  "inne": "{n} spielt gerade Eat a Brainrot – komm Brainrots tauschen! 🔁",
+  "bud": "{n} will {a} gegen deinen {b} tauschen 🔁",
+  "present": "{n} hat dir {a} geschenkt! 🎁",
+  "ja": "{n} hat Ja gesagt! {b} ist unterwegs zu deiner Basis 🎉",
+  "nej": "{n} hat Nein gesagt – {a} geht zurück in deine Basis"
+ },
+ "es": {
+  "van": "{n} te ha añadido como amigo 🧠",
+  "inne": "{n} está jugando a Eat a Brainrot ahora mismo: ¡ven a intercambiar brainrots! 🔁",
+  "bud": "{n} quiere cambiar su {a} por tu {b} 🔁",
+  "present": "¡{n} te ha regalado {a}! 🎁",
+  "ja": "¡{n} ha dicho que sí! {b} va de camino a tu base 🎉",
+  "nej": "{n} ha dicho que no: {a} vuelve a tu base"
+ },
+ "fr": {
+  "van": "{n} t’a ajouté en ami 🧠",
+  "inne": "{n} joue à Eat a Brainrot en ce moment – viens échanger des brainrots ! 🔁",
+  "bud": "{n} veut échanger son {a} contre ton {b} 🔁",
+  "present": "{n} t’a offert {a} ! 🎁",
+  "ja": "{n} a dit oui ! {b} arrive dans ta base 🎉",
+  "nej": "{n} a dit non – {a} retourne dans ta base"
+ },
+ "id": {
+  "van": "{n} menambahkanmu sebagai teman 🧠",
+  "inne": "{n} sedang main Eat a Brainrot – ayo tukar brainrot! 🔁",
+  "bud": "{n} mau menukar {a} miliknya dengan {b} milikmu 🔁",
+  "present": "{n} memberimu {a}! 🎁",
+  "ja": "{n} setuju! {b} sedang menuju markasmu 🎉",
+  "nej": "{n} menolak – {a} kembali ke markasmu"
+ },
+ "it": {
+  "van": "{n} ti ha aggiunto agli amici 🧠",
+  "inne": "{n} sta giocando a Eat a Brainrot proprio ora – vieni a scambiare brainrot! 🔁",
+  "bud": "{n} vuole scambiare il suo {a} con il tuo {b} 🔁",
+  "present": "{n} ti ha regalato {a}! 🎁",
+  "ja": "{n} ha detto sì! {b} sta arrivando nella tua base 🎉",
+  "nej": "{n} ha detto no – {a} torna nella tua base"
+ },
+ "nb": {
+  "van": "{n} la deg til som venn 🧠",
+  "inne": "{n} spiller Eat a Brainrot akkurat nå – kom og bytt brainrots! 🔁",
+  "bud": "{n} vil bytte {a} mot din {b} 🔁",
+  "present": "{n} ga deg {a}! 🎁",
+  "ja": "{n} sa ja! {b} er på vei til basen din 🎉",
+  "nej": "{n} sa nei – {a} går tilbake til basen din"
+ },
+ "nl": {
+  "van": "{n} heeft je als vriend toegevoegd 🧠",
+  "inne": "{n} speelt nu Eat a Brainrot – kom brainrots ruilen! 🔁",
+  "bud": "{n} wil {a} ruilen voor jouw {b} 🔁",
+  "present": "{n} gaf je {a}! 🎁",
+  "ja": "{n} zei ja! {b} is onderweg naar je basis 🎉",
+  "nej": "{n} zei nee – {a} gaat terug naar je basis"
+ },
+ "pl": {
+  "van": "{n} dodaje cię do znajomych 🧠",
+  "inne": "{n} gra teraz w Eat a Brainrot – wpadnij wymienić brainroty! 🔁",
+  "bud": "{n} proponuje wymianę: {a} za twojego {b} 🔁",
+  "present": "{n} daje ci prezent: {a}! 🎁",
+  "ja": "{n} mówi tak! {b} jest już w drodze do twojej bazy 🎉",
+  "nej": "{n} mówi nie – {a} wraca do twojej bazy"
+ },
+ "pt": {
+  "van": "{n} adicionou você como amigo 🧠",
+  "inne": "{n} está jogando Eat a Brainrot agora – vem trocar brainrots! 🔁",
+  "bud": "{n} quer trocar {a} pelo seu {b} 🔁",
+  "present": "{n} te deu {a} de presente! 🎁",
+  "ja": "{n} disse sim! {b} está a caminho da sua base 🎉",
+  "nej": "{n} disse não – {a} está voltando para sua base"
+ },
+ "tr": {
+  "van": "{n} seni arkadaş olarak ekledi 🧠",
+  "inne": "{n} şu an Eat a Brainrot oynuyor – gel brainrot takas et! 🔁",
+  "bud": "{n}, {b} karşılığında {a} vermek istiyor 🔁",
+  "present": "{n} sana hediye gönderdi: {a}! 🎁",
+  "ja": "{n} evet dedi! {b} üssüne doğru yolda 🎉",
+  "nej": "{n} hayır dedi – {a} üssüne geri dönüyor"
+ },
+ "vi": {
+  "van": "{n} đã kết bạn với bạn 🧠",
+  "inne": "{n} đang chơi Eat a Brainrot – vào đổi brainrot nào! 🔁",
+  "bud": "{n} muốn đổi {a} của họ lấy {b} của bạn 🔁",
+  "present": "{n} đã tặng bạn {a}! 🎁",
+  "ja": "{n} đồng ý rồi! {b} đang trên đường về căn cứ của bạn 🎉",
+  "nej": "{n} đã từ chối – {a} đang quay về căn cứ của bạn"
+ }
+};
+const text = (typ, lang, ...a) => {
+  const m = FLER[lang]?.[typ];
+  if (m) return m.replace(/\{([nab])\}/g, (_, k) => String(a['nab'.indexOf(k)] ?? ''));
+  return (TEXT[typ][lang] || TEXT[typ].en)(...a);
+};
 
 // ---------- APNs (samma upplägg som Santa Surfer, Knuffrakan, Earn Your Time och Pixelcity) ----------
 let jwt = null, jwtT = 0;
