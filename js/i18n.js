@@ -52,6 +52,11 @@ const T = {
     evName: 'Moon Base Launch', evDesc: 'Until Jan 4: a space gift every day, a daily mission and golden brainrots twice as often on the Moon.',
     evGift: '🎁 Space gift', evGiftDone: 'Gift taken ✓', evGoal: 'Eat 5 today: {n}/{m}', evGoalClaim: 'Mission done – take it!', evGoalDone: 'Done today ✓',
     nMoon: ['🚀 The Moon Base is open – 26 new brainrots are waiting!', 'New world open! Fly your slime to the Moon Base 🌙'],
+    // 1.1 guiden (grundregel 1c)
+    g1: 'You are Chomp, a hungry slime! Buy brainrots, let them make money, and eat them to grow.', g2walk: 'Drag your finger to walk to the conveyor belt.', g2buy: 'Tap BUY!',
+    g3: 'Your brainrot walks home and makes money. Walk past it in your base to collect!', g4walk: 'Walk up to a brainrot in your base that is smaller than you.', g4eat: 'HOLD EAT to gobble it up and grow!',
+    g5: 'Tap Power to make your base better.', g6: 'Tap the trophy – missions give big rewards.', gDone: 'Well done! You can replay the guide in Settings.',
+    gNext: 'Next', gSkip: 'Skip guide', guideAgain: 'Show the guide', gGift: 'The guide treats you!',
   },
   sv: {
     you: 'Du', perSec: '/s', mult: '×{m} inkomst', yourBase: 'DIN BAS',
@@ -105,6 +110,10 @@ const T = {
     evName: 'Månbasen lyfter', evDesc: 'Till 4 jan: en rymdgåva varje dag, dagens uppdrag och gyllene brainrots dubbelt så ofta på Månen.',
     evGift: '🎁 Rymdgåva', evGiftDone: 'Gåvan tagen ✓', evGoal: 'Ät 5 i dag: {n}/{m}', evGoalClaim: 'Uppdraget klart – ta det!', evGoalDone: 'Klart i dag ✓',
     nMoon: ['🚀 Månbasen är öppen – 26 nya brainrots väntar!', 'Ny värld öppen! Flyg ditt slem till Månbasen 🌙'],
+    g1: 'Du är Chomp, ett hungrigt slem! Köp brainrots, låt dem tjäna pengar och ät dem för att växa.', g2walk: 'Dra med fingret och gå till rullbandet.', g2buy: 'Tryck på KÖP!',
+    g3: 'Din brainrot går hem och tjänar pengar. Gå förbi den i din bas och hämta pengarna!', g4walk: 'Gå fram till en brainrot i din bas som är mindre än du.', g4eat: 'HÅLL inne ÄT för att sluka den och växa!',
+    g5: 'Tryck på Kraft för att göra basen bättre.', g6: 'Tryck på pokalen – uppdragen ger stora belöningar.', gDone: 'Bra jobbat! Guiden finns kvar i Inställningar.',
+    gNext: 'Nästa', gSkip: 'Hoppa över guiden', guideAgain: 'Visa guiden', gGift: 'Guiden bjuder!',
   },
 };
 const pick = () => { try { const s = localStorage.getItem('eatabrainrot.lang'); if (s && T[s]) return s; } catch { /* */ } return (navigator.language || 'en').toLowerCase().startsWith('sv') ? 'sv' : 'en'; };

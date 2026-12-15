@@ -15,6 +15,7 @@ import { startNotify, askOnce, canAsk } from './notify.js';
 import { betygOgonblick, BETYG_LANK } from './betyg.js';
 import { flerSpel } from '../flerspel/data.js';
 import { startGC, showGC, gcTick } from './gamecenter.js';
+import { startGuide, guideTick, guideEvent, guideRestart, guideActive } from './guide.js';
 // 📊 anonym statistik till stats.8bitcat.io (js/stats8.js, laddas i index.html före spelet)
 const st8 = (n) => { try { globalThis.stats8?.h(n); } catch { /* ok */ } };
 // ⭐ glatt ögonblick → kanske Apples betygsruta (js/betyg.js)
@@ -318,8 +319,8 @@ function updateHud() {
   $('#bookBadge').hidden = !unseenDex() && !collReady().length;
   $('#frBadge').hidden = !FR.incomingBids().length;
   $('#upBadge').hidden = !Object.keys(UPGRADES).some((k) => upLevel(k) < UPGRADES[k].max && p.money >= upCost(k, upLevel(k)));
-  const tip = [t('tut1'), t('tut2'), t('tut3')][save.tut];
-  $('#tip').hidden = !tip; if (tip && $('#tip').textContent !== tip) $('#tip').textContent = tip;
+  $('#tip').hidden = true;
+  guideTick();
 }
 const told = new Set();
 function newsCheck(first) {
@@ -375,6 +376,7 @@ function handleEvents() {
       sfx('buy'); floater(ev.item.x, 2, ev.item.z, '-' + money(ev.item.price), 'bad');
       if (dexAdd(ev.item.c.id, 'buy', ev.item.gold)) { toast(t('newBrainrot')); if (STOR.includes(ev.item.c.rar)) glad('ny_' + ev.item.c.rar); }
       if (save.tut === 0) { save.tut = 1; st8('forsta_brainrot'); }
+      guideEvent('buy');
       sync();
     } else if (ev.type === 'pity' && ev.owner === p) { sfx('coin'); toast(t('pity')); sync(); }
     else if (ev.type === 'cant') { sfx('bump'); toast(ev.why === 'full' ? t('full') : ev.why === 'money' ? t('noMoney') : t('tooBig')); }
@@ -385,6 +387,7 @@ function handleEvents() {
       sfx('coin'); floater(ev.x, 2.2, ev.z, '+' + money(ev.value));
       const mb = $('.moneybox'); mb.classList.remove('bump'); void mb.offsetWidth; mb.classList.add('bump');
       if (save.tut === 1) { save.tut = 2; st8('forsta_pengar'); }
+      guideEvent('collect');
     } else if (ev.type === 'sell' && ev.owner === p) { sfx('coin'); const [x, z] = slotPos(0, ev.slot); floater(x, 2, z, '+' + money(ev.value)); sync(); }
     else if (ev.type === 'eat') {
       const o = ev.owner, [x, z] = slotPos(o.house, ev.slot);
@@ -404,8 +407,9 @@ function handleEvents() {
         lastEdible = n;
         eventAte();
         if (save.tut === 2) { save.tut = 3; st8('intro_klar'); }
+        guideEvent('eat');
         sync();
-        if (canAsk() && !Q.has('bot')) setTimeout(() => ask(t('notifAskT'), t('notifAskB'), () => askOnce()), 2600);
+        if (canAsk() && !Q.has('bot') && !guideActive()) setTimeout(() => ask(t('notifAskT'), t('notifAskB'), () => askOnce()), 2600);
       }
     }
   }
@@ -521,6 +525,7 @@ function openPanel(name) {
   if (curPanel !== name) sfx('open');
   const keep = curPanel === name, body = $('#pbody'), title = $('#ptitle'), p = world.player, top = body.scrollTop; body.innerHTML = ''; panelEl.hidden = false; body.scrollTop = 0; curPanel = name;
   input.hold = false; input.x = input.z = 0;
+  guideEvent('panel:' + name);
   if (name === 'friends') { friendsPanel(body, title); if (keep) body.scrollTop = top; else { frSyncT = 8; frSync(true); } }   // öppnad nu: hämta det senaste direkt
   else if (name === 'book') {
     // 1.1: en del per värld, med samlingarna överst (komplett samling = pengar + inkomst för alltid, ibland en hatt)
@@ -692,7 +697,9 @@ function openPanel(name) {
     mb.addEventListener('click', () => { sfx('open'); openPanel('more'); });
     const rb = document.createElement('button'); rb.className = 'goo small gold'; rb.id = 'btnRate'; rb.textContent = t('rate');
     rb.addEventListener('click', () => { sfx('click'); oppnaLank(BETYG_LANK); });   // aldrig Apples ruta från en knapp
-    ex.append(mb, rb); body.appendChild(ex);
+    const gd = document.createElement('button'); gd.className = 'goo small alt'; gd.id = 'btnGuide'; gd.textContent = '📖 ' + t('guideAgain');
+    gd.addEventListener('click', () => { closePanel(); guideRestart(); });
+    ex.append(mb, rb, gd); body.appendChild(ex);
     if (window.Capacitor?.isNativePlatform?.()) { const gb = document.createElement('button'); gb.className = 'goo small alt'; gb.style.margin = '6px auto'; gb.style.display = 'flex'; gb.textContent = '🏆 Game Center'; gb.addEventListener('click', () => showGC()); body.appendChild(gb); }
     body.insertAdjacentHTML('beforeend', `<p class="hint"><a href="privacy.html" target="_blank">${t('privacy')}</a> · ${t('version')} ${VERSION}</p>`);
   } else if (name === 'more') {
@@ -933,12 +940,15 @@ if (save.lastSeen > 0) {
   }
 }
 newsCheck(true);
+startGuide({ world: () => world, save, persist, t, sfx, st8, toast: (m) => toast(m), isNew: () => save.tut < 3 && dexCount() === 0,
+  busy: () => !panelEl.hidden || !$('#reward').hidden || !$('#boot').classList.contains('gone'),
+  gift: (v) => { world.player.money += v; sfx('coin'); toast(t('gGift')); sync(); } });
 // «Nytt i 1.1» en gång för den som spelade 1.0 (nya spelare får guiden i stället, och märkena på knapparna)
 if (!save.news11) {
   const old = save.tut >= 3 || dexCount() > 0; save.news11 = true; persist();
   // väntar tills ingen annan ruta är öppen (pengar medan du var borta, en panel), annars skriver den över dem
   const showNews = () => {
-    if (!$('#reward').hidden || !panelEl.hidden || (typeof tutActive === 'function' && tutActive())) return setTimeout(showNews, 700);
+    if (!$('#reward').hidden || !panelEl.hidden || guideActive()) return setTimeout(showNews, 700);
     ask(t('newsT'), t('newsB'), () => openPanel('worlds')); $('#rwIcon').innerHTML = `<img src="${thumb('ufo')}" alt="">`; $('#rwOk').textContent = t('newsGo'); $('#rwNo').textContent = t('later');
   };
   if (old && !Q.has('bot')) setTimeout(showNews, 1500);
@@ -953,4 +963,4 @@ addEventListener('pagehide', sync);
 camX = world.player.x; camZ = world.player.z;
 requestAnimationFrame(frame);
 (document.fonts?.ready || Promise.resolve()).then(() => setTimeout(() => $('#boot').classList.add('gone'), 400));
-window.__eab = { get world() { return world; }, save, openPanel, handleEvents, sync, FR, setSpeed: (s) => { speed = s; } };
+window.__eab = { get world() { return world; }, save, openPanel, handleEvents, sync, FR, setSpeed: (s) => { speed = s; }, slotPos };

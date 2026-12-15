@@ -1,0 +1,24 @@
+# Eat a Brainrot – beslut
+
+Rekommenderade val som tagits utan att fråga Carl (rules/appstore.md, autonom-korning.md). Nyast överst.
+
+## 2026-12-15 – «Bygg om och skicka in» (version 1.1)
+
+- **1.1 = Månbasen + grundreglerna.** Förra sessionens utbyggnad (Månbasen, 26 rymd-brainrots, samlingar, uppdrag,
+  hattar, händelsen, Rymdpaketet och Guldfeber) var klar men inte committad. Den committades (8253805) och följer med i
+  samma version som grundreglerna och bonusen. 1.0 (bygge 6) är ute och ingen version låg hos Apple.
+- **Redan uppfyllt:** AI-ljuden (`audio/sfx`, `audio/music`, Stable Audio + ACE-Step), lokala notiser (`js/notify.js`)
+  och servernotiser (APNs från eatabrainrot.8bitcat.io, `server/`). Tornets koll hade bara läst en del av mappen.
+- **Guiden (regel 1c)** har sex steg: förklaring → KÖP på bandet → hämta pengarna → HÅLL ÄT → Kraft → pokalen.
+  KÖP- och ÄT-stegen lyser först när slemmet står vid något att köpa eller äta. Under tiden visar bubblan längst ner
+  vart man ska gå, och styrningen fungerar. Första köpet bjuds (högst $120, en gång), så att steget aldrig fastnar.
+  Gamla spelare (tut ≥ 3 eller något i boken) får ingen guide, bara nyhetsrutan. Guiden finns i Inställningar
+  («Visa guiden»). Provet: `node tools/guide-test.mjs 844 390` och `1280 720` (bilder `shots/guide-*`).
+- **Nyhetsrutan** väntar tills ingen annan ruta eller guide är öppen. Förut skrev den över «pengar medan du var borta».
+- **15 språk** som i Jupiter Incident och Imperium: en, sv, es, de, fr, pl, it, pt, nl, nb, da, id, tr, vi, ar.
+  Brainrot-namnen är egennamn och översätts inte. Arabiska: texten sätts med `unicode-bidi: plaintext`, och layouten
+  spegelvänds inte.
+- **Game Center:** Imperiums plugin (`ios-linux/mall/GameCenterPlugin.swift`) och entitlement i hemmabygget.
+  Prestationer = uppdragen (`eatabrainrot.ach.<id>`), topplistor `eatabrainrot.lb.size` (cm) och `.lb.book`.
+- **Ekonomin** (`DT=1 node tools/economy.mjs 180 0.15 30`): legendarisk efter ~134 min. Månbasens minsta (Razzetto
+  Riccio $1.2M) ligger bland Ängens episka, och dess största går långt förbi Ängens kosmiska, så spelet blir längre.

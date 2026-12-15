@@ -314,3 +314,19 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .hat .hb img { width: 64px; height: 64px; margin-top: -6px; }
 .rwicon img { width: 120px; }
 @media (max-width: 500px) { .mtop-r { gap: 6px; } .mtop-r .blob-btn { width: 46px; height: 46px; } .mtop-r .blob-btn .ic { width: 28px; height: 28px; } }
+
+/* ---------- guiden (1.1): nedtonat utom knappen man ska trycka på ---------- */
+#guide { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
+#guide .gblock { position: absolute; inset: 0; display: none; background: rgba(43, 18, 64, 0.62); pointer-events: auto; }
+#guide.dim .gblock { display: block; }
+#guide .gring { position: absolute; border: 5px solid var(--gold); border-radius: 28px; box-shadow: 0 0 0 4px var(--ink), 0 0 26px 6px rgba(255, 207, 58, 0.8); animation: gpuls 1s ease-in-out infinite; transition: left .15s, top .15s, width .15s, height .15s; }
+#guide .ghand { position: absolute; font-size: 44px; line-height: 1; filter: drop-shadow(0 3px 0 var(--ink)); animation: ghand .8s ease-in-out infinite; transform: rotate(180deg); }
+#guide .ghand.up { transform: none; }
+#guide .gbub { position: absolute; transform: translateX(-50%); width: min(360px, 86vw); background: var(--cream); border: 4px solid var(--ink); border-radius: 22px; box-shadow: 0 5px 0 var(--ink); padding: 12px 16px 10px; text-align: center; pointer-events: auto; transition: top .2s, left .2s; }
+#guide .gbub::before { content: ''; position: absolute; top: -14px; left: 50%; width: 46px; height: 18px; margin-left: -23px; background: var(--slime); border: 4px solid var(--ink); border-bottom: 0; border-radius: 24px 24px 0 0; }
+#guide .gbub p { margin: 2px 0 10px; font-weight: 700; font-size: 18px; line-height: 1.25; }
+#guide .gbtns { display: flex; gap: 10px; justify-content: center; align-items: center; }
+#guide .gskip { font-size: 14px; font-weight: 700; opacity: .7; text-decoration: underline; padding: 6px 8px; }
+@keyframes gpuls { 50% { transform: scale(1.07); } }
+@keyframes ghand { 50% { translate: 0 -8px; } }
+@media (max-height: 500px) { #guide .gbub { width: min(320px, 60vw); padding: 8px 12px 6px; border-radius: 18px; } #guide .gbub p { font-size: 15px; margin: 0 0 6px; } #guide .gbub::before { display: none; } #guide .gskip { font-size: 12px; padding: 2px 6px; } #guide .ghand { font-size: 34px; } }
