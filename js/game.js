@@ -2,13 +2,12 @@
 // Rullbandet i mitten bär brainrots som man köper. De går hem till ens hus och tjänar pengar på sin sockel.
 // Inne i sitt eget hus kan man hålla inne och ÄTA en brainrot som är mindre än en själv: man växer, och
 // växer man blir alla brainrots i basen mer värda (incomeMul) och man kan äta större.
-import { CREATURES, CR, RARITY, GOLD, K, incomeMul, canEat, visR, visPlayer, MAP, HOUSE, HOUSES, SLOTS, SLOT_START, RIVAL_NAMES, RIVAL_COLORS } from './data.js';
+import { CREATURES, CR, POOL, RARITY, RAR_ORDER, GOLD, K, incomeMul, canEat, visR, visPlayer, MAP, HOUSE, HOUSES, SLOTS, SLOT_START, RIVAL_NAMES, RIVAL_COLORS } from './data.js';
 
 export function rng(seed) {   // mulberry32
   let a = seed >>> 0;
   return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
-const RAR_ORDER = ['common', 'rare', 'epic', 'legendary', 'mythic', 'cosmic'];
 
 // husets lokala koordinater → världen. lx pekar mot bandet.
 export const toWorld = (hi, lx, lz) => { const h = HOUSES[hi]; return [h.x - h.side * lx, h.z + lz]; };
@@ -37,20 +36,23 @@ function pushOut(e, rad) {
 
 export function emptyBase(open = SLOT_START) { return { slots: SLOTS.map(() => null), open }; }
 
-// opts: { base: {slots, open}, money, r, up, seed, name, color, rivals }
+// opts: { base: {slots, open}, money, r, up, seed, name, color, rivals, world (1 Ängen | 2 Månbasen), gold (chans för gyllene) }
 export function createWorld(opts = {}) {
   const R = rng(opts.seed ?? (Math.random() * 1e9) | 0);
-  const w = { R, t: 0, belt: [], walkers: [], events: [], beltT: 0, nextId: 1, up: opts.up || {}, target: null, eatT: 0, eatNeed: 1 };
+  const world = POOL[opts.world] ? opts.world : 1, pool = POOL[world];
+  const w = { R, t: 0, world, pool, gold: opts.gold ?? GOLD.chance, belt: [], walkers: [], events: [], beltT: 0, nextId: 1, up: opts.up || {}, target: null, eatT: 0, eatNeed: 1 };
   const base = opts.base || emptyBase();
   const p = { boost: opts.boost || 1, id: 0, house: 0, bot: false, name: opts.name || 'You', color: opts.color ?? 0x9be24f, r: opts.r || K.START_R, money: opts.money ?? 40, slots: base.slots, open: base.open, x: 0, z: 0, vx: 0, vz: 0, dir: 0, mouth: 0 };
   [p.x, p.z] = toWorld(0, 2.5, 0); p.dir = Math.PI / 2;
   w.player = p; w.owners = [p];
   const nRiv = opts.rivals ?? HOUSES.length - 1;
   for (let i = 1; i <= nRiv; i++) {
+    // på Månbasen är rivalerna redan stora och har råd med bandets minsta
+    const r0 = world === 1 ? K.START_R : pool[0].r / K.EAT * 1.05, m0 = world === 1 ? 30 + R() * 80 : pool[0].price * (0.6 + R() * 0.8);
     const o = { id: i, house: i, bot: true, name: RIVAL_NAMES[(i * 3 + ((R() * 10) | 0)) % RIVAL_NAMES.length], color: RIVAL_COLORS[(i - 1) % RIVAL_COLORS.length],
-      r: K.START_R * (1 + R() * 0.4), money: 30 + R() * 80, ...emptyBase(), x: 0, z: 0, vx: 0, vz: 0, dir: 0, mouth: 0, state: 'home', think: R() * 2, skill: 0.4 + R() * 0.5, eatT: 0 };
+      r: r0 * (1 + R() * 0.4), money: m0, ...emptyBase(), x: 0, z: 0, vx: 0, vz: 0, dir: 0, mouth: 0, state: 'home', think: R() * 2, skill: 0.4 + R() * 0.5, eatT: 0 };
     const n = 1 + ((R() * 3) | 0);
-    for (let k = 0; k < n; k++) o.slots[k] = { t: CREATURES[(R() * 2) | 0].id, g: 0, acc: 0 };
+    for (let k = 0; k < n; k++) o.slots[k] = { t: pool[(R() * 2) | 0].id, g: 0, acc: 0 };
     [o.x, o.z] = toWorld(i, 0, 0);
     w.owners.push(o);
   }
@@ -62,7 +64,8 @@ export function createWorld(opts = {}) {
 // Vad som kommer på bandet: sällsynthet × tur, och lite extra chans för det man nästan har råd med
 function spawnBelt(w, z = MAP.beltZ0) {
   const luck = w.up.luck || 0, money = w.player.money + w.player.slots.reduce((a, s) => a + (s ? slotIncome(s) * 30 : 0), 0);
-  const ws = CREATURES.map((c) => {
+  const pool = w.pool;
+  const ws = pool.map((c) => {
     const tier = RAR_ORDER.indexOf(c.rar);
     let v = RARITY[c.rar].w * Math.pow(1 + luck * 0.22, tier);
     if (c.price <= money * 2 && c.price >= money * 0.1) v *= 2.5;
@@ -74,9 +77,9 @@ function spawnBelt(w, z = MAP.beltZ0) {
   // finns inget på bandet som spelaren har råd med nu, kommer nästa ur det hen har råd med (83 brainrots gjorde
   // starten seg: första köpet dröjde 2 min)
   const cash = w.player.money;
-  if (!w.belt.some((it) => it.price <= cash) && CREATURES[0].price <= cash) CREATURES.forEach((c, i) => { if (c.price > cash) ws[i] = 0; });
+  if (!w.belt.some((it) => it.price <= cash) && pool[0].price <= cash) pool.forEach((c, i) => { if (c.price > cash) ws[i] = 0; });
   const sum = ws.reduce((a, b) => a + b, 0); let x = w.R() * sum, k = 0; while (k < ws.length - 1 && x > ws[k]) { x -= ws[k]; k++; }
-  const c = CREATURES[k], gold = w.R() < GOLD.chance;
+  const c = pool[k], gold = w.R() < w.gold;
   const it = { id: w.nextId++, c, gold, x: (w.R() - 0.5) * 1.2, z, price: c.price * (gold ? GOLD.mul : 1), inc: c.inc * (gold ? GOLD.mul : 1), phase: w.R() * 10 };
   w.belt.push(it); w.events.push({ type: 'beltSpawn', item: it });
   return it;
@@ -242,8 +245,8 @@ function botThink(w, o, dt) {
 }
 
 // Nästa mål: den minsta brainrot man inte kan äta än
-export function nextGoal(r) {
-  const c = CREATURES.find((x) => !canEat(r, x));
+export function nextGoal(r, pool = CREATURES) {
+  const c = pool.find((x) => !canEat(r, x));
   return c ? { c, needM: +((c.r / K.EAT) * 2 + 0.05).toFixed(1) } : null;
 }
 export const sizeM = (r) => +(r * 2).toFixed(2);

@@ -276,3 +276,41 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .row.more img.ri { padding: 0; object-fit: cover; background: #fff; }
 .row.more .goo { pointer-events: none; }
 #btnMore, #btnRate { flex: 1; }
+
+/* ---------- 1.1: Månbasen – världar, uppdrag, samlingar, hattar ---------- */
+.ic-rocket { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><path d='M24 3c8 6 11 15 9 27H15C13 18 16 9 24 3z' fill='%23fff6e0' stroke='%232b1240' stroke-width='3.5' stroke-linejoin='round'/><circle cx='24' cy='17' r='5' fill='%233affd8' stroke='%232b1240' stroke-width='3'/><path d='M15 24l-7 9 8 1zM33 24l7 9-8 1z' fill='%23ff5ad8' stroke='%232b1240' stroke-width='3' stroke-linejoin='round'/><path d='M18 31q6 15 12 0z' fill='%23ffcf3a' stroke='%232b1240' stroke-width='3' stroke-linejoin='round'/></svg>"); }
+.ic-trophy { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><path d='M13 6h22v9a11 11 0 0 1-22 0z' fill='%23ffcf3a' stroke='%232b1240' stroke-width='3.5' stroke-linejoin='round'/><path d='M13 9H6c0 7 3 10 8 11M35 9h7c0 7-3 10-8 11' fill='none' stroke='%232b1240' stroke-width='3.5'/><path d='M21 26h6v7h-6z' fill='%23ffcf3a' stroke='%232b1240' stroke-width='3'/><rect x='13' y='33' width='22' height='9' rx='3' fill='%239be24f' stroke='%232b1240' stroke-width='3.5'/><circle cx='24' cy='14' r='3.5' fill='%23fff6e0'/></svg>"); }
+.blob-btn .ic { width: 32px; height: 32px; }
+.badge { padding: 0 4px; }
+.ny { display: inline-block; background: var(--brain); color: #fff; border: 2px solid var(--ink); border-radius: 8px; font: 700 11px/16px 'Fredoka'; padding: 0 5px; vertical-align: middle; -webkit-text-stroke: 0; }
+.bar { display: block; height: 10px; margin-top: 5px; background: #e0d6ef; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--slime-d), var(--slime)); }
+/* världarna */
+.wcard { display: flex; align-items: center; gap: 12px; padding: 10px; border: 4px solid var(--ink); border-radius: 22px; background: #fff; margin-bottom: 12px; position: relative; }
+.wcard img { width: 78px; height: 78px; flex: none; border-radius: 18px; border: 3px solid var(--ink); background: var(--sky); }
+.wcard.w2 { background: linear-gradient(135deg, #2a1f5a, #4a2f7a); color: #fff; }
+.wcard.w2 img { background: #1d1440; }
+.wcard .rt { flex: 1; min-width: 0; } .wcard .rt b { display: block; font: 400 26px Modak, sans-serif; line-height: 1; } .wcard .rt small { display: block; font-size: 13px; opacity: .85; }
+.wcard.here { box-shadow: 0 0 0 4px var(--slime); }
+.wcard .here { font-weight: 700; font-size: 14px; background: var(--slime); color: var(--ink); border: 3px solid var(--ink); border-radius: 12px; padding: 2px 8px; }
+.wcard .gate { width: 110px; text-align: center; } .wcard .gate .ic { width: 30px; height: 30px; } .wcard .gate small { display: block; font-weight: 700; font-size: 12px; }
+.wcard.locked img { filter: grayscale(.6) brightness(.8); }
+.event { border: 4px solid var(--ink); border-radius: 22px; padding: 10px 12px 4px; margin-bottom: 12px; text-align: center; color: #fff; background: radial-gradient(circle at 20% 20%, #ff5ad8 0 10%, transparent 11%), radial-gradient(circle at 85% 30%, #3affd8 0 6%, transparent 7%), linear-gradient(135deg, #3a1f7a, #1d1440); }
+.event b { display: block; font: 400 26px Modak, sans-serif; } .event small { display: block; font-size: 13px; opacity: .9; }
+/* uppdrag */
+.row.mis .rt b { font-size: 16px; } .row.mis.ready { background: #fff3b8; } .row.mis.got { opacity: .6; }
+.row.mis .ok { font-style: normal; font-weight: 700; font-size: 26px; color: #2f9e2f; padding: 0 8px; }
+.row.mis .ri .ic, .rwicon .ic-trophy { width: 38px; height: 38px; } .rwicon .ic-trophy { width: 90px; height: 90px; }
+/* samlingar i boken */
+.colls { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin-bottom: 10px; }
+.coll { position: relative; border: 3px solid var(--ink); border-radius: 16px; background: #fff; padding: 6px 8px 8px; font-size: 13px; }
+.coll b { -webkit-text-stroke: .6px var(--ink); font-size: 15px; } .coll small { float: right; font-weight: 700; }
+.coll img { position: absolute; right: 6px; top: -14px; width: 34px; height: 34px; }
+.coll.ready { background: #fff3b8; } .coll.got { background: #eaffd6; }
+.coll em { display: block; font-style: normal; font-weight: 700; color: #2f9e2f; margin-top: 4px; }
+.coll .goo { width: 100%; margin-top: 6px; font-size: 14px; min-height: 36px; }
+/* hattar */
+.hat .hb { width: 64px; height: 54px; margin: 0 auto 2px; display: grid; place-items: center; font-size: 26px; font-weight: 700; }
+.hat .hb img { width: 64px; height: 64px; margin-top: -6px; }
+.rwicon img { width: 120px; }
+@media (max-width: 500px) { .mtop-r { gap: 6px; } .mtop-r .blob-btn { width: 46px; height: 46px; } .mtop-r .blob-btn .ic { width: 28px; height: 28px; } }

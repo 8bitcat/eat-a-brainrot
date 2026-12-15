@@ -11,7 +11,10 @@ export const RARITY = {
   legendary: { w: 0.003,   col: '#ffcf3a' },
   mythic:    { w: 0.0004,  col: '#ff4a5a' },
   cosmic:    { w: 0.00005, col: '#3affd8' },
+  galactic:  { w: 0.000008, col: '#ff5ad8' },   // 1.1: bara på Månbasen
+  infinite:  { w: 0.000001, col: '#fff6a8' },
 };
+export const RAR_ORDER = ['common', 'rare', 'epic', 'legendary', 'mythic', 'cosmic', 'galactic', 'infinite'];
 
 // 83 brainrots (2026-12-13: +14 riktiga TikTok-memes, Carl «det ska finnas många fler») i storleks- och sällsynthetsordning, de mest kända memesen högst upp (Carl: «lägg dem i sällsynt ordning»): de riktiga brainrot-memen (0.4, Carl: «brainrot är allas») och våra egna (0.3).
 // Storlek, inkomst och pris räknas fram ur platsen i listan, så att stegen blir jämna. Exponenten skalas med
@@ -54,11 +57,61 @@ const LIST = [
 const K_STEG = 41 / 82;
 const nice = (v) => { if (v < 10) return Math.max(1, Math.round(v)); const e = Math.pow(10, Math.floor(Math.log10(v)) - 1); return Math.round(v / e) * e; };
 let lastInc = 0;   // varje steg ska tjäna minst $1/s mer än förra, annars blir de minsta likadana
-export const CREATURES = LIST.map(([id, name, rar], i) => {
+const W1 = LIST.map(([id, name, rar], i) => {
   const e = i * K_STEG, inc = lastInc = Math.max(nice(Math.pow(1.42, e)), lastInc + 1);
-  return { id, name, rar, idx: i, r: +(0.26 * Math.pow(1.075, e)).toFixed(3), inc, price: nice(inc * 25 * Math.pow(1.15, e)) };
+  return { id, name, rar, w: 1, idx: i, r: +(0.26 * Math.pow(1.075, e)).toFixed(3), inc, price: nice(inc * 25 * Math.pow(1.15, e)) };
 });
+// 1.1 Månbasen (värld 2): 26 rymd-brainrots. Samma formler, men platsen i stegen (vi) står uttryckligen: de minsta ligger
+// mitt bland de episka på Ängen och de största långt bortom de kosmiska, så att utbyggnaden gör spelet längre.
+const LIST2 = [
+  ['rocket', 'Razzetto Riccio', 'epic', 44], ['helmet', 'Caschetto Criceto', 'epic', 47], ['satellite', 'Satellino Pipistrello', 'epic', 50], ['meteor', 'Meteorino Marmotta', 'epic', 53],
+  ['ufo', 'Discovolo Ranocchio', 'legendary', 57], ['telescope', 'Telescopio Struzzo', 'legendary', 60], ['spacesuit', 'Tutaspazio Tricheco', 'legendary', 63], ['rover', 'Roverino Armadillo', 'legendary', 65], ['comet', 'Cometa Scoiattolo', 'legendary', 67],
+  ['moonowl', 'Lunetta Gufetta', 'mythic', 70], ['station', 'Stazione Granchione', 'mythic', 72], ['alien', 'Alieno Gamberetto', 'mythic', 74], ['dish', 'Parabola Pavone', 'mythic', 76], ['blackhole', 'Buconero Bassotto', 'mythic', 78],
+  ['ringshark', 'Anellino Squalo', 'cosmic', 81], ['starfish', 'Cadentina Stellamarina', 'cosmic', 84], ['mech', 'Robottone Orsacchiotto', 'cosmic', 87], ['nebula', 'Nebulosa Farfallona', 'cosmic', 90], ['seahorse', 'Missilone Ippocampo', 'cosmic', 93],
+  ['sun', 'Solone Istrice', 'galactic', 97], ['galaxy', 'Galassia Chiocciola', 'galactic', 101], ['mothership', 'Astronave Cicala', 'galactic', 105], ['quasar', 'Quasarone Axolotto', 'galactic', 109],
+  ['dodoegg', 'Uovone Dodo', 'infinite', 114], ['moonking', 'Re Lunare Ermellino', 'infinite', 119], ['infinity', 'Infinito Serpentone', 'infinite', 124],
+];
+const W2 = LIST2.map(([id, name, rar, vi], i) => {
+  const e = vi * K_STEG, inc = nice(Math.pow(1.42, e));
+  return { id, name, rar, w: 2, idx: LIST.length + i, r: +(0.26 * Math.pow(1.075, e)).toFixed(3), inc, price: nice(inc * 25 * Math.pow(1.15, e)) };
+});
+// alla i storleksordning (nästa mål, «nu kan du äta», billigast först); POOL = det som åker på bandet i varje värld
+export const CREATURES = [...W1, ...W2].sort((a, b) => a.r - b.r || a.w - b.w);
 export const CR = Object.fromEntries(CREATURES.map((c) => [c.id, c]));
+export const POOL = { 1: W1, 2: W2 };
+
+// Världarna (1.1): Ängen och Månbasen. Månbasen öppnar när slemmet är 3 m (eller med Rymdpaketet). Basen följer med:
+// samma socklar och samma brainrots, bara bandet, rivalerna och omgivningen byts.
+export const WORLDS = { 1: { gate: 0 }, 2: { gate: 3.0 } };
+
+// Samlingar (1.1): alla brainrots av en sällsynthet i en värld. En komplett samling ger pengar (minuter av inkomsten)
+// och +2 % inkomst för alltid; en hel värld +5 % och en hatt. Allt räknas ur boken (köpt eller uppäten).
+const COLL_MIN = { common: 10, rare: 20, epic: 30, legendary: 45, mythic: 60, cosmic: 90, galactic: 120, infinite: 180 };
+const COLL_HAT = { 'w1-common': 'party', 'w1-rare': 'propeller', 'w1-epic': 'chef', 'w1-all': 'crown', 'w2-epic': 'ufo', 'w2-all': 'halo' };
+export const COLLECTIONS = [];
+for (const w of [1, 2]) {
+  for (const rar of RAR_ORDER) {
+    const ids = POOL[w].filter((c) => c.rar === rar).map((c) => c.id);
+    if (ids.length) COLLECTIONS.push({ id: `w${w}-${rar}`, w, rar, ids, min: COLL_MIN[rar], bonus: 0.02, hat: COLL_HAT[`w${w}-${rar}`] });
+  }
+  COLLECTIONS.push({ id: `w${w}-all`, w, rar: 'all', ids: POOL[w].map((c) => c.id), min: 240, bonus: 0.05, hat: COLL_HAT[`w${w}-all`] });
+}
+
+// Uppdrag (1.1): stegvisa mål med en belöning i minuter av inkomsten. Samma id:n är prestationer i Game Center
+// (js/gamecenter.js, app/tools/asc-gamecenter.mjs) – byt aldrig namn på dem.
+export const MISSIONS = [
+  { id: 'eat10', k: 'eaten', n: 10, min: 10, gc: 10 }, { id: 'eat50', k: 'eaten', n: 50, min: 20, gc: 20 }, { id: 'eat250', k: 'eaten', n: 250, min: 45, gc: 40 }, { id: 'eat1000', k: 'eaten', n: 1000, min: 90, gc: 80 },
+  { id: 'buy25', k: 'bought', n: 25, min: 10, gc: 10 }, { id: 'buy150', k: 'bought', n: 150, min: 30, gc: 30 }, { id: 'buy600', k: 'bought', n: 600, min: 60, gc: 60 },
+  { id: 'book25', k: 'book', n: 25, min: 15, gc: 20 }, { id: 'book60', k: 'book', n: 60, min: 30, gc: 40 }, { id: 'book83', k: 'book', n: 83, min: 60, gc: 60 }, { id: 'book109', k: 'book', n: 109, min: 180, gc: 100 },
+  { id: 'size5', k: 'size', n: 5, min: 15, gc: 20 }, { id: 'size10', k: 'size', n: 10, min: 30, gc: 40 }, { id: 'size20', k: 'size', n: 20, min: 60, gc: 60 }, { id: 'size40', k: 'size', n: 40, min: 120, gc: 100 },
+  { id: 'moon', k: 'moon', n: 1, min: 20, gc: 30 }, { id: 'gold10', k: 'gold', n: 10, min: 20, gc: 30 },
+  { id: 'coll1', k: 'coll', n: 1, min: 15, gc: 20 }, { id: 'coll6', k: 'coll', n: 6, min: 60, gc: 50 }, { id: 'coll14', k: 'coll', n: 14, min: 180, gc: 100 },
+  { id: 'streak7', k: 'streak', n: 7, min: 30, gc: 30 },
+];
+
+// Händelsen som lanserar Månbasen (bonus 11, In-App Event i App Store): en rymdgåva om dagen och dagens uppdrag
+// (ät 5 brainrots), och gyllene brainrots dubbelt så ofta på Månbasen. Datum i lokal tid.
+export const EVENT = { id: 'moonlaunch', start: '2026-12-19', end: '2027-01-04', eatGoal: 5, giftMin: 30, goalMin: 20 };
 // Gamla id:n (memes med varumärkesanspråk, före 2026-12-13) → nya. Sparfiler och vänners data översätts med nyId().
 export const RENAMED = { tungtung: 'trafficlight', tralalero: 'submarine', ballerina: 'candle', boneca: 'wateringcan', assassino: 'brush', patapim: 'lantern', tata: 'dice', tim: 'eraser' };
 export const nyId = (t) => RENAMED[t] || t;
@@ -108,6 +161,23 @@ export const SKINS = [
   { id: 'night',  body: 0x3b3a5a, size: 6.5 },
   { id: 'gold',   body: 0xffcf3a, kop: true },
   { id: 'rainbow', body: 0xffffff, kop: true, rainbow: true },
+  // 1.1 Månbasen: två låses upp av storleken, två finns i Rymdpaketet (ingår inte i «Alla slem», som såldes före 1.1)
+  { id: 'moon',   body: 0xc9c4e8, size: 12, nytt: true },
+  { id: 'nebula', body: 0xc05aff, size: 24, nytt: true },
+  { id: 'comet',  body: 0x5af0ff, kop: true, pack: 'spacePack', nytt: true },
+  { id: 'galaxy', body: 0x6a4aff, kop: true, pack: 'spacePack', galaxy: true, nytt: true },
+];
+// Hattar (1.1, kosmetika): belöningar för samlingar, Månbasen och Rymdpaketet
+export const HATS = [
+  { id: 'none' },
+  { id: 'antenna', how: 'moon' },             // första resan till Månbasen
+  { id: 'party', how: 'coll', coll: 'w1-common' },
+  { id: 'propeller', how: 'coll', coll: 'w1-rare' },
+  { id: 'chef', how: 'coll', coll: 'w1-epic' },
+  { id: 'ufo', how: 'coll', coll: 'w2-epic' },
+  { id: 'crown', how: 'coll', coll: 'w1-all' },
+  { id: 'halo', how: 'coll', coll: 'w2-all' },
+  { id: 'rocket', how: 'kop', kop: 'spacePack' },
 ];
 export const RIVAL_NAMES = ['Gloop', 'Munchie', 'Slurpo', 'Nomzilla', 'Blobby', 'Gulpo', 'Chompers', 'Yumyum', 'Snackro', 'Mr. Belly'];
 export const RIVAL_COLORS = [0xff7ab6, 0x9a6bff, 0x4fc3ff, 0xffa23a, 0xff5a6a, 0x3ae0c0];

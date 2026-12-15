@@ -2,7 +2,7 @@
 // och «kom tillbaka» efter 3/7/14 dagar. Texterna roterar så att de inte blir tjat. Högst 2 per dag, inga 21–08,
 // frågan om lov ställs efter första framgången (första stjärnan), aldrig vid start.
 // Kompisnotiserna (push från eatabrainrot.8bitcat.io) kommer med servern – registerPush finns redan här.
-import { save, persist, dailyReady, today } from './save.js';
+import { save, persist, dailyReady, today, worldOpen } from './save.js';
 import { UPGRADES, upCost, SLOT_START } from './data.js';
 import { t } from './i18n.js';
 
@@ -34,8 +34,10 @@ export function plan(now = Date.now()) {
     const lv = (k) => k === 'slots' ? save.base.open - SLOT_START : save.up[k] || 0;
     const can = Object.keys(UPGRADES).find((k) => lv(k) < UPGRADES[k].max && upCost(k, lv(k)) <= save.money);
     if (can) out.push({ id: IDS.upgrade, prio: 3, t: now + 20 * H, body: t('nUpgrade'), data: { open: 'upgrades' } });
-    out.push({ id: IDS.back3, prio: 4, t: at(3, 17), body: rot('nBack', 0), data: { open: 'play' } });
-    out.push({ id: IDS.back7, prio: 4, t: at(7, 17), body: rot('nBack', 1), data: { open: 'daily' } });
+    // 1.1: den som slutat innan Månbasen besökts får «Ny värld öppen!» (E6)
+    const moon = !save.visited[2];
+    out.push({ id: IDS.back3, prio: 4, t: at(3, 17), body: moon && worldOpen(2) ? rot('nMoon', 0) : rot('nBack', 0), data: { open: moon && worldOpen(2) ? 'worlds' : 'play' } });
+    out.push({ id: IDS.back7, prio: 4, t: at(7, 17), body: moon ? rot('nMoon', 1) : rot('nBack', 1), data: { open: moon ? 'worlds' : 'daily' } });
     out.push({ id: IDS.back14, prio: 5, t: at(14, 17), body: rot('nBack', 2), data: { open: 'play' } });
   }
   for (const n of out) { n.t = allowed(n.t); n.title = 'Eat a Brainrot'; }
