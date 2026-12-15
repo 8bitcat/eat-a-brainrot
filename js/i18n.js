@@ -119,6 +119,7 @@ const T = {
 const pick = () => { try { const s = localStorage.getItem('eatabrainrot.lang'); if (s && T[s]) return s; } catch { /* */ } return (navigator.language || 'en').toLowerCase().startsWith('sv') ? 'sv' : 'en'; };
 export let lang = pick();
 export const LANGS = Object.keys(T);
+export const TEXTS = T;   // tools/i18n-kalla.mjs läser texterna härifrån
 export function setLang(l) { if (!T[l]) return; lang = l; try { localStorage.setItem('eatabrainrot.lang', l); } catch { /* */ } }
 export function t(k, vars) {
   let s = T[lang][k] ?? T.en[k] ?? k;

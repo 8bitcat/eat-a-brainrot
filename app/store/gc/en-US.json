@@ -1,0 +1,29 @@
+{
+  "achievements": {
+    "eat10": { "name": "Snack Time", "before": "Eat 10 brainrots.", "after": "You ate 10 brainrots." },
+    "eat50": { "name": "Hungry Slime", "before": "Eat 50 brainrots.", "after": "You ate 50 brainrots." },
+    "eat250": { "name": "Bottomless Belly", "before": "Eat 250 brainrots.", "after": "You ate 250 brainrots." },
+    "eat1000": { "name": "Brainrot Devourer", "before": "Eat 1,000 brainrots.", "after": "You ate 1,000 brainrots!" },
+    "buy25": { "name": "First Customer", "before": "Buy 25 brainrots from the belt.", "after": "You bought 25 brainrots." },
+    "buy150": { "name": "Belt Regular", "before": "Buy 150 brainrots from the belt.", "after": "You bought 150 brainrots." },
+    "buy600": { "name": "Belt Tycoon", "before": "Buy 600 brainrots from the belt.", "after": "You bought 600 brainrots." },
+    "book25": { "name": "Collector", "before": "Find 25 different brainrots.", "after": "25 brainrots in your Brainrot Book." },
+    "book60": { "name": "Book Worm", "before": "Find 60 different brainrots.", "after": "60 brainrots in your Brainrot Book." },
+    "book83": { "name": "Meadow Expert", "before": "Find 83 different brainrots.", "after": "83 brainrots in your Brainrot Book." },
+    "book109": { "name": "Every Last Brainrot", "before": "Find all 109 brainrots.", "after": "Your Brainrot Book is complete!" },
+    "size5": { "name": "Growing Up", "before": "Grow to 5 m.", "after": "Your slime is 5 m tall." },
+    "size10": { "name": "Big Slime", "before": "Grow to 10 m.", "after": "Your slime is 10 m tall." },
+    "size20": { "name": "Huge Slime", "before": "Grow to 20 m.", "after": "Your slime is 20 m tall." },
+    "size40": { "name": "Gigantic Slime", "before": "Grow to 40 m.", "after": "Your slime is 40 m tall!" },
+    "moon": { "name": "To the Moon", "before": "Fly to the Moon Base.", "after": "You reached the Moon Base." },
+    "gold10": { "name": "Golden Touch", "before": "Get 10 golden brainrots.", "after": "You got 10 golden brainrots." },
+    "coll1": { "name": "First Collection", "before": "Complete a collection in the Brainrot Book.", "after": "You completed your first collection." },
+    "coll6": { "name": "Set Builder", "before": "Complete 6 collections.", "after": "You completed 6 collections." },
+    "coll14": { "name": "Master Collector", "before": "Complete all 14 collections.", "after": "Every collection is complete!" },
+    "streak7": { "name": "Week Streak", "before": "Play 7 days in a row.", "after": "You played 7 days in a row." }
+  },
+  "leaderboards": {
+    "size": { "name": "Biggest Slime", "suffix": " m" },
+    "book": { "name": "Fullest Brainrot Book", "suffix": " brainrots" }
+  }
+}

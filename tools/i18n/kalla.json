@@ -1,0 +1,832 @@
+{
+ "_om": "Engelska källtexter för Eat a Brainrot 1.1. Översätt värdena, aldrig nycklarna, {platshållare}, emoji eller brainrot-namn (italienska egennamn som Razzetto Riccio).",
+ "game": {
+  "you": "You",
+  "perSec": "/s",
+  "mult": "×{m} income",
+  "yourBase": "YOUR BASE",
+  "goalEat": "Grow to <b>{m} m</b> to eat {name}",
+  "goalAll": "You can eat every brainrot! Biggest slime ever.",
+  "buy": "BUY",
+  "eat": "EAT",
+  "hold": "hold",
+  "tooBig": "TOO BIG",
+  "needM": "need {m} m",
+  "sell": "SELL",
+  "full": "Your base is full! Sell or eat one.",
+  "noMoney": "Not enough money",
+  "newBrainrot": "NEW brainrot!",
+  "grew": "You grew to {m} m!",
+  "canEatNow": "Now you can eat {name}!",
+  "away": "Welcome back!",
+  "awayT": "Your brainrots earned this while you were away",
+  "tut1": "Walk to the belt and buy a brainrot!",
+  "tut2": "It walks to your base and makes money. Walk past it to collect!",
+  "tut3": "Inside your house: HOLD EAT on a smaller brainrot to grow!",
+  "tabBook": "Book",
+  "tabUp": "Power",
+  "tabSkins": "Slimes",
+  "tabShop": "Shop",
+  "tabDaily": "Gift",
+  "rar": {
+   "common": "Common",
+   "rare": "Rare",
+   "epic": "Epic",
+   "legendary": "Legendary",
+   "mythic": "Mythic",
+   "cosmic": "Cosmic",
+   "galactic": "Galactic",
+   "infinite": "Infinite"
+  },
+  "gold": "Golden",
+  "book": "Brainrot Book",
+  "bookHint": "{n} of {total} found · golden ones make 3× money",
+  "unknown": "???",
+  "boughtN": "bought {n}",
+  "eatenN": "eaten {n}",
+  "upgrades": "Power-ups",
+  "upSlots": "More pedestals",
+  "upSlotsD": "Room for one more brainrot",
+  "upLuck": "Belt luck",
+  "upLuckD": "Rarer brainrots on the belt",
+  "upSpeed": "Speed",
+  "upSpeedD": "Walk faster",
+  "upMouth": "Big mouth",
+  "upMouthD": "Eat faster",
+  "max": "MAX",
+  "skins": "Slimes",
+  "skinNames": {
+   "lime": "Lime",
+   "bubble": "Bubblegum",
+   "grape": "Grape",
+   "ocean": "Ocean",
+   "lava": "Lava",
+   "night": "Midnight",
+   "gold": "Golden",
+   "rainbow": "Rainbow",
+   "moon": "Moon dust",
+   "nebula": "Nebula",
+   "comet": "Comet",
+   "galaxy": "Galaxy"
+  },
+  "skinSize": "Size {m} m",
+  "skinShop": "Shop",
+  "shop": "Shop",
+  "restore": "Restore purchases",
+  "shopNote": "One-time purchases – no subscriptions. Purchases follow your Apple account.",
+  "owned": "✓ Owned",
+  "prod": {
+   "starter": [
+    "Starter pack",
+    "2 hours of income + the Golden slime"
+   ],
+   "double": [
+    "Double income",
+    "2× money from every brainrot, forever"
+   ],
+   "luck": [
+    "VIP luck",
+    "Much rarer brainrots on the belt"
+   ],
+   "allSkins": [
+    "All slimes",
+    "Unlock every slime now"
+   ],
+   "cash1": [
+    "Money snack",
+    "30 minutes of income"
+   ],
+   "cash2": [
+    "Money meal",
+    "4 hours of income"
+   ],
+   "cash3": [
+    "Money feast",
+    "12 hours of income"
+   ],
+   "spacePack": [
+    "Space pack",
+    "Moon Base right now + Comet & Galaxy slimes + rocket hat + 4 hours of income"
+   ],
+   "goldRush": [
+    "Gold rush",
+    "Golden brainrots twice as often – they make 3× money"
+   ]
+  },
+  "tags": {
+   "popular": "Popular",
+   "best": "Best value"
+  },
+  "daily": "Daily gift",
+  "dayN": "Day {n}",
+  "claim": "Take it!",
+  "claimed": "Come back tomorrow!",
+  "streakInfo": "{n} days in a row: +{p}% money",
+  "tabFriends": "Friends",
+  "friends": "Trade with friends",
+  "frIntro": "Trade brainrots with your friends! Get your friend code and give it to a friend.",
+  "frYouAre": "Your name",
+  "frReroll": "New name",
+  "frStart": "Get my friend code",
+  "frCode": "Your friend code",
+  "frShare": "Share",
+  "frShareText": "Trade brainrots with me in Eat a Brainrot! My friend code: {code}",
+  "frCopied": "Code copied!",
+  "frAddPh": "Friend code",
+  "frAdd": "Add",
+  "frAdded": "{name} is now your friend!",
+  "frNone": "No friends yet. Share your code!",
+  "frList": "Friends",
+  "frOnline": "playing now",
+  "frCount": "{n} brainrots",
+  "frTrade": "Trade",
+  "frIn": "Offers for you",
+  "frOut": "Your offers",
+  "frYes": "TRADE!",
+  "frNo": "No",
+  "frUndo": "Cancel",
+  "frWaiting": "waiting for {name}",
+  "frOffer": "{name} wants to trade",
+  "frYouGet": "you get",
+  "frYouGive": "you give",
+  "frMissing": "You no longer have {name} in your base",
+  "frPickWant": "1. Pick what you want",
+  "frPickGive": "2. Pick what you give",
+  "frEmptyBase": "Empty base",
+  "frSend": "Send offer",
+  "frGift": "Give as a gift 🎁",
+  "frSent": "Offer sent to {name}!",
+  "frGiftSent": "Gift sent to {name}!",
+  "frBack": "Back",
+  "frGot": "You got {name} from {who}!",
+  "frReturned": "{name} came back to your base",
+  "frFull": "Your base is full – {n} brainrots are waiting outside",
+  "frNet": "No connection – try again soon",
+  "frNoCode": "No player with that code",
+  "frErr": "Something went wrong",
+  "frRemove": "Remove friend",
+  "frHint": "While the offer waits, your brainrot is held in the trade. If they say no, it comes back.",
+  "frDone": "Traded! {name} is on its way",
+  "settings": "Settings",
+  "sound": "Sound",
+  "music": "Music",
+  "notif": "Reminders",
+  "lang": "Language",
+  "on": "On",
+  "off": "Off",
+  "privacy": "Privacy",
+  "version": "Version",
+  "moreGames": "More games from 8bitcat",
+  "rate": "Rate us ⭐",
+  "more": "More games",
+  "get": "GET",
+  "yay": "Yum!",
+  "bought": "Thanks! Enjoy!",
+  "pity": "Your slime found some coins on the ground!",
+  "goEat": "🍴 GO EAT!",
+  "bite": "CHOMP!",
+  "nStreakKeep": [
+   "🔥 Day {n} is waiting – keep your streak alive!",
+   "Your slime is hungry again. Day {n} streak?",
+   "A rare brainrot could be on the belt right now 👀 Day {n}!"
+  ],
+  "nStreakLast": "Last chance today for your {n}-day streak 🔥",
+  "nStreakRisk": "Your {n}-day streak ends tonight! Pop in to save it 🔥",
+  "nDaily": [
+   "🎁 Your daily gift is ready!",
+   "A gift is waiting in Eat a Brainrot 🎁",
+   "Free money today – come grab it!"
+  ],
+  "nUpgrade": "Your brainrots made enough for a power-up 💪",
+  "nBack": [
+   "Your base is full of money – come collect it! 💰",
+   "Golden brainrots are riding the belt ✨",
+   "Your slime misses you… and it is starving."
+  ],
+  "notifAskT": "Reminders?",
+  "notifAskB": "We can tell you when your daily gift is ready and when your streak is in danger. Never at night.",
+  "notifYes": "Yes please",
+  "notifNo": "Not now",
+  "worlds": "Worlds",
+  "worldNames": {
+   "1": "The Meadow",
+   "2": "Moon Base"
+  },
+  "worldDesc": {
+   "1": "Where it all began: 83 brainrots on the belt",
+   "2": "26 space brainrots – Galactic and Infinite are found only here"
+  },
+  "worldFound": "{n} of {total} found",
+  "youAreHere": "You are here",
+  "travel": "FLY!",
+  "gateSize": "Grow to {m} m",
+  "gateShop": "🚀 Space pack: open it now",
+  "worldHint": "Your base, money and size come with you. Only the belt and the rivals change.",
+  "welcomeMoon": "MOON BASE!",
+  "welcomeMeadow": "BACK HOME!",
+  "moonFirstT": "Welcome to the Moon Base!",
+  "moonFirstB": "New brainrots ride the belt up here. You got the Antenna hat!",
+  "newTag": "NEW",
+  "goalAllW1": "You can eat everything here – fly to the Moon Base 🚀",
+  "goalMoon": "Moon Base opens at {m} m",
+  "collBonusNow": "collections: +{p}% income",
+  "collAll": "Whole world",
+  "claimShort": "TAKE",
+  "collGot": "{name} complete! +{p}% income forever.",
+  "hatGot": "New hat!",
+  "missionDone": "MISSION DONE!",
+  "collDoneToast": "COLLECTION DONE!",
+  "hats": "Hats",
+  "hatNames": {
+   "none": "No hat",
+   "antenna": "Antenna",
+   "party": "Party",
+   "propeller": "Propeller",
+   "chef": "Chef",
+   "ufo": "UFO",
+   "crown": "Crown",
+   "halo": "Ring planet",
+   "rocket": "Rocket"
+  },
+  "hatHow": {
+   "moon": "Visit the Moon Base",
+   "w1-common": "All Common (Meadow)",
+   "w1-rare": "All Rare (Meadow)",
+   "w1-epic": "All Epic (Meadow)",
+   "w2-epic": "All Epic (Moon)",
+   "w1-all": "The whole Meadow",
+   "w2-all": "The whole Moon Base",
+   "kop": "Space pack"
+  },
+  "missions": "Missions",
+  "reward": "reward",
+  "mis": {
+   "eaten": "Eat {n} brainrots",
+   "bought": "Buy {n} brainrots",
+   "book": "Find {n} brainrots",
+   "size": "Grow to {n} m",
+   "moon": "Fly to the Moon Base",
+   "gold": "Get {n} golden brainrots",
+   "coll": "Complete {n} collections",
+   "streak": "Play {n} days in a row"
+  },
+  "newsT": "NEW: Moon Base!",
+  "newsB": "26 space brainrots, two new rarities, collections with rewards, missions, hats and Game Center.",
+  "newsGo": "Show me!",
+  "later": "Later",
+  "evName": "Moon Base Launch",
+  "evDesc": "Until Jan 4: a space gift every day, a daily mission and golden brainrots twice as often on the Moon.",
+  "evGift": "🎁 Space gift",
+  "evGiftDone": "Gift taken ✓",
+  "evGoal": "Eat 5 today: {n}/{m}",
+  "evGoalClaim": "Mission done – take it!",
+  "evGoalDone": "Done today ✓",
+  "nMoon": [
+   "🚀 The Moon Base is open – 26 new brainrots are waiting!",
+   "New world open! Fly your slime to the Moon Base 🌙"
+  ],
+  "g1": "You are Chomp, a hungry slime! Buy brainrots, let them make money, and eat them to grow.",
+  "g2walk": "Drag your finger to walk to the conveyor belt.",
+  "g2buy": "Tap BUY!",
+  "g3": "Your brainrot walks home and makes money. Walk past it in your base to collect!",
+  "g4walk": "Walk up to a brainrot in your base that is smaller than you.",
+  "g4eat": "HOLD EAT to gobble it up and grow!",
+  "g5": "Tap Power to make your base better.",
+  "g6": "Tap the trophy – missions give big rewards.",
+  "gDone": "Well done! You can replay the guide in Settings.",
+  "gNext": "Next",
+  "gSkip": "Skip guide",
+  "guideAgain": "Show the guide",
+  "gGift": "The guide treats you!"
+ },
+ "gameSv": {
+  "you": "Du",
+  "perSec": "/s",
+  "mult": "×{m} inkomst",
+  "yourBase": "DIN BAS",
+  "goalEat": "Väx till <b>{m} m</b> för att äta {name}",
+  "goalAll": "Du kan äta alla brainrots! Största slemmet någonsin.",
+  "buy": "KÖP",
+  "eat": "ÄT",
+  "hold": "håll",
+  "tooBig": "FÖR STOR",
+  "needM": "kräver {m} m",
+  "sell": "SÄLJ",
+  "full": "Basen är full! Sälj eller ät en.",
+  "noMoney": "Inte nog med pengar",
+  "newBrainrot": "NY brainrot!",
+  "grew": "Du växte till {m} m!",
+  "canEatNow": "Nu kan du äta {name}!",
+  "away": "Välkommen tillbaka!",
+  "awayT": "Det här tjänade dina brainrots medan du var borta",
+  "tut1": "Gå till rullbandet och köp en brainrot!",
+  "tut2": "Den går hem till din bas och tjänar pengar. Gå förbi den för att hämta!",
+  "tut3": "Inne i ditt hus: HÅLL ÄT på en mindre brainrot för att växa!",
+  "tabBook": "Boken",
+  "tabUp": "Kraft",
+  "tabSkins": "Slem",
+  "tabShop": "Butik",
+  "tabDaily": "Gåva",
+  "rar": {
+   "common": "Vanlig",
+   "rare": "Sällsynt",
+   "epic": "Episk",
+   "legendary": "Legendarisk",
+   "mythic": "Mytisk",
+   "cosmic": "Kosmisk",
+   "galactic": "Galaktisk",
+   "infinite": "Oändlig"
+  },
+  "gold": "Gyllene",
+  "book": "Brainrot-boken",
+  "bookHint": "{n} av {total} hittade · gyllene tjänar 3× pengar",
+  "unknown": "???",
+  "boughtN": "köpt {n}",
+  "eatenN": "uppäten {n}",
+  "upgrades": "Krafter",
+  "upSlots": "Fler socklar",
+  "upSlotsD": "Plats för en brainrot till",
+  "upLuck": "Bandtur",
+  "upLuckD": "Ovanligare brainrots på bandet",
+  "upSpeed": "Fart",
+  "upSpeedD": "Gå fortare",
+  "upMouth": "Stor mun",
+  "upMouthD": "Ät fortare",
+  "max": "MAX",
+  "skins": "Slem",
+  "skinNames": {
+   "lime": "Lime",
+   "bubble": "Tuggummi",
+   "grape": "Druva",
+   "ocean": "Hav",
+   "lava": "Lava",
+   "night": "Midnatt",
+   "gold": "Guld",
+   "rainbow": "Regnbåge",
+   "moon": "Månstoft",
+   "nebula": "Nebulosa",
+   "comet": "Komet",
+   "galaxy": "Galax"
+  },
+  "skinSize": "Storlek {m} m",
+  "skinShop": "Butik",
+  "shop": "Butik",
+  "restore": "Återställ köp",
+  "shopNote": "Engångsköp – inga prenumerationer. Köpen följer ditt Apple-konto.",
+  "owned": "✓ Ditt",
+  "prod": {
+   "starter": [
+    "Startpaket",
+    "2 timmars inkomst + Guldslemmet"
+   ],
+   "double": [
+    "Dubbel inkomst",
+    "2× pengar från varje brainrot, för alltid"
+   ],
+   "luck": [
+    "VIP-tur",
+    "Mycket ovanligare brainrots på bandet"
+   ],
+   "allSkins": [
+    "Alla slem",
+    "Lås upp alla slem nu"
+   ],
+   "cash1": [
+    "Pengamellis",
+    "30 minuters inkomst"
+   ],
+   "cash2": [
+    "Pengamiddag",
+    "4 timmars inkomst"
+   ],
+   "cash3": [
+    "Pengafest",
+    "12 timmars inkomst"
+   ],
+   "spacePack": [
+    "Rymdpaketet",
+    "Månbasen direkt + Komet- och Galaxslemmet + raketthatten + 4 timmars inkomst"
+   ],
+   "goldRush": [
+    "Guldfeber",
+    "Gyllene brainrots dubbelt så ofta – de tjänar 3× pengar"
+   ]
+  },
+  "tags": {
+   "popular": "Populär",
+   "best": "Mest för pengarna"
+  },
+  "daily": "Dagens gåva",
+  "dayN": "Dag {n}",
+  "claim": "Ta den!",
+  "claimed": "Kom tillbaka i morgon!",
+  "streakInfo": "{n} dagar i rad: +{p} % pengar",
+  "tabFriends": "Vänner",
+  "friends": "Byt med kompisar",
+  "frIntro": "Byt brainrots med dina kompisar! Skaffa din vänkod och ge den till en kompis.",
+  "frYouAre": "Ditt namn",
+  "frReroll": "Nytt namn",
+  "frStart": "Skaffa min vänkod",
+  "frCode": "Din vänkod",
+  "frShare": "Dela",
+  "frShareText": "Byt brainrots med mig i Eat a Brainrot! Min vänkod: {code}",
+  "frCopied": "Koden kopierad!",
+  "frAddPh": "Kompisens kod",
+  "frAdd": "Lägg till",
+  "frAdded": "{name} är nu din vän!",
+  "frNone": "Inga vänner än. Dela din kod!",
+  "frList": "Vänner",
+  "frOnline": "spelar nu",
+  "frCount": "{n} brainrots",
+  "frTrade": "Byt",
+  "frIn": "Bud till dig",
+  "frOut": "Dina bud",
+  "frYes": "BYT!",
+  "frNo": "Nej",
+  "frUndo": "Ångra",
+  "frWaiting": "väntar på {name}",
+  "frOffer": "{name} vill byta",
+  "frYouGet": "du får",
+  "frYouGive": "du ger",
+  "frMissing": "Du har inte {name} i basen längre",
+  "frPickWant": "1. Välj vad du vill ha",
+  "frPickGive": "2. Välj vad du ger",
+  "frEmptyBase": "Tom bas",
+  "frSend": "Skicka bud",
+  "frGift": "Ge som present 🎁",
+  "frSent": "Budet skickat till {name}!",
+  "frGiftSent": "Presenten skickad till {name}!",
+  "frBack": "Tillbaka",
+  "frGot": "Du fick {name} av {who}!",
+  "frReturned": "{name} kom tillbaka till din bas",
+  "frFull": "Basen är full – {n} brainrots väntar utanför",
+  "frNet": "Ingen kontakt – försök snart igen",
+  "frNoCode": "Ingen spelare med den koden",
+  "frErr": "Något gick fel",
+  "frRemove": "Ta bort vän",
+  "frHint": "Medan budet väntar ligger din brainrot i bytet. Säger kompisen nej kommer den tillbaka.",
+  "frDone": "Bytt! {name} är på väg",
+  "settings": "Inställningar",
+  "sound": "Ljud",
+  "music": "Musik",
+  "notif": "Påminnelser",
+  "lang": "Språk",
+  "on": "På",
+  "off": "Av",
+  "privacy": "Integritet",
+  "version": "Version",
+  "moreGames": "Fler spel från 8bitcat",
+  "rate": "Betygsätt ⭐",
+  "more": "Fler spel",
+  "get": "HÄMTA",
+  "yay": "Mums!",
+  "bought": "Tack! Smaklig måltid!",
+  "pity": "Ditt slem hittade lite pengar på marken!",
+  "goEat": "🍴 GÅ OCH ÄT!",
+  "bite": "MUMS!",
+  "nStreakKeep": [
+   "🔥 Dag {n} väntar – håll streaken vid liv!",
+   "Ditt slem är hungrigt igen. Dag {n} i rad?",
+   "En sällsynt brainrot kan åka på bandet just nu 👀 Dag {n}!"
+  ],
+  "nStreakLast": "Sista chansen i dag för din streak på {n} dagar 🔥",
+  "nStreakRisk": "Din streak på {n} dagar tar slut i kväll! Titta in och rädda den 🔥",
+  "nDaily": [
+   "🎁 Dagens gåva är redo!",
+   "En gåva väntar i Eat a Brainrot 🎁",
+   "Gratis pengar i dag – kom och hämta!"
+  ],
+  "nUpgrade": "Dina brainrots har tjänat ihop till en kraft 💪",
+  "nBack": [
+   "Din bas är full av pengar – kom och hämta! 💰",
+   "Gyllene brainrots åker på bandet ✨",
+   "Ditt slem saknar dig… och det är jättehungrigt."
+  ],
+  "notifAskT": "Påminnelser?",
+  "notifAskB": "Vi kan säga till när dagens gåva är redo och när din streak är i fara. Aldrig på natten.",
+  "notifYes": "Ja tack",
+  "notifNo": "Inte nu",
+  "worlds": "Världar",
+  "worldNames": {
+   "1": "Ängen",
+   "2": "Månbasen"
+  },
+  "worldDesc": {
+   "1": "Där allt började: 83 brainrots på bandet",
+   "2": "26 rymd-brainrots – Galaktiska och Oändliga finns bara här"
+  },
+  "worldFound": "{n} av {total} hittade",
+  "youAreHere": "Du är här",
+  "travel": "FLYG!",
+  "gateSize": "Väx till {m} m",
+  "gateShop": "🚀 Rymdpaketet: öppna den nu",
+  "worldHint": "Basen, pengarna och storleken följer med. Bara bandet och rivalerna byts.",
+  "welcomeMoon": "MÅNBASEN!",
+  "welcomeMeadow": "HEMMA IGEN!",
+  "moonFirstT": "Välkommen till Månbasen!",
+  "moonFirstB": "Här uppe åker nya brainrots på bandet. Du fick antennhatten!",
+  "newTag": "NY",
+  "goalAllW1": "Du kan äta allt här – flyg till Månbasen 🚀",
+  "goalMoon": "Månbasen öppnar vid {m} m",
+  "collBonusNow": "samlingar: +{p} % inkomst",
+  "collAll": "Hela världen",
+  "claimShort": "TA",
+  "collGot": "{name} komplett! +{p} % inkomst för alltid.",
+  "hatGot": "Ny hatt!",
+  "missionDone": "UPPDRAG KLART!",
+  "collDoneToast": "SAMLING KLAR!",
+  "hats": "Hattar",
+  "hatNames": {
+   "none": "Ingen hatt",
+   "antenna": "Antenn",
+   "party": "Kalas",
+   "propeller": "Propeller",
+   "chef": "Kock",
+   "ufo": "Ufo",
+   "crown": "Krona",
+   "halo": "Ringplanet",
+   "rocket": "Raket"
+  },
+  "hatHow": {
+   "moon": "Besök Månbasen",
+   "w1-common": "Alla Vanliga (Ängen)",
+   "w1-rare": "Alla Sällsynta (Ängen)",
+   "w1-epic": "Alla Episka (Ängen)",
+   "w2-epic": "Alla Episka (Månen)",
+   "w1-all": "Hela Ängen",
+   "w2-all": "Hela Månbasen",
+   "kop": "Rymdpaketet"
+  },
+  "missions": "Uppdrag",
+  "reward": "belöning",
+  "mis": {
+   "eaten": "Ät {n} brainrots",
+   "bought": "Köp {n} brainrots",
+   "book": "Hitta {n} brainrots",
+   "size": "Väx till {n} m",
+   "moon": "Flyg till Månbasen",
+   "gold": "Få {n} gyllene brainrots",
+   "coll": "Gör klart {n} samlingar",
+   "streak": "Spela {n} dagar i rad"
+  },
+  "newsT": "NYTT: Månbasen!",
+  "newsB": "26 rymd-brainrots, två nya sällsyntheter, samlingar med belöningar, uppdrag, hattar och Game Center.",
+  "newsGo": "Visa!",
+  "later": "Senare",
+  "evName": "Månbasen lyfter",
+  "evDesc": "Till 4 jan: en rymdgåva varje dag, dagens uppdrag och gyllene brainrots dubbelt så ofta på Månen.",
+  "evGift": "🎁 Rymdgåva",
+  "evGiftDone": "Gåvan tagen ✓",
+  "evGoal": "Ät 5 i dag: {n}/{m}",
+  "evGoalClaim": "Uppdraget klart – ta det!",
+  "evGoalDone": "Klart i dag ✓",
+  "nMoon": [
+   "🚀 Månbasen är öppen – 26 nya brainrots väntar!",
+   "Ny värld öppen! Flyg ditt slem till Månbasen 🌙"
+  ],
+  "g1": "Du är Chomp, ett hungrigt slem! Köp brainrots, låt dem tjäna pengar och ät dem för att växa.",
+  "g2walk": "Dra med fingret och gå till rullbandet.",
+  "g2buy": "Tryck på KÖP!",
+  "g3": "Din brainrot går hem och tjänar pengar. Gå förbi den i din bas och hämta pengarna!",
+  "g4walk": "Gå fram till en brainrot i din bas som är mindre än du.",
+  "g4eat": "HÅLL inne ÄT för att sluka den och växa!",
+  "g5": "Tryck på Kraft för att göra basen bättre.",
+  "g6": "Tryck på pokalen – uppdragen ger stora belöningar.",
+  "gDone": "Bra jobbat! Guiden finns kvar i Inställningar.",
+  "gNext": "Nästa",
+  "gSkip": "Hoppa över guiden",
+  "guideAgain": "Visa guiden",
+  "gGift": "Guiden bjuder!"
+ },
+ "store": {
+  "subtitle": "Eat, grow & collect brainrots",
+  "promo": "NEW: the Moon Base! 26 space brainrots, two new rarities, collections, missions, hats and Game Center. Buy brainrots, let them earn money – then hold EAT and grow!",
+  "description": "Eat a Brainrot is a silly, colourful low poly game about a hungry slime called Chomp. Buy brainrots, build up your base and eat your way to the top!\n\nBUY FROM THE BELT\nA conveyor belt runs through the middle of the map and carries brainrots of every rarity. Walk up to one and tap BUY – it walks home to a pedestal in your base and starts earning money.\n\nEAT TO GROW\nInside your house, HOLD EAT next to a brainrot that is smaller than you. Four big bites, crumbs everywhere, a loud burp – and Chomp grows. The bigger you are, the bigger and rarer the brainrots you can eat, and the more money your whole base makes.\n\nNEW: THE MOON BASE\nGrow to 3 m and fly to the Moon Base: a new world with its own belt, 26 space brainrots and two new rarities, Galactic and Infinite.\n\n109 BRAINROTS TO COLLECT\nCommon, Rare, Epic, Legendary, Mythic, Cosmic, Galactic and Infinite – plus Golden ones that earn three times as much. Complete a collection for a big reward, a lasting income bonus and new hats.\n\nMISSIONS AND GAME CENTER\n21 missions with rewards, Game Center achievements and leaderboards for the biggest slime and the fullest Brainrot Book.\n\nTRADE WITH FRIENDS\nAdd friends with a friend code, send them brainrots as gifts or make trade offers. You get a notification when a friend answers.\n\nPOWER-UPS, SLIMES AND DAILY GIFTS\nUnlock more pedestals and better belt luck, dress Chomp in twelve slimes and fun hats, and come back every day for a bigger gift.\n\nIn 15 languages. Made by 8bitcat Productions. No ads. Music and sound effects made for this game.",
+  "whatsNew": "NEW WORLD: the Moon Base! Grow to 3 m and fly up to 26 space brainrots and two new rarities, Galactic and Infinite.\n• Collections with big rewards, a lasting income bonus and hats\n• 21 missions, Game Center achievements and leaderboards\n• Moon Base Launch event: a space gift every day until January 4\n• New guide for new players\n• Now in 15 languages",
+  "keywords": "brainrot,italian brainrot,meme,eat,grow,slime,tycoon,idle,conveyor,moon,space,collect,trade,friends"
+ },
+ "iap": {
+  "starter": {
+   "en-US": [
+    "Starter Pack",
+    "2 hours of income + the Golden slime"
+   ],
+   "sv": [
+    "Startpaket",
+    "2 timmars inkomst + Guldslemmet"
+   ]
+  },
+  "double": {
+   "en-US": [
+    "Double Income",
+    "2× money from every brainrot, forever"
+   ],
+   "sv": [
+    "Dubbel inkomst",
+    "2× pengar från varje brainrot för alltid"
+   ]
+  },
+  "luck": {
+   "en-US": [
+    "VIP Luck",
+    "Much rarer brainrots on the belt"
+   ],
+   "sv": [
+    "VIP-tur",
+    "Mycket ovanligare brainrots på bandet"
+   ]
+  },
+  "allSkins": {
+   "en-US": [
+    "All Slimes",
+    "Unlock every slime now"
+   ],
+   "sv": [
+    "Alla slem",
+    "Lås upp alla slem nu"
+   ]
+  },
+  "cash1": {
+   "en-US": [
+    "Money Snack",
+    "30 minutes of income right away"
+   ],
+   "sv": [
+    "Pengamellis",
+    "30 minuters inkomst direkt"
+   ]
+  },
+  "cash2": {
+   "en-US": [
+    "Money Meal",
+    "4 hours of income right away"
+   ],
+   "sv": [
+    "Pengamiddag",
+    "4 timmars inkomst direkt"
+   ]
+  },
+  "cash3": {
+   "en-US": [
+    "Money Feast",
+    "12 hours of income right away"
+   ],
+   "sv": [
+    "Pengafest",
+    "12 timmars inkomst direkt"
+   ]
+  },
+  "spacePack": {
+   "en-US": [
+    "Space Pack",
+    "Moon Base now, 2 slimes, hat, 4 h income"
+   ],
+   "sv": [
+    "Rymdpaketet",
+    "Månbasen nu, 2 slem, hatt, 4 h inkomst"
+   ]
+  },
+  "goldRush": {
+   "en-US": [
+    "Gold Rush",
+    "Golden brainrots twice as often"
+   ],
+   "sv": [
+    "Guldfeber",
+    "Gyllene brainrots dubbelt så ofta"
+   ]
+  }
+ },
+ "push": {
+  "van": "{n} added you as a friend 🧠",
+  "inne": "{n} is playing Eat a Brainrot right now – come trade brainrots! 🔁",
+  "bud": "{n} wants to trade their {a} for your {b} 🔁",
+  "present": "{n} gave you {a}! 🎁",
+  "ja": "{n} said yes! {b} is on its way to your base 🎉",
+  "nej": "{n} said no – {a} is going back to your base"
+ },
+ "gc": {
+  "achievements": {
+   "eat10": {
+    "name": "Snack Time",
+    "before": "Eat 10 brainrots.",
+    "after": "You ate 10 brainrots."
+   },
+   "eat50": {
+    "name": "Hungry Slime",
+    "before": "Eat 50 brainrots.",
+    "after": "You ate 50 brainrots."
+   },
+   "eat250": {
+    "name": "Bottomless Belly",
+    "before": "Eat 250 brainrots.",
+    "after": "You ate 250 brainrots."
+   },
+   "eat1000": {
+    "name": "Brainrot Devourer",
+    "before": "Eat 1,000 brainrots.",
+    "after": "You ate 1,000 brainrots!"
+   },
+   "buy25": {
+    "name": "First Customer",
+    "before": "Buy 25 brainrots from the belt.",
+    "after": "You bought 25 brainrots."
+   },
+   "buy150": {
+    "name": "Belt Regular",
+    "before": "Buy 150 brainrots from the belt.",
+    "after": "You bought 150 brainrots."
+   },
+   "buy600": {
+    "name": "Belt Tycoon",
+    "before": "Buy 600 brainrots from the belt.",
+    "after": "You bought 600 brainrots."
+   },
+   "book25": {
+    "name": "Collector",
+    "before": "Find 25 different brainrots.",
+    "after": "25 brainrots in your Brainrot Book."
+   },
+   "book60": {
+    "name": "Book Worm",
+    "before": "Find 60 different brainrots.",
+    "after": "60 brainrots in your Brainrot Book."
+   },
+   "book83": {
+    "name": "Meadow Expert",
+    "before": "Find 83 different brainrots.",
+    "after": "83 brainrots in your Brainrot Book."
+   },
+   "book109": {
+    "name": "Every Last Brainrot",
+    "before": "Find all 109 brainrots.",
+    "after": "Your Brainrot Book is complete!"
+   },
+   "size5": {
+    "name": "Growing Up",
+    "before": "Grow to 5 m.",
+    "after": "Your slime is 5 m tall."
+   },
+   "size10": {
+    "name": "Big Slime",
+    "before": "Grow to 10 m.",
+    "after": "Your slime is 10 m tall."
+   },
+   "size20": {
+    "name": "Huge Slime",
+    "before": "Grow to 20 m.",
+    "after": "Your slime is 20 m tall."
+   },
+   "size40": {
+    "name": "Gigantic Slime",
+    "before": "Grow to 40 m.",
+    "after": "Your slime is 40 m tall!"
+   },
+   "moon": {
+    "name": "To the Moon",
+    "before": "Fly to the Moon Base.",
+    "after": "You reached the Moon Base."
+   },
+   "gold10": {
+    "name": "Golden Touch",
+    "before": "Get 10 golden brainrots.",
+    "after": "You got 10 golden brainrots."
+   },
+   "coll1": {
+    "name": "First Collection",
+    "before": "Complete a collection in the Brainrot Book.",
+    "after": "You completed your first collection."
+   },
+   "coll6": {
+    "name": "Set Builder",
+    "before": "Complete 6 collections.",
+    "after": "You completed 6 collections."
+   },
+   "coll14": {
+    "name": "Master Collector",
+    "before": "Complete all 14 collections.",
+    "after": "Every collection is complete!"
+   },
+   "streak7": {
+    "name": "Week Streak",
+    "before": "Play 7 days in a row.",
+    "after": "You played 7 days in a row."
+   }
+  },
+  "leaderboards": {
+   "size": {
+    "name": "Biggest Slime",
+    "suffix": " m"
+   },
+   "book": {
+    "name": "Fullest Brainrot Book",
+    "suffix": " brainrots"
+   }
+  }
+ },
+ "event": {
+  "name": "Moon Base Launch",
+  "short": "A new world with 26 space brainrots",
+  "long": "Fly your slime to the Moon Base! A space gift every day, a daily mission and golden brainrots twice as often."
+ }
+}
