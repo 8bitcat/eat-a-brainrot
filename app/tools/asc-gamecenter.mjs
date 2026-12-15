@@ -5,6 +5,7 @@
 // de i samma reviewSubmission som appversionen (kommandot `skicka`). Nyckelfilen läses bara för att signera anropen.
 //   node app/tools/asc-gamecenter.mjs lista                      vad som finns (versioner, språk, bilder)
 //   node app/tools/asc-gamecenter.mjs allt                       skapa det som saknas
+//   node app/tools/asc-gamecenter.mjs koll                       före inskick: varje språkversion av en prestation har bild
 //   node app/tools/asc-gamecenter.mjs koppla <appversion>        slå på Game Center för appversionen (t.ex. 1.1)
 //   node app/tools/asc-gamecenter.mjs skicka <reviewSubmissionId>  lägg alla versioner som väntar i inskicket
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url';
@@ -164,6 +165,19 @@ if (cmd === 'lista' || cmd === 'allt') {
   if (!did) { console.log('Game Center är inte påslaget för appen (kör allt)'); process.exit(0); }
   console.log('gameCenterDetail', did);
   await prestationer(did, skapa); await topplistor(did, skapa);
+} else if (cmd === 'koll') {
+  // Före inskick (APPLE-FEL.md, Hollowmere 15 dec): varje språkversion av en prestation måste ha en bild, annars 409.
+  const did = await detalj(false); if (!did) { console.log('inget Game Center'); process.exit(1); }
+  let utan = 0, antal = 0;
+  for (const a of await alla(`/v1/gameCenterDetails/${did}/gameCenterAchievementsV2?limit=200`)) {
+    const v = senaste(await alla(`/v2/gameCenterAchievements/${a.id}/versions?limit=50`));
+    for (const l of await alla(`/v2/gameCenterAchievementVersions/${v.id}/localizations?limit=50`)) {
+      antal++;
+      const b = await tyst404(call('GET', `/v2/gameCenterAchievementLocalizations/${l.id}/image`));
+      if (!b?.data) { utan++; console.log(`UTAN BILD ${a.attributes.vendorIdentifier} ${l.attributes.locale}`); }
+    }
+  }
+  console.log(`${antal} språkversioner, ${utan} utan bild`); if (utan) process.exit(1);
 } else if (cmd === 'koppla' && arg) await koppla(arg);
 else if (cmd === 'skicka' && arg) await skicka(arg);
-else { console.log('kommandon: lista | allt | koppla <appversion> | skicka <reviewSubmissionId>'); process.exit(1); }
+else { console.log('kommandon: lista | allt | koll | koppla <appversion> | skicka <reviewSubmissionId>'); process.exit(1); }
