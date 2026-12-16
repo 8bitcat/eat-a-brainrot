@@ -1,5 +1,5 @@
 // Ljud: ljudeffekterna och musiken är gjorda av vår lokala AI (D:\GamesProjects\ai-ljud: gen_eab_sfx.py = Stable Audio
-// Open 1.0, gen_eab_musik.py = ACE-Step, eab_valj.py trimmar/kodar; källor och frön i audio/README.md). Saknas en fil
+// Open 1.0, gen_eab_lugn_musik.py = ACE-Step, lugna låten 16 dec, eab_valj.py trimmar/kodar; källor och frön i audio/README.md). Saknas en fil
 // (eller går den inte att avkoda) spelas syntljudet nedan som reserv.
 import { save } from './save.js';
 const SFX = ['chomp', 'gulp', 'burp', 'coin', 'buy', 'bump', 'click', 'open', 'star', 'win', 'gift'];
@@ -80,7 +80,7 @@ export async function playMusic(name) {
   if (music) { try { music.stop(); } catch { /* */ } music = null; }
   if (save.musicOff || save.mute || !FILES['music_' + name]) return;
   const b = await load(FILES['music_' + name]); if (!b || musicName !== name) return;
-  const s = ctx.createBufferSource(), g = ctx.createGain(); g.gain.value = 0.35; s.buffer = b; s.loop = true; s.connect(g); g.connect(master); s.start(); music = s;
+  const s = ctx.createBufferSource(), g = ctx.createGain(); g.gain.value = 0.28; s.buffer = b; s.loop = true; s.connect(g); g.connect(master); s.start(); music = s;
 }
 export const refreshMusic = () => playMusic(musicName);
 // Prov (tools/ljud-status0-test.mjs): ladda alla filer och visa vilka som gick att avkoda.

@@ -20,5 +20,5 @@ Alla ljudeffekter är gjorda lokalt med AI på Carls dator (2026-12-12), utan in
 | sfx/win.m4a | gåva, byte klart, ny vän | 2 |
 | sfx/gift.m4a | present från en kompis | 2 |
 
-- **Musik** (`music/game.m4a`): ACE-Step v1 3.5B (Apache 2.0), `gen_eab_musik.py game --fro 1` (seed 1). Italiensk brainrot-tarantella, 150 bpm. `eab_valj.py musik game=1` gör en 70 s slinga.
+- **Musik** (`music/game.m4a`, ny 2026-12-16, Carl: «GÖR NY LÅT»): ACE-Step v1 3.5B (Apache 2.0), `gen_eab_lugn_musik.py game` tagning 1 (frö 13719), lugn italiensk kafémusik (mandolin, dragspel, nylongitarr, 88 bpm). Vald före tagning 2 med CLAP (lugn 0,59 mot 0,42). `EAB_MUS=ut-eab-lugn/musik eab_valj.py musik game=1` gör en 66,8 s slinga. Spelas med gain 0,28. Den gamla tarantellan ligger i `ai-ljud/ut-eab/musik/game_gammal.m4a`.
 - **Lyssna på alla varianter:** https://claude.ai/artifact/WRmsvBe9jnbHCrXB1k2DC3
