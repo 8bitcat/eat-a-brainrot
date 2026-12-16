@@ -6,13 +6,31 @@ const SFX = ['chomp', 'gulp', 'burp', 'coin', 'buy', 'bump', 'click', 'open', 's
 const FILES = Object.fromEntries([...SFX.map((n) => [n, `sfx/${n}.m4a`]), ['music_game', 'music/game.m4a']]);
 let ctx = null, master = null;
 const buffers = {};
+// iPhone: Web Audio följer annars ljudlöst-knappen, och då hörs ingenting alls (samma lösning som Kurvkungen och
+// Jupiter Incident). 'playback' = som en video- eller musikapp. Äldre iOS utan audioSession: ett tyst <audio> i loop.
+let tystEl = null;
+function ljudlage() {
+  try { if (navigator.audioSession) { navigator.audioSession.type = 'playback'; return; } } catch { /* ok */ }
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+  if (!ios || tystEl) return;
+  try {
+    const n = 2000, b = new Uint8Array(44 + n), v = new DataView(b.buffer), w = (o, str) => [...str].forEach((c, i) => (b[o + i] = c.charCodeAt(0)));
+    w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true); b.fill(128, 44);
+    tystEl = new Audio(URL.createObjectURL(new Blob([b], { type: 'audio/wav' }))); tystEl.loop = true; tystEl.setAttribute('playsinline', '');
+    tystEl.play().catch(() => { tystEl = null; });
+  } catch { tystEl = null; }
+}
 function ac() {
+  ljudlage();
   if (!ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ctx = new C(); master = ctx.createGain(); master.gain.value = 0.6; master.connect(ctx.destination); }
   if (ctx.state === 'suspended') ctx.resume();
   return ctx;
 }
 export function unlock() { ac(); }
-async function load(f) { if (buffers[f] !== undefined) return buffers[f]; buffers[f] = null; try { const r = await fetch('audio/' + f); buffers[f] = await ac().decodeAudioData(await r.arrayBuffer()); } catch { buffers[f] = null; } return buffers[f]; }
+// iOS vill att ljudet startas inne i själva trycket: första trycket var som helst räcker, inte bara spelknapparna.
+for (const ev of ['pointerdown', 'touchend', 'keydown']) document.addEventListener(ev, () => unlock(), true);
+async function load(f) { if (buffers[f] !== undefined) return buffers[f]; buffers[f] = null; try { const r = await fetch('audio/' + f); const ab = await r.arrayBuffer(); /* iPhone: status 0 är ok, kolla bara att filen kom */ if (!ab.byteLength) throw new Error('tom'); buffers[f] = await ac().decodeAudioData(ab); } catch { buffers[f] = null; } return buffers[f]; }
 
 function tone(type, f0, f1, dur, vol = 0.3, when = 0) {
   const c = ac(); if (!c) return; const t = c.currentTime + when;

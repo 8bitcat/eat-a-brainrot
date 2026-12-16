@@ -35,3 +35,9 @@ Rekommenderade val som tagits utan att fråga Carl (rules/appstore.md, autonom-k
   fungerar utan den. Rättning före 1.2: ladda upp `app/store/gc/bilder/book60.png` för pl igen och kör `koll`, som nu kräver COMPLETE.
 - TestFlight: bygge 7 IN_BETA_TESTING, Carl INSTALLED ✓.
 - 2026-12-15 15:55 · PPO (rekommenderat val): ett test «Månbasen först» mot originalet, 50 % av trafiken, samma bilder med Månbasen-bilden först (app/store/ppo-manen). Det skapas och skickas in först när 1.1 är READY_FOR_SALE, eftersom en ny version avbryter ett pågående test.
+- 2026-12-16 01:20 · **Ljudfixen (LJUDFIX-16-DEC):** Eat a Brainrot har inte status 0-felet. `load()` i `js/audio.js` läser
+  `arrayBuffer()` utan att kolla `r.ok`, så filerna kommer fram på iPhone. Däremot saknades rättningen för ljudlöst-knappen
+  (Web Audio är tyst när iPhonen står på ljudlöst). Inlagd som i Kurvkungen: `navigator.audioSession.type = 'playback'`,
+  med ett tyst `<audio>` i loop som reserv på äldre iOS. Första trycket var som helst startar ljudet, och en tom fil ger
+  syntljudet. Prov: guide-test 0 fel, alla .m4a 200 och avkodade i webbvyn. Rekommenderat val: 1.1 ligger i granskning
+  och dras inte tillbaka. Rättningen följer med i 1.2 (spelet saknar självuppdatering).
