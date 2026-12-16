@@ -41,3 +41,6 @@ Rekommenderade val som tagits utan att fråga Carl (rules/appstore.md, autonom-k
   med ett tyst `<audio>` i loop som reserv på äldre iOS. Första trycket var som helst startar ljudet, och en tom fil ger
   syntljudet. Prov: guide-test 0 fel, alla .m4a 200 och avkodade i webbvyn. Rekommenderat val: 1.1 ligger i granskning
   och dras inte tillbaka. Rättningen följer med i 1.2 (spelet saknar självuppdatering).
+- 2026-12-16 01:35 · **Händelsen «Moon Base Launch 2026» inskickad** (reviewSubmission `6d9dc313-ff78-4926-89ee-0468610aa6e7`).
+  Första försöket gav 409: Apple kräver `deepLink`. Rekommenderat val: `eatabrainrot://moonlaunch` (schemat finns i
+  bygget via variant.sh). Okänd sökväg öppnar bara spelet.

@@ -40,7 +40,7 @@ for (const k of Object.keys(LOC)) if (!TEXT[k] && fs.existsSync(path.join(HAR, '
 // js/data.js EVENT: «Månbasen lyfter» 19 dec–4 jan (svensk tid). Syns från 17 dec, då 1.1 bör vara godkänd.
 export const EVENTS = {
   moonlaunch: {
-    ref: 'Moon Base Launch 2026', badge: 'MAJOR_UPDATE', purpose: 'APPROPRIATE_FOR_ALL_USERS', priority: 'HIGH',
+    ref: 'Moon Base Launch 2026', lank: 'eatabrainrot://moonlaunch', badge: 'MAJOR_UPDATE', purpose: 'APPROPRIATE_FOR_ALL_USERS', priority: 'HIGH',
     publish: '2026-12-17T08:00:00Z', start: '2026-12-18T23:00:00Z', slut: '2027-01-04T23:00:00Z',
     text: TEXT,
   },
