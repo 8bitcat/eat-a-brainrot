@@ -2,6 +2,15 @@
 
 Rekommenderade val som tagits utan att fråga Carl (rules/appstore.md, autonom-korning.md). Nyast överst.
 
+## 2026-12-16 – Ljudval från ljudsidan (Carl 10:54: «Skicka till fixning»)
+
+- Carls val: **game.m4a → GÖR NY LÅT**, de 11 effekterna «Bra» och orörda. Inga miljöslingor är beställda för spelet, och
+  ingen inspelad slinga har Carls OK, så ingen miljöslinga kopplas in. Låten behåller sitt reglage (Musik av/på).
+- Rekommenderat val: lugn bakgrundsmusik i samma italienska kafé-ton (mandolin, dragspel, nylongitarr, pizzicato,
+  88 bpm, utan tunga trummor) i stället för den studsiga tarantellan. ACE-Step v1, 2 tagningar
+  (`ai-ljud/gen_eab_lugn_musik.py`, kedjan `eab_lugn_kedja.sh`, GPU-kön job-000194, vakt `eab_lugn_vakt.sh` var 5:e min).
+- Nytt prov `tools/ljud-status0-test.mjs` (fetch svarar ok=false, status 0 som på iPhone): 12/12 filer avkodas.
+
 ## 2026-12-15 – «Bygg om och skicka in» (version 1.1)
 
 - **1.1 = Månbasen + grundreglerna.** Förra sessionens utbyggnad (Månbasen, 26 rymd-brainrots, samlingar, uppdrag,
