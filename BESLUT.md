@@ -21,6 +21,8 @@ Rekommenderade val som tagits utan att fråga Carl (rules/appstore.md, autonom-k
 - 16:05 · **1.2 bygge 8 VALID** (hemmabygget, byggkön job-000195), TestFlight IN_BETA_TESTING, Carl INSTALLED ✓.
   I bygget: nya låten, ljudlöst-rättningen (playback) och Book Worm. **Inte inskickad:** 1.1 ligger fortfarande i
   WAITING_FOR_REVIEW, och tornet vill att Carl väljer playback eller ambient först.
+- 16:15 · App Store-läget: rekommenderat val om Carl inte svarar = **ambient**. Bygge 8 (playback) ligger kvar i
+  TestFlight så att Carl kan prova. Bytet görs först vid inskicket (bygge 9), om Carl inte valt (se HANDOVER).
 
 ## 2026-12-15 – «Bygg om och skicka in» (version 1.1)
 

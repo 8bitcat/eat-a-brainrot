@@ -27,6 +27,10 @@ Uppdraget från Kontrolltornet (start-1797339629183.txt): «Bygg om och skicka i
 - **Skicka in 1.2** (AFTER_APPROVAL) när 1.1 har lämnat granskningen **och** Carl valt playback/ambient (se ovan):
   `asc-app.mjs nyversion --version 1.2`, texter/bilder, `asc-gamecenter.mjs koppla 1.2`, `asc-app.mjs skicka --forbered`,
   `asc-gamecenter.mjs skicka <utkast>` (Book Worm), sedan skicka. Kolla `lb.book` (4 språk) före.
+- **App Store-läget 16 dec (rekommenderat val):** har Carl inte svarat när 1.1 lämnat granskningen → **ambient**
+  (spelet följer ljudlöst-knappen, som de andra spelen). Då: byt `'playback'` till `'ambient'` i `ljudlage()` i
+  `js/audio.js`, ta bort reserven med det tysta `<audio>`, kör `tools/ljud-status0-test.mjs`, bygg 1.2 bygge 9 hemma
+  och skicka in det i stället för bygge 8. Väljer Carl playback: skicka bygge 8 som det är.
 
 ## Nästa steg (i den här ordningen)
 1. ~~GJORD 16 dec~~ **Händelsen «Moon Base Launch 2026»** (id 6847668642) står som **DRAFT**: texter och bilder (kort + sida) finns på
