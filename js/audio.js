@@ -83,3 +83,11 @@ export async function playMusic(name) {
   const s = ctx.createBufferSource(), g = ctx.createGain(); g.gain.value = 0.35; s.buffer = b; s.loop = true; s.connect(g); g.connect(master); s.start(); music = s;
 }
 export const refreshMusic = () => playMusic(musicName);
+// Prov (tools/ljud-status0-test.mjs): ladda alla filer och visa vilka som gick att avkoda.
+export async function ljudStatus() {
+  if (!ac()) return { loaded: [], failed: Object.keys(FILES), files: Object.keys(FILES).length };
+  await Promise.all(Object.values(FILES).map(load));
+  const k = Object.keys(FILES);
+  return { loaded: k.filter((n) => buffers[FILES[n]]), failed: k.filter((n) => !buffers[FILES[n]]), files: k.length,
+    musikSek: buffers[FILES.music_game]?.duration || 0 };
+}
