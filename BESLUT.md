@@ -44,3 +44,7 @@ Rekommenderade val som tagits utan att fråga Carl (rules/appstore.md, autonom-k
 - 2026-12-16 01:35 · **Händelsen «Moon Base Launch 2026» inskickad** (reviewSubmission `6d9dc313-ff78-4926-89ee-0468610aa6e7`).
   Första försöket gav 409: Apple kräver `deepLink`. Rekommenderat val: `eatabrainrot://moonlaunch` (schemat finns i
   bygget via variant.sh). Okänd sökväg öppnar bara spelet.
+- 2026-12-16 02:15 · **Book Worm (pl) COMPLETE.** `allt` såg bilden i AWAITING_UPLOAD som befintlig och hoppade över den.
+  Rättat: `allt` tar bort och laddar upp en fastnad bild igen, och `bild <vendorId> <locale>` byter ut en enda bild med
+  ~8 anrop. Rekommenderat val: prestationen följer med 1.2. Högst två inskick får ligga hos Apple (1.1 + händelsen).
+- Tornet 16 dec: audioSession «playback» hörs på ljudlöst, medan andra spel följer knappen. **1.2 skickas inte innan Carl valt.**

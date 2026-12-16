@@ -104,7 +104,10 @@ async function prestationer(did, skapa) {
       if (!l) continue;
       // en nyss skapad språkversion har ingen bild – spara anropet (den delade nyckeln har 3600 i timmen)
       const bild = ny ? null : await tyst404(call('GET', `/v2/gameCenterAchievementLocalizations/${l.id}/image`));
-      if (!bild?.data && skapa) { await laddaUppBild(l.id, path.join(GC, 'bilder', kort(id) + '.png')); nyaBilder++; }
+      // en avbruten uppladdning (AWAITING_UPLOAD/FAILED) räknas inte av Apple: ta bort den och ladda upp igen
+      const fast = bild?.data && bild.data.attributes?.assetDeliveryState?.state !== 'COMPLETE';
+      if (fast && skapa) { await call('DELETE', `/v2/gameCenterAchievementImages/${bild.data.id}`); console.log(`  - fastnad bild borttagen ${vid} ${loc}`); }
+      if ((!bild?.data || fast) && skapa) { await laddaUppBild(l.id, path.join(GC, 'bilder', kort(id) + '.png')); nyaBilder++; }
     }
     const efter = skapa ? (await alla(`/v2/gameCenterAchievementVersions/${v.id}/localizations?limit=50`)).length : locs.length;
     console.log(`  ${vid}: version ${v.attributes.version} ${v.attributes.state}, ${efter} språk${nyaBilder ? `, +${nyaBilder} bilder` : ''}`);
@@ -188,6 +191,22 @@ if (cmd === 'lista' || cmd === 'allt') {
     }
   }
   console.log(`${antal} språkversioner, ${utan} utan bild`); if (utan) process.exit(1);
+} else if (cmd === 'bild' && arg) {
+  // node app/tools/asc-gamecenter.mjs bild <vendorId> <locale>: byt ut en enda bild (fastnad i AWAITING_UPLOAD) – få anrop
+  const loc = process.argv[4]; const did = await detalj(false);
+  const a = (await alla(`/v1/gameCenterDetails/${did}/gameCenterAchievementsV2?limit=200`)).find((x) => x.attributes.vendorIdentifier === arg);
+  if (!a || !loc) { console.log('okänd prestation eller saknat språk'); process.exit(1); }
+  const v = senaste(await alla(`/v2/gameCenterAchievements/${a.id}/versions?limit=50`));
+  const l = (await alla(`/v2/gameCenterAchievementVersions/${v.id}/localizations?limit=50`)).find((x) => x.attributes.locale === loc);
+  if (!l) { console.log('språket finns inte'); process.exit(1); }
+  const b = await tyst404(call('GET', `/v2/gameCenterAchievementLocalizations/${l.id}/image`));
+  if (b?.data) { await call('DELETE', `/v2/gameCenterAchievementImages/${b.data.id}`); console.log(`- gamla bilden borttagen (${b.data.attributes?.assetDeliveryState?.state})`); }
+  const nid = await laddaUppBild(l.id, path.join(GC, 'bilder', kort(arg.replace(/^eatabrainrot\./, '')) + '.png'));
+  for (let i = 0; i < 10; i++) {
+    await new Promise((r) => setTimeout(r, 6000));
+    const st = (await call('GET', `/v2/gameCenterAchievementImages/${nid}`)).data.attributes?.assetDeliveryState?.state;
+    console.log(`  bild ${nid}: ${st}`); if (st === 'COMPLETE' || st === 'FAILED') break;
+  }
 } else if (cmd === 'koppla' && arg) await koppla(arg);
 else if (cmd === 'skicka' && arg) await skicka(arg);
 else { console.log('kommandon: lista | allt | koll | koppla <appversion> | skicka <reviewSubmissionId>'); process.exit(1); }

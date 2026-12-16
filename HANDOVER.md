@@ -11,12 +11,22 @@ Uppdraget från Kontrolltornet (start-1797339629183.txt): «Bygg om och skicka i
 - Kina (CHN) otillgänglig ✓. inskickskoll 0 fel ✓.
 - Inga bakgrundsprocesser eller vakter körs. Arbetskopian är committad.
 
+## Uppdatering 2026-12-16 ~01:50 (väckt av tornet, LJUDFIX-16-DEC)
+- **Ljudet:** status 0-felet fanns inte här. Commit 709d5fd lägger till `navigator.audioSession.type = 'playback'`, så att
+  ljudet hörs även med ljudlöst-knappen på, och ljudet startar vid första trycket. **Tornet: skicka INTE 1.2 innan Carl
+  valt playback (hörs på ljudlöst) eller ambient (följer knappen, som de andra spelen).** Vid «ambient»: byt bara
+  strängen i `ljudlage()` i `js/audio.js` och ta bort reserven med det tysta `<audio>`.
+- **Händelsen Moon Base Launch är inskickad** (6d9dc313-ff78-4926-89ee-0468610aa6e7, deepLink `eatabrainrot://moonlaunch`).
+  Punkt 1 nedan är gjord.
+- **Book Worm klar:** den polska bilden fastnade i AWAITING_UPLOAD (`allt` hoppade över den). Nytt kommando `asc-gamecenter.mjs bild <vendorId> <locale>` tog bort den och laddade upp igen → COMPLETE. `allt` byter nu också ut fastnade bilder. Prestationen (PREPARE_FOR_SUBMISSION) följer med 1.2: två inskick ligger redan i granskning (1.1 + händelsen), och Apple tillåter högst två.
+- Obs: topplistan `eatabrainrot.lb.book` har bara 4 språk (de andra har 15). Kolla med `lista` före 1.2.
+
 ## Nästa steg (i den här ordningen)
-1. **Händelsen «Moon Base Launch 2026»** (id 6847668642) står som **DRAFT**: texter och bilder (kort + sida) finns på
+1. ~~GJORD 16 dec~~ **Händelsen «Moon Base Launch 2026»** (id 6847668642) står som **DRAFT**: texter och bilder (kort + sida) finns på
    15 språk, alla COMPLETE. Skicka in: `node app/tools/asc-event.mjs skicka moonlaunch`. Den publiceras 17 dec 08:00 UTC
    och startar 18 dec, så den måste in senast 16 dec på förmiddagen. Får du MAX_IN_REVIEW_SUBMISSIONS (högst två inskick
    i granskning), vänta tills 1.1 är granskad och försök igen.
-2. **«Book Worm» (`eatabrainrot.ach.book60`)**: den polska bilden stod som AWAITING_UPLOAD, så prestationen kom inte med.
+2. ~~GJORD 16 dec (bilden), skickas med 1.2~~ **«Book Worm» (`eatabrainrot.ach.book60`)**: den polska bilden stod som AWAITING_UPLOAD, så prestationen kom inte med.
    Kör `node app/tools/asc-gamecenter.mjs allt`, som laddar upp `app/store/gc/bilder/book60.png` för pl igen, och sedan
    `koll`, som kräver COMPLETE. Den skickas med 1.2, eller ensam med `asc-gamecenter.mjs skicka <nytt utkast>`.
 3. **När 1.1 är READY_FOR_SALE:** PPO-testet «Månbasen först»:
