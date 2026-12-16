@@ -10,6 +10,17 @@ Rekommenderade val som tagits utan att fråga Carl (rules/appstore.md, autonom-k
   88 bpm, utan tunga trummor) i stället för den studsiga tarantellan. ACE-Step v1, 2 tagningar
   (`ai-ljud/gen_eab_lugn_musik.py`, kedjan `eab_lugn_kedja.sh`, GPU-kön job-000194, vakt `eab_lugn_vakt.sh` var 5:e min).
 - Nytt prov `tools/ljud-status0-test.mjs` (fetch svarar ok=false, status 0 som på iPhone): 12/12 filer avkodas.
+- 15:49 · Båda tagningarna klara (job-000194, 226 s). **Tagning 1 vald:** CLAP «lugn» 0,59 mot 0,42 och «italiensk
+  kafé» 0,57 mot 0,46. Topp −1 dBFS, −15 LUFS, LRA 3,6, inga tysta hål. Slinga 0,16–66,99 s (66,8 s). Den gamla
+  tarantellan sparad i `ai-ljud/ut-eab/musik/game_gammal.m4a`.
+- **Mixen (en minut med effekter varannan sekund, uppmätt):** med den gamla nivån 0,35 låg myntljudet bara ~8 dB över
+  låten i sitt band (2–8 kHz). Rekommenderat val: musikens gain 0,35 → **0,28** (−2 dB). Då ligger myntet ~10 dB över
+  och övriga effekter 12–21 dB över låten. Reglaget Musik av/på är oförändrat.
+- Prov: status 0-provet GRÖNT 12/12 (låten 66,8 s), guide-test 844×390 och 1280×720 inga fel, och i webbläsaren startar
+  låten som slinga vid första trycket på spelytan.
+- 16:05 · **1.2 bygge 8 VALID** (hemmabygget, byggkön job-000195), TestFlight IN_BETA_TESTING, Carl INSTALLED ✓.
+  I bygget: nya låten, ljudlöst-rättningen (playback) och Book Worm. **Inte inskickad:** 1.1 ligger fortfarande i
+  WAITING_FOR_REVIEW, och tornet vill att Carl väljer playback eller ambient först.
 
 ## 2026-12-15 – «Bygg om och skicka in» (version 1.1)
 

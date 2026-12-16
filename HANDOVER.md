@@ -21,6 +21,13 @@ Uppdraget från Kontrolltornet (start-1797339629183.txt): «Bygg om och skicka i
 - **Book Worm klar:** den polska bilden fastnade i AWAITING_UPLOAD (`allt` hoppade över den). Nytt kommando `asc-gamecenter.mjs bild <vendorId> <locale>` tog bort den och laddade upp igen → COMPLETE. `allt` byter nu också ut fastnade bilder. Prestationen (PREPARE_FOR_SUBMISSION) följer med 1.2: två inskick ligger redan i granskning (1.1 + händelsen), och Apple tillåter högst två.
 - Obs: topplistan `eatabrainrot.lb.book` har bara 4 språk (de andra har 15). Kolla med `lista` före 1.2.
 
+## Uppdatering 2026-12-16 16:05 (ljudval från ljudsidan)
+- **Ny lugn låt** i `audio/music/game.m4a` (ACE-Step, tagning 1 av 2), musiken spelas med gain 0,28. Effekterna orörda.
+- **1.2 bygge 8 är VALID i TestFlight**, Carl INSTALLED. Inget inskick ännu.
+- **Skicka in 1.2** (AFTER_APPROVAL) när 1.1 har lämnat granskningen **och** Carl valt playback/ambient (se ovan):
+  `asc-app.mjs nyversion --version 1.2`, texter/bilder, `asc-gamecenter.mjs koppla 1.2`, `asc-app.mjs skicka --forbered`,
+  `asc-gamecenter.mjs skicka <utkast>` (Book Worm), sedan skicka. Kolla `lb.book` (4 språk) före.
+
 ## Nästa steg (i den här ordningen)
 1. ~~GJORD 16 dec~~ **Händelsen «Moon Base Launch 2026»** (id 6847668642) står som **DRAFT**: texter och bilder (kort + sida) finns på
    15 språk, alla COMPLETE. Skicka in: `node app/tools/asc-event.mjs skicka moonlaunch`. Den publiceras 17 dec 08:00 UTC
