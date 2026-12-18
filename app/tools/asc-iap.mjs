@@ -18,7 +18,7 @@ const HAR = path.dirname(fileURLToPath(import.meta.url)), STORE = path.join(HAR,
 const ISS = '08e19ca3-bbeb-4a09-8096-06f1e3eb6e4b', KID = '94H7H2CY53', APP = '6846432826';   // Eat a Brainrot
 const KEYFILE = 'C:/Users/palss/Downloads/AuthKey_94H7H2CY53.p8';
 const BILD = path.join(STORE, 'iap', 'granskning.jpg');   // läggs till senare (spelets butik i riktig iPhone-storlek)
-const REVIEW = 'Tap SHOP, the bottom button on the left side of the screen. Money is the in-game currency used to buy brainrots on the conveyor belt; it is also earned all the time by the brainrots in your base and from the daily gift. Non-consumables (Starter Pack, Double Income, VIP Luck, All Slimes, Space Pack, Gold Rush) can be restored with RESTORE PURCHASES in the shop. Space Pack opens the Moon Base world right away (it otherwise opens at 3 m), adds the Comet and Galaxy slimes, the rocket hat and 4 hours of income. Gold Rush makes golden brainrots appear twice as often. No account needed.';
+const REVIEW = 'Tap SHOP, the bottom button on the left side of the screen. Money is the in-game currency used to buy brainrots on the conveyor belt; it is also earned all the time by the brainrots in your base and from the daily gift. Non-consumables (Starter Pack, Double Income, VIP Luck, All Slimes, Space Pack, Gold Rush, Slime Pass) can be restored with RESTORE PURCHASES in the shop. Space Pack opens the Moon Base world right away (it otherwise opens at 3 m), adds the Comet and Galaxy slimes, the rocket hat and 4 hours of income. Gold Rush makes golden brainrots appear twice as often. Slime Pass (1.2): open MISSIONS (trophy button, top right) – the Slime Pass ladder gives a free reward every 3 brainrots eaten; the pass doubles every step reward and unlocks the Neon slime. It never expires and can be restored. No account needed.';
 const key = fs.readFileSync(KEYFILE, 'utf8');
 const b64 = (o) => Buffer.from(typeof o === 'string' ? o : JSON.stringify(o)).toString('base64url');
 function jwt() {
@@ -41,8 +41,8 @@ const tyst404 = (pr) => pr.catch((e) => { if (e.status === 404) return null; thr
 // Priserna (usd) är de som spelets butik visar på webben (PRODUCTS.usd) – de sätts i App Store först på Carls ja.
 const PFX = 'io.eightbitcat.eatabrainrot.';
 // 1.1: namnen på 15 språk – engelska/svenska i tools/i18n/iap-en.mjs, övriga i tools/i18n/ut/<kod>.json (översättningarna)
-const TYP = { starter: 'NON_CONSUMABLE', double: 'NON_CONSUMABLE', luck: 'NON_CONSUMABLE', allSkins: 'NON_CONSUMABLE', cash1: 'CONSUMABLE', cash2: 'CONSUMABLE', cash3: 'CONSUMABLE', spacePack: 'NON_CONSUMABLE', goldRush: 'NON_CONSUMABLE' };
-const USD = { starter: 1.99, double: 3.99, luck: 2.99, allSkins: 1.99, cash1: 0.99, cash2: 4.99, cash3: 9.99, spacePack: 2.99, goldRush: 1.99 };   // = PRODUCTS.usd i js/save.js; befintliga köp ändrar aldrig pris
+const TYP = { starter: 'NON_CONSUMABLE', double: 'NON_CONSUMABLE', luck: 'NON_CONSUMABLE', allSkins: 'NON_CONSUMABLE', cash1: 'CONSUMABLE', cash2: 'CONSUMABLE', cash3: 'CONSUMABLE', spacePack: 'NON_CONSUMABLE', goldRush: 'NON_CONSUMABLE', pass: 'NON_CONSUMABLE' };
+const USD = { starter: 1.99, double: 3.99, luck: 2.99, allSkins: 1.99, cash1: 0.99, cash2: 4.99, cash3: 9.99, spacePack: 2.99, goldRush: 1.99, pass: 4.99 };   // = PRODUCTS.usd i js/save.js; befintliga köp ändrar aldrig pris
 const LOC = { es: 'es-ES', de: 'de-DE', fr: 'fr-FR', pl: 'pl', it: 'it', pt: 'pt-BR', nl: 'nl-NL', nb: 'no', da: 'da', id: 'id', tr: 'tr', vi: 'vi', ar: 'ar-SA' };
 const NAMN = (await import('../../tools/i18n/iap-en.mjs')).default;
 const UTDIR = path.join(HAR, '..', '..', 'tools', 'i18n', 'ut');
