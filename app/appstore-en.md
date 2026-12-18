@@ -5,12 +5,12 @@ No character names or other games' names in the store texts (trademarks).
 
 **Name**
 ```
-Eat a Brainrot
+Eat a Brainrot: Idle Tycoon
 ```
 
 **Subtitle**
 ```
-Eat, grow & collect brainrots
+Grow a slime, collect memes
 ```
 
 **Promotional Text**
@@ -48,12 +48,14 @@ In 15 languages. Made by 8bitcat Productions. No ads. Music and sound effects ma
 
 **What's New**
 ```
-NEW WORLD: the Moon Base! Grow to 3 m and fly up to 26 space brainrots and two new rarities, Galactic and Infinite.
-• Collections with big rewards, a lasting income bonus and hats
-• 21 missions, Game Center achievements and leaderboards
-• Moon Base Launch event: a space gift every day until January 4
-• New guide for new players
-• Now in 15 languages
+NEW in 1.2:
+• Daily missions and the Slime Pass: a reward for every 3 brainrots you eat
+• Big Bang: start over at 5 m with +25% income forever and a new slime
+• Raid rival bases – and chase rivals out of yours
+• Golden rain and Mega belt for 2 minutes every hour
+• Merge two twins into a golden brainrot, plus a Collector buddy at 2.5 m
+• Rocket ride to the Moon Base, flying coins and a clearer guide
+• Tap your money to open the shop, and undo a sale
 ```
 
 **Keywords**

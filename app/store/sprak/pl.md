@@ -2,12 +2,12 @@
 
 **Name**
 ```
-Eat a Brainrot
+Eat a Brainrot: Idle Tycoon
 ```
 
 **Subtitle**
 ```
-Jedz brainroty i rośnij!
+Hoduj gluta, zbieraj memy
 ```
 
 **Promotional Text**
@@ -45,12 +45,14 @@ W 15 językach. Stworzone przez 8bitcat Productions. Bez reklam. Muzyka i efekty
 
 **What's New**
 ```
-NOWY ŚWIAT: Baza Księżycowa! Urośnij do 3 m i poleć do 26 kosmicznych brainrotów i dwóch nowych rzadkości – Galaktycznej i Nieskończonej.
-• Kolekcje z dużymi nagrodami, stałym bonusem do dochodu i czapkami
-• 21 misji, osiągnięcia Game Center i rankingi
-• Wydarzenie Start Bazy Księżycowej: kosmiczny prezent codziennie do 4 stycznia
-• Nowy przewodnik dla nowych graczy
-• Teraz w 15 językach
+NOWOŚCI w 1.2:
+• Dzienne misje i Przepustka Gluta: nagroda za każde 3 zjedzone brainroty
+• Wielki Wybuch: zacznij od nowa przy 5 m z +25% dochodu na zawsze i nowym glutem
+• Napadaj na bazy rywali – i przeganiaj ich ze swojej
+• Złoty deszcz i Megataśma przez 2 minuty co godzinę
+• Połącz dwa takie same w złotego brainrota, a przy 2,5 m dostaniesz Zbieracza
+• Lot rakietą do Bazy Księżycowej, latające monety i jaśniejszy samouczek
+• Dotknij pieniędzy, by otworzyć sklep, i cofnij sprzedaż
 ```
 
 **Keywords**

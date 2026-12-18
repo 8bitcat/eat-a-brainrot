@@ -2,12 +2,12 @@
 
 **Name**
 ```
-Eat a Brainrot
+Eat a Brainrot: Idle Tycoon
 ```
 
 **Subtitle**
 ```
-Mange, grandis, collectionne
+Grandis en slime, mèmes à gogo
 ```
 
 **Promotional Text**
@@ -45,12 +45,14 @@ En 15 langues. Créé par 8bitcat Productions. Sans publicité. Musique et effet
 
 **What's New**
 ```
-NOUVEAU MONDE : la Base lunaire ! Atteins 3 m et envole-toi vers 26 brainrots spatiaux et deux nouvelles raretés, Galactique et Infini.
-• Des collections avec de grosses récompenses, un bonus de revenus permanent et des chapeaux
-• 21 missions, des succès et des classements Game Center
-• Événement « Lancement de la Base lunaire » : un cadeau spatial chaque jour jusqu’au 4 janvier
-• Un nouveau guide pour les nouveaux joueurs
-• Désormais en 15 langues
+NOUVEAU dans la 1.2 :
+• Missions du jour et Pass Slime : une récompense tous les 3 brainrots mangés
+• Big Bang : recommence à 5 m avec +25 % de revenus pour toujours et un nouveau slime
+• Pille les bases rivales – et chasse les rivaux de la tienne
+• Pluie d'or et Méga tapis pendant 2 minutes chaque heure
+• Fusionne deux jumeaux en brainrot doré, et un copain Collecteur à 2,5 m
+• Voyage en fusée vers la Base lunaire, pièces volantes et guide plus clair
+• Touche ton argent pour ouvrir la boutique, et annule une vente
 ```
 
 **Keywords**

@@ -2,12 +2,12 @@
 
 **Name**
 ```
-Eat a Brainrot
+Eat a Brainrot: Idle Tycoon
 ```
 
 **Subtitle**
 ```
-Ye, büyü, brainrot topla
+Balçık büyüt, meme topla
 ```
 
 **Promotional Text**
@@ -45,12 +45,14 @@ Daha çok kaidenin ve daha iyi bant şansının kilidini aç, Chomp'u on iki sli
 
 **What's New**
 ```
-YENİ DÜNYA: Ay Üssü! 3 m boyuna ulaş, 26 uzay brainrot'una ve iki yeni nadirliğe (Galaktik ve Sonsuz) uç.
-• Büyük ödüller, kalıcı gelir bonusu ve şapkalar veren koleksiyonlar
-• 21 görev, Game Center başarıları ve liderlik tabloları
-• Ay Üssü Açılışı etkinliği: 4 Ocak'a kadar her gün bir uzay hediyesi
-• Yeni oyuncular için yeni rehber
-• Artık 15 dilde
+1.2'de YENİ:
+• Günlük görevler ve Balçık Pası: yediğin her 3 brainrot için bir ödül
+• Büyük Patlama: 5 m'de yeniden başla, sonsuza dek +%25 gelir ve yeni bir balçık
+• Rakip üslere baskın yap – ve rakipleri kendi üssünden kov
+• Her saat 2 dakika Altın yağmuru ve Dev bant
+• İki aynı brainrot'u altın birine dönüştür, 2,5 m'de bir Toplayıcı arkadaş
+• Ay Üssü'ne roket yolculuğu, uçan paralar ve daha net bir rehber
+• Mağazayı açmak için paraya dokun ve bir satışı geri al
 ```
 
 **Keywords**

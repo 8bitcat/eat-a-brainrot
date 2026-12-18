@@ -2,12 +2,12 @@
 
 **Name**
 ```
-Eat a Brainrot
+Eat a Brainrot: Idle Tycoon
 ```
 
 **Subtitle**
 ```
-Iss, wachse, sammle Brainrots
+Schleim füttern, Memes sammeln
 ```
 
 **Promotional Text**
@@ -45,12 +45,14 @@ In 15 Sprachen. Von 8bitcat Productions. Keine Werbung. Musik und Soundeffekte e
 
 **What's New**
 ```
-NEUE WELT: die Mondbasis! Werde 3 m groß und flieg zu 26 Weltraum-Brainrots und zwei neuen Seltenheiten, Galaktisch und Unendlich.
-• Sammlungen mit großen Belohnungen, dauerhaftem Einkommensbonus und Hüten
-• 21 Missionen, Game Center-Erfolge und Ranglisten
-• Event „Mondbasis-Start“: jeden Tag ein Weltraumgeschenk bis zum 4. Januar
-• Neue Anleitung für neue Spieler
-• Jetzt in 15 Sprachen
+NEU in 1.2:
+• Tagesmissionen und der Schleimpass: eine Belohnung für alle 3 gegessenen Brainrots
+• Urknall: Fang bei 5 m neu an, mit +25 % Einkommen für immer und einem neuen Schleim
+• Plündere Rivalenbasen – und verjage Rivalen aus deiner
+• Goldregen und Megaband jede Stunde für 2 Minuten
+• Vereine zwei gleiche zu einem goldenen Brainrot, dazu ein Sammler-Kumpel ab 2,5 m
+• Raketenflug zur Mondbasis, fliegende Münzen und eine klarere Anleitung
+• Tippe auf dein Geld, um den Shop zu öffnen, und mach einen Verkauf rückgängig
 ```
 
 **Keywords**

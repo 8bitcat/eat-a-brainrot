@@ -2,12 +2,12 @@
 
 **Name**
 ```
-Eat a Brainrot
+Eat a Brainrot: Idle Tycoon
 ```
 
 **Subtitle**
 ```
-Eet, groei, verzamel brainrots
+Kweek slijm, verzamel memes
 ```
 
 **Promotional Text**
@@ -45,12 +45,14 @@ In 15 talen. Gemaakt door 8bitcat Productions. Geen advertenties. Muziek en gelu
 
 **What's New**
 ```
-NIEUWE WERELD: de Maanbasis! Groei tot 3 m en vlieg naar 26 ruimte-brainrots en twee nieuwe zeldzaamheden, Galactisch en Oneindig.
-• Collecties met grote beloningen, blijvend extra inkomen en hoeden
-• 21 missies, Game Center-prestaties en ranglijsten
-• Evenement Lancering Maanbasis: elke dag een ruimtecadeau tot 4 januari
-• Nieuwe gids voor nieuwe spelers
-• Nu in 15 talen
+NIEUW in 1.2:
+• Dagmissies en de Slijmpas: een beloning voor elke 3 brainrots die je eet
+• Oerknal: begin opnieuw bij 5 m met voor altijd +25% inkomen en een nieuw slijm
+• Plunder rivaliserende bases – en jaag rivalen uit de jouwe
+• Goudregen en Megaband elk uur 2 minuten lang
+• Voeg twee dezelfde samen tot een gouden brainrot, plus een Verzamelaar-maatje bij 2,5 m
+• Raketreis naar de Maanbasis, vliegende munten en een duidelijkere uitleg
+• Tik op je geld om de winkel te openen, en maak een verkoop ongedaan
 ```
 
 **Keywords**

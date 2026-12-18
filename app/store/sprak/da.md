@@ -2,12 +2,12 @@
 
 **Name**
 ```
-Eat a Brainrot
+Eat a Brainrot: Idle Tycoon
 ```
 
 **Subtitle**
 ```
-Spis, voks og saml brainrots
+Dyrk et slim, saml memes
 ```
 
 **Promotional Text**
@@ -45,12 +45,14 @@ På 15 sprog. Lavet af 8bitcat Productions. Ingen reklamer. Musik og lydeffekter
 
 **What's New**
 ```
-NY VERDEN: Månebasen! Voks til 3 m, og flyv op til 26 rum-brainrots og to nye sjældenheder, Galaktisk og Uendelig.
-• Samlinger med store belønninger, varig indtægtsbonus og hatte
-• 21 missioner, Game Center-præstationer og ranglister
-• Begivenheden Månebasen letter: en rumgave hver dag indtil 4. januar
-• Ny guide til nye spillere
-• Nu på 15 sprog
+NYT i 1.2:
+• Dagens opgaver og Slimpasset: en belønning for hver tredje brainrot, du spiser
+• Det store brag: start forfra ved 5 m med +25 % indtægt for altid og et nyt slim
+• Plyndr rivalernes baser – og jag dem ud af din
+• Guldregn og Kæmpebånd i 2 minutter hver time
+• Slå to ens sammen til en gylden brainrot, og få en samlerven ved 2,5 m
+• Raketfart til Månebasen, flyvende mønter og en tydeligere guide
+• Tryk på pengene for at åbne butikken, og fortryd et salg
 ```
 
 **Keywords**

@@ -2,12 +2,12 @@
 
 **Name**
 ```
-Eat a Brainrot
+Eat a Brainrot: Idle Tycoon
 ```
 
 **Subtitle**
 ```
-Ăn, lớn và sưu tập brainrot
+Nuôi slime lớn, sưu tầm meme
 ```
 
 **Promotional Text**
@@ -45,12 +45,14 @@ Có 15 ngôn ngữ. Do 8bitcat Productions làm. Không quảng cáo. Nhạc và
 
 **What's New**
 ```
-THẾ GIỚI MỚI: Căn cứ Mặt Trăng! Lớn đến 3 m và bay lên gặp 26 brainrot vũ trụ cùng hai độ hiếm mới, Thiên hà và Vô tận.
-• Bộ sưu tập với phần thưởng lớn, thưởng thu nhập vĩnh viễn và mũ
-• 21 nhiệm vụ, thành tích và bảng xếp hạng Game Center
-• Sự kiện Ra mắt Căn cứ Mặt Trăng: quà vũ trụ mỗi ngày đến hết 4 tháng 1
-• Hướng dẫn mới cho người chơi mới
-• Nay có 15 ngôn ngữ
+MỚI trong 1.2:
+• Nhiệm vụ hằng ngày và Thẻ Slime: một phần quà cho mỗi 3 brainrot bạn ăn
+• Vụ Nổ Lớn: bắt đầu lại ở 5 m với +25% thu nhập mãi mãi và một slime mới
+• Đột kích căn cứ đối thủ – và đuổi họ khỏi căn cứ của bạn
+• Mưa vàng và Băng chuyền khủng trong 2 phút mỗi giờ
+• Ghép hai con giống nhau thành brainrot vàng, thêm bạn Thu Gom ở 2,5 m
+• Bay tên lửa đến Căn cứ Mặt Trăng, đồng xu bay và hướng dẫn rõ hơn
+• Chạm vào tiền để mở cửa hàng, và hoàn tác một lần bán
 ```
 
 **Keywords**

@@ -2,12 +2,12 @@
 
 **Name**
 ```
-Eat a Brainrot
+Eat a Brainrot: Idle Tycoon
 ```
 
 **Subtitle**
 ```
-Makan, tumbuh & kumpulkan
+Besarkan slime, kumpulkan meme
 ```
 
 **Promotional Text**
@@ -45,12 +45,14 @@ Dalam 15 bahasa. Dibuat oleh 8bitcat Productions. Tanpa iklan. Musik dan efek su
 
 **What's New**
 ```
-DUNIA BARU: Markas Bulan! Tumbuh sampai 3 m dan terbang ke 26 brainrot luar angkasa dan dua kelangkaan baru, Galaksi dan Tak Terbatas.
-• Koleksi dengan hadiah besar, bonus pendapatan permanen, dan topi
-• 21 misi, pencapaian dan papan peringkat Game Center
-• Event Peluncuran Markas Bulan: hadiah angkasa setiap hari sampai 4 Januari
-• Panduan baru untuk pemain baru
-• Kini dalam 15 bahasa
+BARU di 1.2:
+• Misi harian dan Pass Slime: hadiah setiap 3 brainrot yang kamu makan
+• Ledakan Besar: mulai lagi di 5 m dengan +25% penghasilan selamanya dan slime baru
+• Serbu markas saingan – dan usir mereka dari markasmu
+• Hujan emas dan Sabuk raksasa selama 2 menit setiap jam
+• Gabungkan dua yang sama jadi brainrot emas, plus teman Pengumpul di 2,5 m
+• Naik roket ke Markas Bulan, koin terbang, dan panduan yang lebih jelas
+• Ketuk uangmu untuk membuka toko, dan batalkan penjualan
 ```
 
 **Keywords**

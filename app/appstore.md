@@ -5,12 +5,12 @@ Inga figurnamn eller andra spels namn i butikstexterna (varumärken).
 
 **Name**
 ```
-Eat a Brainrot
+Eat a Brainrot: Idle Tycoon
 ```
 
 **Subtitle**
 ```
-Ät, väx och samla brainrots
+Väx ett slem, samla memes
 ```
 
 **Promotional Text**
@@ -48,12 +48,14 @@ På 15 språk. Gjort av 8bitcat Productions. Ingen reklam. Musik och ljud gjorda
 
 **What's New**
 ```
-NY VÄRLD: Månbasen! Väx till 3 m och flyg upp till 26 rymd-brainrots och två nya sällsyntheter, Galaktisk och Oändlig.
-• Samlingar med stora belöningar, en inkomstbonus för alltid och hattar
-• 21 uppdrag, prestationer och topplistor i Game Center
-• Händelsen Månbasen lyfter: en rymdgåva varje dag fram till 4 januari
-• Ny guide för nya spelare
-• Nu på 15 språk
+NYTT i 1.2:
+• Dagens uppdrag och Slempasset: en belöning för var tredje brainrot du äter
+• Stora smällen: börja om vid 5 m med +25 % inkomst för alltid och ett nytt slem
+• Plundra rivalernas baser – och jaga bort dem från din
+• Guldregn och Jätteband i 2 minuter varje timme
+• Slå ihop två likadana till en gyllene, och en samlarkompis vid 2,5 m
+• Raketfärd till Månbasen, flygande mynt och en tydligare guide
+• Tryck på pengarna för att öppna butiken, och ångra en försäljning
 ```
 
 **Keywords**
