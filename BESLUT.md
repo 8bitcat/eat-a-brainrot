@@ -10,6 +10,27 @@ Rekommenderade val som tagits utan att fråga Carl (rules/appstore.md, autonom-k
   sker under guidens nedtoning, inga pilar mot bandet och basen. App Store: 266 visningar, 3,4 % öppnar sidan,
   2 nedladdningar, D1 6,7 %, 0 köp. 1.1 är READY_FOR_SALE. Alla förslag följer med 1.2 (bygge 9), eftersom spelet
   saknar självuppdatering. Ingen kod ändrad under granskningen.
+- **Tornet: alla 30 förslag byggda (d593e81)**, i ordningen u1–u6, m1–m6, a1–a5, s1–s6, p1–p7:
+  - UX: pengarna öppnar Butik med «+», meddelandena radbryts, sidoknapparna får text, Kraft sorteras billigast först
+    med «saknar $X», landskapsläget krymper knapparna, ÅNGRA i 3 s efter sälj.
+  - Spelmoment: guidens ÄT-steg utan nedtoning, Kraft-steget väntar tills pengarna räcker, pilar mot bandet/basen de två
+    första dagarna, «Saknar $X» på knappen, firande när man kan äta något nytt, ihopslagning av tvillingar → gyllene.
+  - Animationer: pengarna räknas upp, mynt flyger till lådan, kameran zoomar in vid ätande, resan får rymdövergång,
+    gyllene brainrots glittrar.
+  - Utbyggnad: dagliga uppdrag (3 per dag), Stora smällen (omstart vid 5 m, +25 % inkomst och Boom-slemmet),
+    räder in i rivalernas hus och rivaler som räder tillbaka, husdjuret som hämtar pengar, gyllene timmen
+    (2 min/h), notiser för uppdrag och timmen.
+  - Försäljning: butiken sorterad (start, dubbel, nytt), mätning per butiksingång, starterbjudandet, Dubbel inkomst i
+    borta-rutan, Slempasset ($4.99, nytt köp), nya skärmbilder med ätbilden först (p3).
+- **Rekommenderade val:** ambient ljud (ljudlöst följer knappen). Starterbjudandet är ärligt: dubbla pengar i Startpaketet
+  i 48 h till samma pris, och paketet finns kvar efteråt (en nedräkning på ett paket som alltid finns vore vilseledande).
+  Passet är permanent med Neon-slemmet, inte per händelse. Undertiteln är översatt per språk.
+  **p7 (belöningsvideo) hoppad:** spelet har inga annonser och ett annonsnätverk är en ny tjänst.
+  Avvikelser: ingen veckouppgift, Kraft låses inte i guiden, kameran zoomar inte ut vid ny storlek.
+- **Namn enligt NAMNVAL:** «Eat a Brainrot: Idle Tycoon» på alla 15 språk, undertiteln «Grow a slime, collect memes»
+  (översatt). Bundle-id och SKU orörda. Likhetskollen mot 89 spel: högst 5 %.
+- 09:20 · Fel som syntes på App Store-bilden: meddelandet hoppade åt höger i 0,5 s när det gungade in (wobble skrev
+  över transform). Rättat med `translate` (cc50f2c). Därför bygge 10 i stället för 9.
 
 ## 2026-12-16 – Ljudval från ljudsidan (Carl 10:54: «Skicka till fixning»)
 
