@@ -1,4 +1,18 @@
-# HANDOVER – Eat a Brainrot 1.1 (pausad 2026-12-15 22:25, Carl: flytt av mappar)
+# HANDOVER – Eat a Brainrot
+
+## Läge 2026-12-18 09:30 – 1.2 inskickad (apprapporten + alla 30 förslag)
+- **1.2 bygge 10 inskickad** 09:26: reviewSubmission `b4571f31-efe6-4345-804e-53acd5c4b9f1`, WAITING_FOR_REVIEW,
+  AFTER_APPROVAL. I inskicket: versionen, nya köpet Slempasset (`pass`, $4.99, NON_CONSUMABLE) och Book Worm.
+- Namn «Eat a Brainrot: Idle Tycoon» på alla 15 språk (NAMNVAL), undertiteln översatt. Nya skärmbilder (en/sv,
+  iPhone + iPad) med ätbilden först. Granskningsnoterna nämner Slempasset och starterbjudandet.
+- TestFlight: bygge 10 IN_BETA_TESTING, Carl INSTALLED ✓. Kina otillgänglig ✓. Likhetskoll högst 5 % ✓.
+- Ljudet: ambient (rekommenderat val). Alla 30 förslag i rapporten klara (p7 hoppad, ingen annonstjänst).
+- **Nästa:** när 1.2 är READY_FOR_SALE: PPO-testet «Månbasen först» (`asc-ppo.mjs skapa/bilder/skicka/starta`,
+  bilderna i `app/store/ppo-manen/`). Avvisas 1.2: läs svaret, rätta och skicka igen.
+- Prov: `tools/prov-12.mjs` (1.2-funktionerna), `tools/guide-test.mjs`, `tools/trade-test.mjs` (PORT=18971).
+  `tools/retention-test.mjs` var redan rött före 1.2 (kampanjkoden och applistan från nätet).
+
+## Historik: 1.1 (pausad 2026-12-15 22:25, Carl: flytt av mappar)
 
 Uppdraget från Kontrolltornet (start-1797339629183.txt): «Bygg om och skicka in» – grundregler, bonus, expansion E1–E6.
 

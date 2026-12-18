@@ -31,6 +31,8 @@ Rekommenderade val som tagits utan att fråga Carl (rules/appstore.md, autonom-k
   (översatt). Bundle-id och SKU orörda. Likhetskollen mot 89 spel: högst 5 %.
 - 09:20 · Fel som syntes på App Store-bilden: meddelandet hoppade åt höger i 0,5 s när det gungade in (wobble skrev
   över transform). Rättat med `translate` (cc50f2c). Därför bygge 10 i stället för 9.
+- 09:26 · **1.2 bygge 10 inskickad**, AFTER_APPROVAL: reviewSubmission `b4571f31-efe6-4345-804e-53acd5c4b9f1` med
+  versionen, Slempasset och Book Worm. Kina otillgänglig. TestFlight: bygge 10 IN_BETA_TESTING, Carl INSTALLED ✓.
 
 ## 2026-12-16 – Ljudval från ljudsidan (Carl 10:54: «Skicka till fixning»)
 
