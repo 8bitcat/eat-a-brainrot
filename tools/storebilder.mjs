@@ -28,6 +28,7 @@ const MANGA = ['tim', 'tomato', 'trippi', 'toast', 'bubble', 'snail', 'sock', 'c
 // en spelare en bit in i spelet: full bas med sällsynta brainrots
 const RIK = {
   money: 1834500, r: 2.6, tut: 3, guide: -1, news11: true, lastSeen: Date.now(), notisAsked: true, days: 4, firstDay: '2026-12-10',
+  offer: { at: 1 }, pet: true, raidHint: 1,   // 1.2: inga rutor (erbjudandet, samlarkompisen) över bilderna
   base: { open: 10, slots: [S('fridge', 0, 42000), S('balloon', 0, 15200), S('sofa', 1, 30900), S('giraffe', 0, 5400), S('lion', 0, 4100), S('guitar', 0, 1800), S('cactus', 0, 3900), S('scooter', 1, 9800), S('pizza', 0, 950), S('drum', 0, 700)] },
   dex: dex(MANGA), seen: Object.fromEntries(MANGA.map((id) => [id, 1])), up: { luck: 6, speed: 4, mouth: 3, slots: 4 },
   net: { sec: '0123456789abcdef0123456789abcdef', kod: 'CHOMP7', namn: 'Hungry Chomp 77', got: [], ack: [], queue: [], tokenSent: '' },
@@ -74,7 +75,8 @@ async function rubrik(p, text) {
 for (const lang of SPRAK) for (const enhet of ENHETER) {
   const ut = `${ROOT}app/store/skarmbilder/${lang}/`; mkdirSync(ut, { recursive: true });
   const R = RUBRIK[lang];
-  const spara = async (p, n) => { await p.screenshot({ path: `${ut}${enhet}-${n}.png` }); console.log(`${lang}/${enhet}-${n}`); };
+  // 1.2 (rapporten p3): bilden där slemmet äter ligger först i App Store, bandet som nummer 2
+  const spara = async (p, n) => { const f = n === 1 ? 2 : n === 2 ? 1 : n; await p.screenshot({ path: `${ut}${enhet}-${f}.png` }); console.log(`${lang}/${enhet}-${f}`); };
   let p;
 
   // 1 vid bandet med KÖP
@@ -88,7 +90,9 @@ for (const lang of SPRAK) for (const enhet of ENHETER) {
   if (med(2)) {
     p = await sida(enhet, lang, ATA);
     await p.evaluate(() => { const pl = window.__eab.world.player; pl.x = 4; pl.z = 6; });
-    await p.waitForTimeout(400); await p.click('#btnGo', { force: true });
+    await p.waitForTimeout(400);
+    await p.waitForFunction(() => { const b = document.querySelector('#btnGo'); return b && !b.hidden && b.offsetParent; }, null, { timeout: 20000 }).catch(() => fel.push(`${enhet}/${lang}: GÅ OCH ÄT syntes inte`));
+    await p.click('#btnGo', { force: true });
     await p.waitForFunction(() => { const tg = window.__eab.world.target; return tg && tg.kind === 'slot'; }, null, { timeout: 25000 }).catch(() => fel.push(`${enhet}/${lang}: kom inte fram till sockeln`));
     await p.keyboard.down('KeyE'); await p.waitForTimeout(650);
     await rubrik(p, R[1]); await spara(p, 2); await p.keyboard.up('KeyE'); await p.context().close();

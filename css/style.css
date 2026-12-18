@@ -350,6 +350,8 @@ html.rtl #pbody, html.rtl #goal, html.rtl #toast, html.rtl #guide .gbub p, html.
 .blob-btn .bl { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 5px; font: 700 11px/1 'Fredoka'; color: var(--cream); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; white-space: nowrap; pointer-events: none; }
 /* meddelandena radbryts (två rader) */
 #toast { white-space: normal; width: min(92vw, 560px); font-size: clamp(26px, 8.4vw, 42px); line-height: .95; }
+/* gungan (wobble) skriver över transform, så centreringen ligger i translate och meddelandet hoppar inte åt höger */
+#toast { transform: none; translate: -50% 0; }
 /* GÅ OCH ÄT: mindre, nere till höger ovanför ÄT-knappen */
 #btnGo { left: auto; right: calc(var(--sar) + 16px); bottom: calc(var(--sab) + 156px); transform: none; font-size: 17px; min-height: 44px; padding: 4px 16px 6px; animation: gobob2 1s ease-in-out infinite; }
 #btnGo::after { display: none; }
