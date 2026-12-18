@@ -334,3 +334,107 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 #pbody .row.langs { flex-wrap: wrap; gap: 6px; }
 #pbody .row.langs .rt { flex-basis: 100%; }
 html.rtl #pbody, html.rtl #goal, html.rtl #toast, html.rtl #guide .gbub p, html.rtl .rwbox p, html.rtl .rwbox h3 { unicode-bidi: plaintext; }
+
+/* ================= 1.2: rapportens förslag ================= */
+/* pengarutan är en knapp till butiken */
+#hud .moneybox { pointer-events: auto; cursor: pointer; }
+.moneybox:active { scale: .96; }
+.moneybox .plus { position: absolute; right: -12px; top: 50%; margin-top: -14px; width: 28px; height: 28px; border-radius: 50%; background: var(--slime); border: 3px solid var(--ink); font: 700 20px/20px 'Fredoka'; color: var(--ink); font-style: normal; text-align: center; box-shadow: 0 2px 0 var(--ink); }
+.moneybox.bump { animation: mbump2 .25s; }
+@keyframes mbump2 { 50% { scale: 1.12; } }
+.moneybox.broke { animation: broke .45s; }
+@keyframes broke { 20%, 60% { translate: -8px 0; background: #ffb3c8; } 40%, 80% { translate: 8px 0; background: #ffb3c8; } }
+#btnAct.shake { animation: broke .45s; }
+.flycoin { position: fixed; width: 22px; height: 22px; z-index: 8; pointer-events: none; }
+/* text under de runda knapparna */
+.blob-btn .bl { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 5px; font: 700 11px/1 'Fredoka'; color: var(--cream); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; white-space: nowrap; pointer-events: none; }
+/* meddelandena radbryts (två rader) */
+#toast { white-space: normal; width: min(92vw, 560px); font-size: clamp(26px, 8.4vw, 42px); line-height: .95; }
+/* GÅ OCH ÄT: mindre, nere till höger ovanför ÄT-knappen */
+#btnGo { left: auto; right: calc(var(--sar) + 16px); bottom: calc(var(--sab) + 156px); transform: none; font-size: 17px; min-height: 44px; padding: 4px 16px 6px; animation: gobob2 1s ease-in-out infinite; }
+#btnGo::after { display: none; }
+@keyframes gobob2 { 50% { transform: translateY(-5px) scale(1.04); } }
+#btnGo:active { animation: none; transform: translateY(3px); }
+@media (max-width: 500px) { #btnGo { bottom: calc(var(--sab) + 152px); } }
+/* bandets etiketter: bara priset på dem längre bort */
+.blab.far .br { display: none; }
+/* Krafter: grått när man inte har råd */
+.goo.poor { background: linear-gradient(180deg, #eee, #c9c0d6 55%, #a89cb8); }
+.row .need { display: block; color: var(--brain-d); font-weight: 700; opacity: 1; }
+.row.offer { background: #fff3b8; box-shadow: 0 0 0 3px var(--gold); }
+.row.offer.space { background: linear-gradient(135deg, #2a1f5a, #4a2f7a); color: #fff; }
+.cd { color: var(--brain-d); }
+/* boken: flikar */
+.tabs { display: flex; gap: 8px; justify-content: center; margin-bottom: 4px; flex-wrap: wrap; }
+/* SLÅ IHOP och ÅNGRA */
+#btnMerge, #btnUndo { height: 52px; padding: 0 12px; border-radius: 18px; border: 4px solid var(--ink); box-shadow: 0 4px 0 var(--ink); font-weight: 700; font-size: 15px; line-height: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#btnMerge { background: linear-gradient(180deg, #fff6c8, #ffe27a 55%, #e6b81a); }
+#btnMerge small { font-size: 12px; }
+#btnUndo { background: var(--cream); }
+#btnMerge:active, #btnUndo:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+@media (max-width: 500px) { #actions { flex-wrap: wrap-reverse; justify-content: flex-end; max-width: 250px; } }
+/* bandets timmar */
+#rush { position: absolute; top: calc(var(--sat) + 150px); right: calc(var(--sar) + 10px); background: linear-gradient(180deg, #fff1a0, var(--gold)); border: 3px solid var(--ink); border-radius: 14px; padding: 2px 10px; font-weight: 700; font-size: 14px; box-shadow: 0 3px 0 var(--ink); animation: pulse 1.4s infinite; }
+@media (max-width: 500px) { #rush { top: calc(var(--sat) + 236px); } }
+/* ny storlek */
+#celebrate { position: absolute; top: 26%; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; pointer-events: none; z-index: 6; }
+#celebrate b { font-family: 'Modak'; font-weight: 400; font-size: clamp(40px, 13vw, 64px); line-height: .9; color: var(--gold); -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; white-space: nowrap; }
+#celebrate img { width: 120px; height: 120px; filter: drop-shadow(0 4px 0 var(--ink)); }
+#celebrate small { font-weight: 700; font-size: 18px; color: var(--cream); -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; text-align: center; width: 86vw; }
+#celebrate.on { animation: cel 2.3s cubic-bezier(.3,1.6,.6,1) both; }
+@keyframes cel { 0% { scale: .3; opacity: 0; } 12% { scale: 1.1; opacity: 1; } 20% { scale: 1; } 85% { opacity: 1; } 100% { opacity: 0; translate: 0 -30px; } }
+/* raketfärden */
+#travelFx { position: fixed; inset: 0; z-index: 40; pointer-events: auto; overflow: hidden; }
+#travelFx.up { animation: tfx 1.7s ease-in-out both; background: radial-gradient(circle at 50% 120%, #4a2f7a, #1d1440 60%); }
+#travelFx.down { animation: tfx 1.7s ease-in-out both; background: radial-gradient(circle at 50% -20%, #bfe9ff, #7fd45b 70%); }
+@keyframes tfx { 0% { opacity: 0; } 30%, 60% { opacity: 1; } 100% { opacity: 0; } }
+#travelFx .ic { position: absolute; left: 50%; width: 110px; height: 110px; margin-left: -55px; filter: drop-shadow(0 6px 0 var(--ink)); }
+#travelFx.up .ic { animation: rocketUp 1.7s cubic-bezier(.5,0,.5,1) both; }
+#travelFx.down .ic { animation: rocketDown 1.7s cubic-bezier(.5,0,.5,1) both; }
+@keyframes rocketUp { 0% { top: 110%; } 50% { top: 40%; rotate: 0deg; } 100% { top: -30%; } }
+@keyframes rocketDown { 0% { top: -30%; rotate: 180deg; } 50% { top: 40%; rotate: 180deg; } 100% { top: 110%; rotate: 180deg; } }
+#travelFx .st { position: absolute; inset: -50% 0; background: radial-gradient(2px 2px at 10% 20%, #fff 99%, transparent), radial-gradient(2px 2px at 70% 30%, #fff 99%, transparent), radial-gradient(3px 3px at 30% 70%, #fff 99%, transparent), radial-gradient(2px 2px at 85% 80%, #fff 99%, transparent), radial-gradient(2px 2px at 50% 50%, #fff 99%, transparent), radial-gradient(3px 3px at 20% 90%, #fff 99%, transparent); background-size: 100% 25%; animation: stars 1.7s linear both; }
+#travelFx.down .st { opacity: .5; }
+@keyframes stars { to { transform: translateY(50%); } }
+/* Stora smällen */
+.wcard.prest { background: linear-gradient(135deg, #fff3b8, #ffd0e6); }
+.wcard.prest.locked { opacity: .8; }
+.boom { width: 78px; height: 78px; flex: none; display: grid; place-items: center; font-size: 52px; border-radius: 18px; border: 3px solid var(--ink); background: #fff; }
+.boom.big { width: 120px; height: 120px; font-size: 90px; border: 0; background: none; }
+/* erbjudandet och samlarkompisen: ett guldslem ritat i CSS */
+.offerSlime { width: 110px; height: 90px; border-radius: 50% 50% 40% 40% / 60% 60% 40% 40%; background: radial-gradient(circle at 35% 30%, #fff3a8, var(--gold) 55%, #e6a51a); border: 5px solid var(--ink); position: relative; animation: wobble 1.2s ease-in-out infinite; }
+.offerSlime::before, .offerSlime::after { content: ''; position: absolute; top: 18px; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); box-shadow: inset 5px 3px 0 2px var(--ink); }
+.offerSlime::before { left: 20px; } .offerSlime::after { right: 20px; }
+.offerSlime.pet { width: 80px; height: 66px; } .offerSlime.pet::before, .offerSlime.pet::after { top: 12px; width: 18px; height: 18px; }
+.offerSlime.pet::before { left: 13px; } .offerSlime.pet::after { right: 13px; }
+.rwbox p { white-space: pre-line; }
+/* dagens uppdrag och slempasset */
+.row.mis.dm { background: #f0ffe0; } .row.mis.dm.ready { background: #fff3b8; }
+.pass { border: 4px solid var(--ink); border-radius: 22px; padding: 4px 10px 10px; margin: 12px 0; background: linear-gradient(135deg, #e6fff0, #f0e6ff); }
+.pass h4 small { font: 700 14px 'Fredoka'; opacity: .7; }
+.pass .pprog { display: block; text-align: center; font-weight: 700; font-size: 12px; margin-top: 4px; }
+.psteps { display: flex; gap: 6px; overflow-x: auto; padding: 8px 2px 4px; touch-action: pan-x; scrollbar-width: none; }
+.pstep { flex: none; width: 74px; border: 3px solid var(--ink); border-radius: 14px; background: #fff; padding: 4px; display: flex; flex-direction: column; gap: 4px; align-items: stretch; text-align: center; opacity: .6; }
+.pstep.open, .pstep.next { opacity: 1; } .pstep.next { box-shadow: 0 0 0 3px var(--slime); }
+.pstep > b { font: 400 20px/1 Modak; }
+.pstep .pr { font: 700 11px 'Fredoka'; border: 2px solid var(--ink); border-radius: 10px; padding: 4px 2px; background: #eee; }
+.pstep .pr.prem { background: #f0e6ff; } .pstep .pr.ready { background: var(--gold); animation: pulse 1.2s infinite; } .pstep .pr.got { background: #d6f5c0; }
+/* nästa steg efter guiden */
+.nudge { animation: nudge 1.3s ease-in-out infinite; }
+@keyframes nudge { 0%, 100% { rotate: 0deg; } 10% { rotate: -9deg; } 20% { rotate: 8deg; } 30% { rotate: -5deg; } 40% { rotate: 0deg; } }
+/* guiden: «Hoppa över» mindre på första steget */
+#guide.first .gskip { font-size: 12px; opacity: .5; }
+/* liggande telefon: sidoknapparna får plats (Butik var 67 % synlig) */
+@media (max-height: 460px) {
+  .side { top: calc(var(--sat) + 70px); transform: none; gap: 5px; }
+  .side-btn { width: 62px; padding: 3px 2px 2px; border-radius: 18px; } .side-btn .ic { width: 24px; height: 24px; } .side-btn b { font-size: 11px; }
+  .blob-btn .bl { display: none; }
+  #btnGo { bottom: calc(var(--sab) + 128px); }
+  #rush { top: calc(var(--sat) + 70px); }
+}
+/* smal telefon: pengarutan under knapptexterna */
+@media (max-width: 500px) {
+  .moneybox { top: 74px; } #sizechip { top: calc(var(--sat) + 140px); } #goal { top: calc(var(--sat) + 178px); }
+}
+#btnAct.no.red { background: radial-gradient(circle at 40% 35%, #ffc2c8, #ff6a7a 60%, #c8384a); }
+#guide .gskip { position: relative; }

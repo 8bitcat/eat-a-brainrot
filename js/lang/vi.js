@@ -66,7 +66,9 @@ export default {
     "moon": "Bụi trăng",
     "nebula": "Tinh vân",
     "comet": "Sao chổi",
-    "galaxy": "Thiên hà"
+    "galaxy": "Thiên hà",
+    "neon": "Neon",
+    "boom": "Vụ Nổ"
   },
   "skinSize": "Cỡ {m} m",
   "skinShop": "Cửa hàng",
@@ -75,15 +77,46 @@ export default {
   "shopNote": "Mua một lần – không có gói định kỳ. Giao dịch đi theo tài khoản Apple của bạn.",
   "owned": "✓ Đã có",
   "prod": {
-    "starter": ["Gói khởi đầu", "2 giờ thu nhập + slime Vàng"],
-    "double": ["Thu nhập gấp đôi", "Gấp 2× tiền từ mọi brainrot, mãi mãi"],
-    "luck": ["May mắn VIP", "Brainrot hiếm hơn nhiều trên băng chuyền"],
-    "allSkins": ["Mọi slime", "Mở khóa mọi slime ngay"],
-    "cash1": ["Bữa vặt tiền", "30 phút thu nhập"],
-    "cash2": ["Bữa ăn tiền", "4 giờ thu nhập"],
-    "cash3": ["Đại tiệc tiền", "12 giờ thu nhập"],
-    "spacePack": ["Gói vũ trụ", "Căn cứ Mặt Trăng ngay + slime Sao chổi & Thiên hà + mũ tên lửa + 4 giờ thu nhập"],
-    "goldRush": ["Cơn sốt vàng", "Brainrot vàng xuất hiện gấp đôi – kiếm gấp 3× tiền"]
+    "starter": [
+      "Gói khởi đầu",
+      "2 giờ thu nhập + slime Vàng"
+    ],
+    "double": [
+      "Thu nhập gấp đôi",
+      "Gấp 2× tiền từ mọi brainrot, mãi mãi"
+    ],
+    "luck": [
+      "May mắn VIP",
+      "Brainrot hiếm hơn nhiều trên băng chuyền"
+    ],
+    "allSkins": [
+      "Mọi slime",
+      "Mở khóa mọi slime ngay"
+    ],
+    "cash1": [
+      "Bữa vặt tiền",
+      "30 phút thu nhập"
+    ],
+    "cash2": [
+      "Bữa ăn tiền",
+      "4 giờ thu nhập"
+    ],
+    "cash3": [
+      "Đại tiệc tiền",
+      "12 giờ thu nhập"
+    ],
+    "spacePack": [
+      "Gói vũ trụ",
+      "Căn cứ Mặt Trăng ngay + slime Sao chổi & Thiên hà + mũ tên lửa + 4 giờ thu nhập"
+    ],
+    "goldRush": [
+      "Cơn sốt vàng",
+      "Brainrot vàng xuất hiện gấp đôi – kiếm gấp 3× tiền"
+    ],
+    "pass": [
+      "Thẻ Slime",
+      "Quà gấp đôi ở mỗi bậc + slime Neon"
+    ]
   },
   "tags": {
     "popular": "Phổ biến",
@@ -269,5 +302,51 @@ export default {
   "gNext": "Tiếp",
   "gSkip": "Bỏ qua hướng dẫn",
   "guideAgain": "Xem hướng dẫn",
-  "gGift": "Quà từ hướng dẫn!"
+  "gGift": "Quà từ hướng dẫn!",
+  "tabMenu": "Menu",
+  "needMore": "Bạn cần thêm {m}",
+  "upNeed": "Thiếu {m}",
+  "undo": "HOÀN TÁC",
+  "merge": "GHÉP",
+  "mergedT": "Đã ghép! Giờ là vàng ✨",
+  "raidHint": "Căn cứ đối thủ! GIỮ ĂN trên brainrot nhỏ hơn để cướp nó",
+  "raidOk": "Bạn đã ăn một brainrot của {name}!",
+  "raidGuard": "{name} đang canh gác – quay lại sau nhé",
+  "grewBig": "KÍCH CỠ MỚI!",
+  "g5wait": "Thu tiền từ các brainrot của bạn. Sức mạnh giá {m}.",
+  "dmTitle": "Nhiệm vụ hôm nay",
+  "dm": {
+    "eat": "Ăn {n} brainrot",
+    "buy": "Mua {n} brainrot hiếm",
+    "coll": "Thu {n}"
+  },
+  "dmReset": "Nhiệm vụ mới mỗi nửa đêm",
+  "prestT": "Vụ Nổ Lớn",
+  "prestB": "Bắt đầu lại từ 1 m và kiếm thêm +{p}% thu nhập mãi mãi. Bạn giữ sách, slime, mũ và các món đã mua.",
+  "prestBtn": "NỔ LỚN!",
+  "prestNeed": "Sẵn sàng ở {m} m",
+  "prestAsk": "Tiền, kích cỡ, căn cứ và sức mạnh sẽ bắt đầu lại. Thu nhập +{p}% mãi mãi.",
+  "prestDone": "Khởi đầu mới! Thu nhập +{p}% mãi mãi.",
+  "prestGoal": "💥 Vụ Nổ Lớn đã sẵn sàng – chạm Thế giới",
+  "prestNow": "Vụ Nổ Lớn: {n} · +{p}% thu nhập",
+  "rushGold": "✨ Mưa vàng",
+  "rushBig": "🎢 Băng chuyền khủng",
+  "rushGoldT": "MƯA VÀNG! Gấp 4 brainrot vàng",
+  "rushBigT": "BĂNG CHUYỀN KHỦNG! Gấp đôi brainrot",
+  "petT": "Bạn có một Người Thu Gom!",
+  "petB": "Người bạn nhỏ sẽ thu tiền từ tất cả các bệ của bạn.",
+  "offerT": "Ưu đãi gói khởi đầu",
+  "offerB": "Gấp đôi tiền trong gói khởi đầu trong 48 giờ: {m} + slime vàng.",
+  "offerBtn": "Nhận",
+  "offerLeft": "Gấp đôi tiền kết thúc sau {t}",
+  "awayDouble": "Với Thu nhập gấp đôi bạn đã nhận được {m}!",
+  "pass": "Thẻ Slime",
+  "passB": "Cứ ăn 3 brainrot là lên một bậc. Mỗi bậc có quà miễn phí – thẻ nhân đôi quà và tặng slime Neon.",
+  "passProg": "Bậc tiếp theo: đã ăn {n}/{m}",
+  "passBuy": "Mua thẻ",
+  "raidComing": "{name} đang lẻn vào căn cứ của bạn!",
+  "raidScared": "Bạn đã đuổi {name} đi!",
+  "raidedYou": "{name} đã ăn {c} của bạn!",
+  "nDm": "📋 Nhiệm vụ hằng ngày mới đang chờ – 3 phần quà nhanh!",
+  "nRush": "🎢 Băng chuyền khủng ngay bây giờ – gấp đôi brainrot trong 2 phút!"
 };

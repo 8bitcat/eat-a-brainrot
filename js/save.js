@@ -13,15 +13,19 @@ const DEF = () => ({
   // 1.1 Månbasen: var spelaren är, om porten är öppen (köp), hämtade samlingar och uppdrag, hatten, händelsen och «Nytt»
   world: 1, moonOpen: false, visited: { 1: true }, colls: {}, missions: {}, hat: 'none',
   ev: { gift: '', day: '', eaten: 0, goal: '' }, nytt: { worlds: true, missions: true, hats: true }, news11: false,
+  // 1.2: största storleken någonsin (slem och uppdrag räknas på den, så att Stora smällen inte tar bort något), antal
+  // Stora smällar, dagens uppdrag, startpaketets erbjudande (när det visades första gången), samlarkompisen och slempasset
+  rBest: 0, prest: 0, dm: { day: '', eat: 0, buy: 0, coll: 0, cT: 0, got: {} }, offer: { at: 0 }, pet: false, pass: { got: {}, gotP: {} },
 });
 export const save = (() => {
   let s = {}; try { s = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { /* privat läge */ }
   const out = Object.assign(DEF(), s);
-  for (const k of ['up', 'daily', 'streak', 'notis', 'base', 'net', 'visited', 'ev', 'nytt']) out[k] = Object.assign(DEF()[k], s[k] || {});
+  for (const k of ['up', 'daily', 'streak', 'notis', 'base', 'net', 'visited', 'ev', 'nytt', 'dm', 'offer', 'pass']) out[k] = Object.assign(DEF()[k], s[k] || {});
   if (!WORLDS[out.world]) out.world = 1;
   if (!Array.isArray(out.base.slots) || out.base.slots.length !== SLOTS.length) out.base.slots = SLOTS.map((_, i) => out.base.slots?.[i] || null);
   for (const sl of out.base.slots) if (sl) delete sl.walk;   // en brainrot som var på väg hem står på sin sockel
   if (!Array.isArray(out.tx)) out.tx = [];
+  out.rBest = Math.max(out.rBest || 0, out.r || 0);
   // de omritade figurerna (2026-12-13): gamla id:n i socklar, boken och brevlådekön → nya
   for (const sl of out.base.slots) if (sl) sl.t = nyId(sl.t);
   for (const k of ['dex', 'seen']) out[k] = Object.fromEntries(Object.entries(out[k] || {}).map(([id, v]) => [nyId(id), v]));
@@ -46,7 +50,7 @@ export const dexCount = () => CREATURES.filter((c) => save.dex[c.id]).length;
 export const unseenDex = () => CREATURES.some((c) => save.dex[c.id] && !save.seen[c.id]);
 
 // ---------- skins: låses upp av storleken (meter) eller köp ----------
-export const skinOpen = (s) => s.pack ? !!save.kop[s.pack] : s.kop ? !!(save.kop.allSkins || save.kop[s.id] || (s.id === 'gold' && save.kop.starter)) : save.r * 2 >= s.size || !!save.kop.allSkins;
+export const skinOpen = (s) => s.prest ? save.prest >= s.prest : s.pass ? !!save.kop.pass : s.pack ? !!save.kop[s.pack] : s.kop ? !!(save.kop.allSkins || save.kop[s.id] || (s.id === 'gold' && save.kop.starter)) : Math.max(save.r, save.rBest) * 2 >= s.size || !!save.kop.allSkins;
 export const curSkin = () => SKINS.find((s) => s.id === save.skin && skinOpen(s)) || SKINS[0];
 
 // ---------- 1.1: världar, samlingar, uppdrag, hattar, händelsen ----------
@@ -66,7 +70,7 @@ export function missionNow(m) {
     case 'eaten': return dexSum('eaten');
     case 'bought': return dexSum('n');
     case 'book': return dexCount();
-    case 'size': return save.r * 2;
+    case 'size': return Math.max(save.r, save.rBest) * 2;
     case 'moon': return save.visited[2] ? 1 : 0;
     case 'gold': return dexSum('gold');
     case 'coll': return Object.keys(save.colls).length;
@@ -104,6 +108,8 @@ export const goldChance = () => (save.kop.goldRush ? 0.1 : 0.05) * (eventOn() &&
 export const PRODUCTS = {
   starter:  { once: true, usd: '$1.99', hot: true },          // 2 h inkomst (minst $5 000) + guldslemmet
   double:   { once: true, usd: '$3.99' },                     // dubbel inkomst för alltid
+  // 1.2 slempasset: dubbla belöningar på passets alla steg + Neonslemmet (engångsköp, går aldrig ut). Samma pris som Pengamiddag.
+  pass:     { once: true, usd: '$4.99', nytt: true },
   luck:     { once: true, usd: '$2.99' },                     // VIP-tur: bättre brainrots på bandet
   allSkins: { once: true, usd: '$1.99' },
   cash1:    { usd: '$0.99', hours: 0.5, min: 1500 },
@@ -113,8 +119,9 @@ export const PRODUCTS = {
   spacePack: { once: true, usd: '$2.99', hours: 4, min: 20000, nytt: true },   // Månbasen direkt + Komet- och Galaxslemmet + raketthatten + 4 h inkomst
   goldRush:  { once: true, usd: '$1.99', nytt: true },                         // gyllene brainrots dubbelt så ofta (10 %)
 };
-export const cashFor = (k, incPerSec) => { const p = PRODUCTS[k]; const h = k === 'starter' ? 2 : p.hours || 0; return Math.round(Math.max(k === 'starter' ? 5000 : p.min || 0, incPerSec * 3600 * h)); };
-export const incomeBoost = () => (save.kop.double ? 2 : 1) * (1 + collBonus());
+// 1.2: under erbjudandets 48 timmar ger startpaketet dubbla pengar (samma pris)
+export const cashFor = (k, incPerSec) => { const p = PRODUCTS[k]; const h = k === 'starter' ? 2 : p.hours || 0; return Math.round(Math.max(k === 'starter' ? 5000 : p.min || 0, incPerSec * 3600 * h) * (k === 'starter' && offerLive() ? 2 : 1)); };
+export const incomeBoost = () => (save.kop.double ? 2 : 1) * (1 + collBonus()) * (1 + PREST.bonus * save.prest);
 export const luckBoost = () => save.kop.luck ? 3 : 0;
 let incNow = () => 0;
 export const setIncomeSource = (f) => { incNow = f; };
@@ -125,6 +132,7 @@ export function grantProduct(k) {
   if (cash) { save.money += cash; window.__eabGrant?.(cash); }
   if (k === 'starter') save.skin = 'gold';
   if (k === 'spacePack') { save.moonOpen = true; save.skin = 'comet'; save.hat = 'rocket'; }
+  if (k === 'pass') save.skin = 'neon';
   persist(); return true;
 }
 
@@ -144,4 +152,51 @@ export function markStreak() {
   save.streak.n = save.streak.last === yesterday() ? save.streak.n + 1 : 1;
   save.streak.last = t; save.streak.best = Math.max(save.streak.best, save.streak.n);
   persist(); return true;
+}
+
+// ---------- 1.2: dagens uppdrag – tre små mål som byts vid midnatt ----------
+export const DM = [{ k: 'eat', n: 5, min: 6 }, { k: 'buy', n: 3, min: 8 }, { k: 'coll', min: 10 }];   // buy = sällsynta eller bättre
+export function dmDay(inc) {
+  if (save.dm.day === today()) return save.dm;
+  save.dm = { day: today(), eat: 0, buy: 0, coll: 0, cT: Math.round(Math.max(300, inc * 600) / 10) * 10, got: {} }; persist(); return save.dm;
+}
+export const dmNeed = (m) => m.k === 'coll' ? save.dm.cT : m.n;
+export const dmNow = (m) => save.dm.day === today() ? save.dm[m.k] : 0;
+export const dmDone = (m) => save.dm.day === today() && dmNow(m) >= dmNeed(m);
+export const dmReady = () => DM.filter((m) => dmDone(m) && !save.dm.got[m.k]);
+export const dmValue = (m, inc) => Math.round(Math.max(inc * 60 * m.min, 150 * m.min));
+export function dmAdd(k, v = 1) { if (save.dm.day !== today()) return; save.dm[k] = (save.dm[k] || 0) + v; }
+export function claimDm(m, inc) {
+  if (!dmDone(m) || save.dm.got[m.k]) return 0;
+  const v = dmValue(m, inc); save.dm.got[m.k] = 1; save.money += v; persist(); return v;
+}
+
+// ---------- 1.2: Stora smällen – börja om från 1 m med +25 % inkomst för alltid ----------
+export const PREST = { size: 5, bonus: 0.25 };
+export const prestReady = () => save.r * 2 >= PREST.size;
+export function doPrest() {
+  if (!prestReady()) return false;
+  save.rBest = Math.max(save.rBest, save.r); save.prest++;
+  save.money = 40; save.r = K.START_R; save.base = { slots: SLOTS.map(() => null), open: SLOT_START };
+  save.up = { luck: 0, speed: 0, mouth: 0 }; save.world = 1;
+  persist(); return true;
+}
+
+// ---------- 1.2: startpaketet som erbjudande – från dag 2 vid 1,5 m, med 48 timmars nedräkning (priset ändras aldrig) ----------
+export const OFFER_H = 48;
+export const offerWanted = () => !save.kop.starter && save.days >= 2 && Math.max(save.r, save.rBest) * 2 >= 1.5;
+export const offerLeft = () => save.offer.at ? Math.max(0, save.offer.at + OFFER_H * 3600e3 - Date.now()) : 0;
+export function offerStart() { if (save.offer.at || !offerWanted()) return false; save.offer.at = Date.now(); persist(); return true; }
+export const offerLive = () => !save.kop.starter && offerLeft() > 0;
+
+// ---------- 1.2: slempasset – 20 steg; ett steg per 3 uppätna brainrots. Gratis belöning på varje steg, dubbelt med passet ----------
+export const PASS = { steps: 20, per: 3 };
+export const passStep = () => Math.min(PASS.steps, Math.floor(dexSum('eaten') / PASS.per));
+export const passValue = (i, inc) => Math.round(Math.max(inc * 60 * (4 + i), 200 * (i + 1)));
+export const passReady = () => { const n = passStep(); let c = 0; for (let i = 0; i < n; i++) { if (!save.pass.got[i]) c++; if (save.kop.pass && !save.pass.gotP[i]) c++; } return c; };
+export function claimPass(i, premium, inc) {
+  if (i >= passStep()) return 0;
+  const box = premium ? save.pass.gotP : save.pass.got;
+  if (box[i] || (premium && !save.kop.pass)) return 0;
+  const v = passValue(i, inc) * (premium ? 2 : 1); box[i] = 1; save.money += v; persist(); return v;
 }

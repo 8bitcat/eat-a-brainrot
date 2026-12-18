@@ -9,4 +9,5 @@ export default {
   cash3: { 'en-US': ['Money Feast', '12 hours of income right away'], sv: ['Pengafest', '12 timmars inkomst direkt'] },
   spacePack: { 'en-US': ['Space Pack', 'Moon Base now, 2 slimes, hat, 4 h income'], sv: ['Rymdpaketet', 'Månbasen nu, 2 slem, hatt, 4 h inkomst'] },
   goldRush: { 'en-US': ['Gold Rush', 'Golden brainrots twice as often'], sv: ['Guldfeber', 'Gyllene brainrots dubbelt så ofta'] },
+  pass: { 'en-US': ['Slime Pass', 'Double pass rewards + the Neon slime'], sv: ['Slempasset', 'Dubbla passbelöningar + Neonslemmet'] },
 };

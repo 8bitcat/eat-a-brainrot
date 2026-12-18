@@ -166,6 +166,10 @@ export const SKINS = [
   { id: 'nebula', body: 0xc05aff, size: 24, nytt: true },
   { id: 'comet',  body: 0x5af0ff, kop: true, pack: 'spacePack', nytt: true },
   { id: 'galaxy', body: 0x6a4aff, kop: true, pack: 'spacePack', galaxy: true, nytt: true },
+  // 1.2: Neonslemmet följer med slempasset
+  { id: 'neon', body: 0x39ff9a, kop: true, pass: true, nytt: true },
+  // 1.2: Stora smällen ger Smällslemmet
+  { id: 'boom', body: 0xff4f6a, prest: 1, nytt: true },
 ];
 // Hattar (1.1, kosmetika): belöningar för samlingar, Månbasen och Rymdpaketet
 export const HATS = [

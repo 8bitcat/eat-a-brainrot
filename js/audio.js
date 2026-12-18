@@ -6,20 +6,10 @@ const SFX = ['chomp', 'gulp', 'burp', 'coin', 'buy', 'bump', 'click', 'open', 's
 const FILES = Object.fromEntries([...SFX.map((n) => [n, `sfx/${n}.m4a`]), ['music_game', 'music/game.m4a']]);
 let ctx = null, master = null;
 const buffers = {};
-// iPhone: Web Audio följer annars ljudlöst-knappen, och då hörs ingenting alls (samma lösning som Kurvkungen och
-// Jupiter Incident). 'playback' = som en video- eller musikapp. Äldre iOS utan audioSession: ett tyst <audio> i loop.
-let tystEl = null;
+// iPhone: 'ambient' = spelet följer ljudlöst-knappen, som våra andra spel (rekommenderat val 18 dec, App Store-läget;
+// 1.2 bygge 8 hade 'playback'). Ingen reserv med tyst <audio> längre.
 function ljudlage() {
-  try { if (navigator.audioSession) { navigator.audioSession.type = 'playback'; return; } } catch { /* ok */ }
-  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
-  if (!ios || tystEl) return;
-  try {
-    const n = 2000, b = new Uint8Array(44 + n), v = new DataView(b.buffer), w = (o, str) => [...str].forEach((c, i) => (b[o + i] = c.charCodeAt(0)));
-    w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
-    v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true); b.fill(128, 44);
-    tystEl = new Audio(URL.createObjectURL(new Blob([b], { type: 'audio/wav' }))); tystEl.loop = true; tystEl.setAttribute('playsinline', '');
-    tystEl.play().catch(() => { tystEl = null; });
-  } catch { tystEl = null; }
+  try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch { /* ok */ }
 }
 function ac() {
   ljudlage();

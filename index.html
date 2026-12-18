@@ -18,13 +18,13 @@
 <!-- spelet: allt viktigt ett tryck bort -->
 <div id="hud">
   <header class="mtop">
-    <div class="moneybox"><b id="money">$0</b><small id="inc">+$0/s</small></div>
+    <div class="moneybox" role="button" aria-label="Shop"><b id="money">$0</b><small id="inc">+$0/s</small><i class="plus">+</i></div>
     <button id="btnStreak" class="pill streak" hidden><i class="ic ic-fire"></i><b id="streakN">0</b></button>
     <div class="mtop-r">
-      <button class="blob-btn" id="btnWorlds" data-panel="worlds" aria-label="Worlds"><i class="ic ic-rocket"></i><i id="worldBadge" class="badge" hidden>!</i></button>
-      <button class="blob-btn" id="btnMissions" data-panel="missions" aria-label="Missions"><i class="ic ic-trophy"></i><i id="misBadge" class="badge" hidden>!</i></button>
-      <button class="blob-btn" data-panel="daily" aria-label="Daily gift"><i class="ic ic-gift"></i><i id="dailyBadge" class="badge" hidden>!</i></button>
-      <button class="blob-btn" data-panel="settings" aria-label="Settings"><i class="ic ic-gear"></i></button>
+      <button class="blob-btn" id="btnWorlds" data-panel="worlds" aria-label="Worlds"><i class="ic ic-rocket"></i><i id="worldBadge" class="badge" hidden>!</i><b class="bl" data-t="worlds"></b></button>
+      <button class="blob-btn" id="btnMissions" data-panel="missions" aria-label="Missions"><i class="ic ic-trophy"></i><i id="misBadge" class="badge" hidden>!</i><b class="bl" data-t="missions"></b></button>
+      <button class="blob-btn" id="btnDaily" data-panel="daily" aria-label="Daily gift"><i class="ic ic-gift"></i><i id="dailyBadge" class="badge" hidden>!</i><b class="bl" data-t="tabDaily"></b></button>
+      <button class="blob-btn" data-panel="settings" aria-label="Settings"><i class="ic ic-gear"></i><b class="bl" data-t="tabMenu"></b></button>
     </div>
   </header>
   <div id="sizechip"><b id="size">1.0 m</b><small id="mult"></small></div>
@@ -34,14 +34,18 @@
     <button class="side-btn" data-panel="friends"><i class="ic ic-friends"></i><b data-t="tabFriends"></b><i id="frBadge" class="badge" hidden>!</i></button>
     <button class="side-btn" data-panel="upgrades"><i class="ic ic-up"></i><b data-t="tabUp"></b><i id="upBadge" class="badge" hidden>!</i></button>
     <button class="side-btn" data-panel="skins"><i class="ic ic-skin"></i><b data-t="tabSkins"></b></button>
-    <button class="side-btn" data-panel="shop"><i class="ic ic-shop"></i><b data-t="tabShop"></b></button>
+    <button class="side-btn" data-panel="shop"><i class="ic ic-shop"></i><b data-t="tabShop"></b><i id="shopBadge" class="badge" hidden>%</i></button>
   </nav>
   <div id="tip" hidden></div>
+  <div id="rush" hidden></div>
+  <div id="celebrate" hidden></div>
   <button id="btnGo" class="goo" hidden><span data-t="goEat"></span></button>
   <div id="toast"></div>
 </div>
 <div id="joy" hidden><i id="knob"></i></div>
 <div id="actions">
+  <button id="btnUndo" hidden data-t="undo"></button>
+  <button id="btnMerge" hidden><span data-t="merge"></span><small>2 → ✨</small></button>
   <button id="btnSell" hidden></button>
   <button id="btnAct" hidden><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="bg"/><circle id="actRing" cx="50" cy="50" r="44" class="fg"/></svg><span id="actT"></span><small id="actS"></small></button>
 </div>
@@ -53,6 +57,7 @@
   </div>
 </div>
 <div id="reward" hidden><div class="rwbox"><div id="rwIcon" class="rwicon"></div><h3 id="rwTitle"></h3><p id="rwText"></p><button id="rwOk" class="goo small"></button></div></div>
+<div id="travelFx" hidden><i class="ic ic-rocket"></i><span class="st"></span></div>
 <div id="boot"><div class="logo"><span class="l1">EAT A</span><span class="l2">BRAINROT</span><span class="drips"></span></div></div>
 <script src="js/stats8.js"></script>
 <script src="js/flerspel8.js"></script>

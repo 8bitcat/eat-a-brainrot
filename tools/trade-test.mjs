@@ -17,9 +17,9 @@ async function player(name, slots) {
   p.on('console', (m) => m.type() === 'error' && !/favicon/.test(m.text()) && errs.push(name + ': ' + m.text()));
   await p.addInitScript(([slots]) => {
     if (localStorage.getItem('eatabrainrot.save2')) return;
-    localStorage.setItem('eatabrainrot.save2', JSON.stringify({ money: 5000, r: 0.9, tut: 3, lastSeen: Date.now(), notisAsked: true, base: { open: 8, slots: [...slots, ...Array(10 - slots.length).fill(null)] } }));
+    localStorage.setItem('eatabrainrot.save2', JSON.stringify({ money: 5000, r: 0.9, tut: 3, news11: true, guide: -1, lastSeen: Date.now(), notisAsked: true, base: { open: 8, slots: [...slots, ...Array(10 - slots.length).fill(null)] } }));
   }, [slots]);
-  await p.goto('http://localhost:8971/index.html?seed=3&shot=1');
+  await p.goto(`http://localhost:${process.env.PORT || 8971}/index.html?seed=3&shot=1`);
   await p.waitForTimeout(1500);
   return p;
 }

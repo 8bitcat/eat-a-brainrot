@@ -65,7 +65,9 @@ export default {
     "moon": "Polvo lunar",
     "nebula": "Nebulosa",
     "comet": "Cometa",
-    "galaxy": "Galaxia"
+    "galaxy": "Galaxia",
+    "neon": "Neón",
+    "boom": "Big Bang"
   },
   "skinSize": "Tamaño {m} m",
   "skinShop": "Tienda",
@@ -74,15 +76,46 @@ export default {
   "shopNote": "Compras únicas, sin suscripciones. Las compras van con tu cuenta de Apple.",
   "owned": "✓ Tuyo",
   "prod": {
-    "starter": ["Pack inicial", "2 horas de ingresos + el slime Dorado"],
-    "double": ["Ingresos dobles", "2× dinero de cada brainrot, para siempre"],
-    "luck": ["Suerte VIP", "Brainrots mucho más raros en la cinta"],
-    "allSkins": ["Todos los slimes", "Desbloquea ya todos los slimes"],
-    "cash1": ["Tentempié de dinero", "30 minutos de ingresos"],
-    "cash2": ["Comida de dinero", "4 horas de ingresos"],
-    "cash3": ["Festín de dinero", "12 horas de ingresos"],
-    "spacePack": ["Pack espacial", "La Base Lunar ya + slimes Cometa y Galaxia + gorro Cohete + 4 horas de ingresos"],
-    "goldRush": ["Fiebre del oro", "Brainrots dorados el doble de a menudo: dan 3× dinero"]
+    "starter": [
+      "Pack inicial",
+      "2 horas de ingresos + el slime Dorado"
+    ],
+    "double": [
+      "Ingresos dobles",
+      "2× dinero de cada brainrot, para siempre"
+    ],
+    "luck": [
+      "Suerte VIP",
+      "Brainrots mucho más raros en la cinta"
+    ],
+    "allSkins": [
+      "Todos los slimes",
+      "Desbloquea ya todos los slimes"
+    ],
+    "cash1": [
+      "Tentempié de dinero",
+      "30 minutos de ingresos"
+    ],
+    "cash2": [
+      "Comida de dinero",
+      "4 horas de ingresos"
+    ],
+    "cash3": [
+      "Festín de dinero",
+      "12 horas de ingresos"
+    ],
+    "spacePack": [
+      "Pack espacial",
+      "La Base Lunar ya + slimes Cometa y Galaxia + gorro Cohete + 4 horas de ingresos"
+    ],
+    "goldRush": [
+      "Fiebre del oro",
+      "Brainrots dorados el doble de a menudo: dan 3× dinero"
+    ],
+    "pass": [
+      "Pase Slime",
+      "Premios dobles en cada nivel del pase + el slime Neón"
+    ]
   },
   "tags": {
     "popular": "Popular",
@@ -268,5 +301,51 @@ export default {
   "gNext": "Siguiente",
   "gSkip": "Saltar guía",
   "guideAgain": "Ver la guía",
-  "gGift": "¡La guía te invita!"
+  "gGift": "¡La guía te invita!",
+  "tabMenu": "Menú",
+  "needMore": "Te faltan {m}",
+  "upNeed": "Faltan {m}",
+  "undo": "DESHACER",
+  "merge": "UNIR",
+  "mergedT": "¡Unidos! Ahora es dorado ✨",
+  "raidHint": "¡Base rival! MANTÉN COMER sobre un brainrot más pequeño para robarlo",
+  "raidOk": "¡Te comiste un brainrot de {name}!",
+  "raidGuard": "{name} está vigilando, vuelve pronto",
+  "grewBig": "¡NUEVO TAMAÑO!",
+  "g5wait": "Recoge el dinero de tus brainrots. El poder cuesta {m}.",
+  "dmTitle": "Misiones de hoy",
+  "dm": {
+    "eat": "Come {n} brainrots",
+    "buy": "Compra {n} brainrots raros",
+    "coll": "Recoge {n}"
+  },
+  "dmReset": "Misiones nuevas cada medianoche",
+  "prestT": "Big Bang",
+  "prestB": "Empieza de nuevo en 1 m y gana +{p} % de ingresos para siempre. Conservas tu libro, slimes, sombreros y compras.",
+  "prestBtn": "¡BIG BANG!",
+  "prestNeed": "Listo a {m} m",
+  "prestAsk": "Tu dinero, tamaño, base y poderes empiezan de cero. Ingresos +{p} % para siempre.",
+  "prestDone": "¡Nuevo comienzo! Ingresos +{p} % para siempre.",
+  "prestGoal": "💥 El Big Bang está listo: toca Mundos",
+  "prestNow": "Big Bangs: {n} · +{p} % de ingresos",
+  "rushGold": "✨ Lluvia de oro",
+  "rushBig": "🎢 Megacinta",
+  "rushGoldT": "¡LLUVIA DE ORO! 4× brainrots dorados",
+  "rushBigT": "¡MEGACINTA! El doble de brainrots",
+  "petT": "¡Tienes un Recolector!",
+  "petB": "Tu pequeño amigo recoge el dinero de todos tus pedestales.",
+  "offerT": "Oferta del pack inicial",
+  "offerB": "Doble dinero en el pack inicial durante 48 horas: {m} + el slime dorado.",
+  "offerBtn": "Lo quiero",
+  "offerLeft": "El doble de dinero termina en {t}",
+  "awayDouble": "¡Con Ingresos dobles habrías conseguido {m}!",
+  "pass": "Pase Slime",
+  "passB": "Cada 3 brainrots que comes es un nivel. Premio gratis en cada nivel; el pase lo duplica y te da el slime Neón.",
+  "passProg": "Siguiente nivel: {n}/{m} comidos",
+  "passBuy": "Consigue el pase",
+  "raidComing": "¡{name} se cuela en tu base!",
+  "raidScared": "¡Echaste a {name}!",
+  "raidedYou": "¡{name} se comió tu {c}!",
+  "nDm": "📋 Te esperan nuevas misiones diarias: ¡3 premios rápidos!",
+  "nRush": "🎢 ¡Megacinta ahora mismo: el doble de brainrots durante 2 minutos!"
 };

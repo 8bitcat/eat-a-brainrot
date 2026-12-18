@@ -65,7 +65,9 @@ export default {
     "moon": "Mondstaub",
     "nebula": "Nebel",
     "comet": "Komet",
-    "galaxy": "Galaxie"
+    "galaxy": "Galaxie",
+    "neon": "Neon",
+    "boom": "Urknall"
   },
   "skinSize": "Größe {m} m",
   "skinShop": "Shop",
@@ -74,15 +76,46 @@ export default {
   "shopNote": "Einmalige Käufe – keine Abos. Deine Käufe gehören zu deinem Apple-Account.",
   "owned": "✓ Gekauft",
   "prod": {
-    "starter": ["Starterpaket", "2 Stunden Einkommen + der goldene Schleim"],
-    "double": ["Doppeltes Einkommen", "2× Geld von jedem Brainrot, für immer"],
-    "luck": ["VIP-Glück", "Viel seltenere Brainrots auf dem Band"],
-    "allSkins": ["Alle Schleime", "Schalte jetzt alle Schleime frei"],
-    "cash1": ["Geld-Snack", "30 Minuten Einkommen"],
-    "cash2": ["Geld-Mahlzeit", "4 Stunden Einkommen"],
-    "cash3": ["Geld-Festmahl", "12 Stunden Einkommen"],
-    "spacePack": ["Weltraumpaket", "Mondbasis sofort + Komet- & Galaxie-Schleim + Raketenhut + 4 Stunden Einkommen"],
-    "goldRush": ["Goldrausch", "Goldene Brainrots doppelt so oft – sie bringen 3× Geld"]
+    "starter": [
+      "Starterpaket",
+      "2 Stunden Einkommen + der goldene Schleim"
+    ],
+    "double": [
+      "Doppeltes Einkommen",
+      "2× Geld von jedem Brainrot, für immer"
+    ],
+    "luck": [
+      "VIP-Glück",
+      "Viel seltenere Brainrots auf dem Band"
+    ],
+    "allSkins": [
+      "Alle Schleime",
+      "Schalte jetzt alle Schleime frei"
+    ],
+    "cash1": [
+      "Geld-Snack",
+      "30 Minuten Einkommen"
+    ],
+    "cash2": [
+      "Geld-Mahlzeit",
+      "4 Stunden Einkommen"
+    ],
+    "cash3": [
+      "Geld-Festmahl",
+      "12 Stunden Einkommen"
+    ],
+    "spacePack": [
+      "Weltraumpaket",
+      "Mondbasis sofort + Komet- & Galaxie-Schleim + Raketenhut + 4 Stunden Einkommen"
+    ],
+    "goldRush": [
+      "Goldrausch",
+      "Goldene Brainrots doppelt so oft – sie bringen 3× Geld"
+    ],
+    "pass": [
+      "Schleimpass",
+      "Doppelte Belohnungen auf jeder Stufe + Neon-Schleim"
+    ]
   },
   "tags": {
     "popular": "Beliebt",
@@ -268,5 +301,51 @@ export default {
   "gNext": "Weiter",
   "gSkip": "Anleitung überspringen",
   "guideAgain": "Anleitung zeigen",
-  "gGift": "Die Anleitung spendiert dir was!"
+  "gGift": "Die Anleitung spendiert dir was!",
+  "tabMenu": "Menü",
+  "needMore": "Dir fehlen {m}",
+  "upNeed": "Fehlen {m}",
+  "undo": "ZURÜCK",
+  "merge": "VEREINEN",
+  "mergedT": "Vereint! Jetzt golden ✨",
+  "raidHint": "Eine Rivalenbasis! Halte ESSEN bei einem kleineren Brainrot, um ihn zu stehlen",
+  "raidOk": "Du hast einen Brainrot von {name} gegessen!",
+  "raidGuard": "{name} passt auf – komm bald wieder",
+  "grewBig": "NEUE GRÖSSE!",
+  "g5wait": "Sammle Geld von deinen Brainrots ein. Power kostet {m}.",
+  "dmTitle": "Heutige Missionen",
+  "dm": {
+    "eat": "Iss {n} Brainrots",
+    "buy": "Kauf {n} seltene Brainrots",
+    "coll": "Sammle {n} ein"
+  },
+  "dmReset": "Jede Mitternacht neue Missionen",
+  "prestT": "Urknall",
+  "prestB": "Fang bei 1 m neu an und verdiene für immer +{p} % Einkommen. Buch, Schleime, Hüte und Käufe bleiben.",
+  "prestBtn": "URKNALL!",
+  "prestNeed": "Bereit ab {m} m",
+  "prestAsk": "Geld, Größe, Basis und Power fangen neu an. Einkommen +{p} % für immer.",
+  "prestDone": "Neustart! Einkommen +{p} % für immer.",
+  "prestGoal": "💥 Der Urknall ist bereit – tippe auf Welten",
+  "prestNow": "Urknalle: {n} · +{p} % Einkommen",
+  "rushGold": "✨ Goldregen",
+  "rushBig": "🎢 Megaband",
+  "rushGoldT": "GOLDREGEN! 4× goldene Brainrots",
+  "rushBigT": "MEGABAND! Doppelt so viele Brainrots",
+  "petT": "Du hast einen Sammler!",
+  "petB": "Dein kleiner Kumpel sammelt das Geld von allen Sockeln ein.",
+  "offerT": "Starterpaket-Angebot",
+  "offerB": "Doppeltes Geld im Starterpaket für 48 Stunden: {m} + der goldene Schleim.",
+  "offerBtn": "Holen",
+  "offerLeft": "Doppeltes Geld endet in {t}",
+  "awayDouble": "Mit Doppeltem Einkommen hättest du {m} bekommen!",
+  "pass": "Schleimpass",
+  "passB": "Alle 3 gegessenen Brainrots gibt es eine Stufe. Gratis-Belohnung auf jeder Stufe – der Pass verdoppelt sie und gibt dir den Neon-Schleim.",
+  "passProg": "Nächste Stufe: {n}/{m} gegessen",
+  "passBuy": "Pass holen",
+  "raidComing": "{name} schleicht sich in deine Basis!",
+  "raidScared": "Du hast {name} verjagt!",
+  "raidedYou": "{name} hat deinen {c} gegessen!",
+  "nDm": "📋 Neue Tagesmissionen warten – 3 schnelle Belohnungen!",
+  "nRush": "🎢 Megaband jetzt – 2 Minuten doppelt so viele Brainrots!"
 };

@@ -67,7 +67,9 @@
    "moon": "Moon dust",
    "nebula": "Nebula",
    "comet": "Comet",
-   "galaxy": "Galaxy"
+   "galaxy": "Galaxy",
+   "neon": "Neon",
+   "boom": "Big Bang"
   },
   "skinSize": "Size {m} m",
   "skinShop": "Shop",
@@ -111,6 +113,10 @@
    "goldRush": [
     "Gold rush",
     "Golden brainrots twice as often – they make 3× money"
+   ],
+   "pass": [
+    "Slime Pass",
+    "Double rewards on every pass step + the Neon slime"
    ]
   },
   "tags": {
@@ -297,7 +303,53 @@
   "gNext": "Next",
   "gSkip": "Skip guide",
   "guideAgain": "Show the guide",
-  "gGift": "The guide treats you!"
+  "gGift": "The guide treats you!",
+  "tabMenu": "Menu",
+  "needMore": "You need {m} more",
+  "upNeed": "Need {m} more",
+  "undo": "UNDO",
+  "merge": "MERGE",
+  "mergedT": "Merged! Now golden ✨",
+  "raidHint": "A rival base! HOLD EAT on a smaller brainrot to steal it",
+  "raidOk": "You ate a brainrot from {name}!",
+  "raidGuard": "{name} is on guard – come back soon",
+  "grewBig": "NEW SIZE!",
+  "g5wait": "Collect money from your brainrots. Power costs {m}.",
+  "dmTitle": "Today's missions",
+  "dm": {
+   "eat": "Eat {n} brainrots",
+   "buy": "Buy {n} rare brainrots",
+   "coll": "Collect {n}"
+  },
+  "dmReset": "New missions every midnight",
+  "prestT": "Big Bang",
+  "prestB": "Start over at 1 m and earn +{p}% income forever. You keep your book, slimes, hats and purchases.",
+  "prestBtn": "BIG BANG!",
+  "prestNeed": "Ready at {m} m",
+  "prestAsk": "Your money, size, base and power-ups start over. Income +{p}% forever.",
+  "prestDone": "Fresh start! Income +{p}% forever.",
+  "prestGoal": "💥 Big Bang is ready – tap Worlds",
+  "prestNow": "Big Bangs: {n} · +{p}% income",
+  "rushGold": "✨ Golden rain",
+  "rushBig": "🎢 Mega belt",
+  "rushGoldT": "GOLDEN RAIN! 4× golden brainrots",
+  "rushBigT": "MEGA BELT! Twice the brainrots",
+  "petT": "You got a Collector!",
+  "petB": "Your little buddy collects money from all your pedestals.",
+  "offerT": "Starter pack offer",
+  "offerB": "Double money in the Starter pack for 48 hours: {m} + the Golden slime.",
+  "offerBtn": "Get it",
+  "offerLeft": "Double money ends in {t}",
+  "awayDouble": "With Double income you would have got {m}!",
+  "pass": "Slime Pass",
+  "passB": "Every 3 brainrots you eat is a step. Free reward on every step – the pass doubles them and gives the Neon slime.",
+  "passProg": "Next step: {n}/{m} eaten",
+  "passBuy": "Get the pass",
+  "raidComing": "{name} is sneaking into your base!",
+  "raidScared": "You chased {name} away!",
+  "raidedYou": "{name} ate your {c}!",
+  "nDm": "📋 New daily missions are waiting – 3 quick rewards!",
+  "nRush": "🎢 Mega belt right now – twice the brainrots for 2 minutes!"
  },
  "gameSv": {
   "you": "Du",
@@ -366,7 +418,9 @@
    "moon": "Månstoft",
    "nebula": "Nebulosa",
    "comet": "Komet",
-   "galaxy": "Galax"
+   "galaxy": "Galax",
+   "neon": "Neon",
+   "boom": "Smäll"
   },
   "skinSize": "Storlek {m} m",
   "skinShop": "Butik",
@@ -410,6 +464,10 @@
    "goldRush": [
     "Guldfeber",
     "Gyllene brainrots dubbelt så ofta – de tjänar 3× pengar"
+   ],
+   "pass": [
+    "Slempasset",
+    "Dubbla belöningar på passets alla steg + Neonslemmet"
    ]
   },
   "tags": {
@@ -596,7 +654,53 @@
   "gNext": "Nästa",
   "gSkip": "Hoppa över guiden",
   "guideAgain": "Visa guiden",
-  "gGift": "Guiden bjuder!"
+  "gGift": "Guiden bjuder!",
+  "tabMenu": "Meny",
+  "needMore": "Du behöver {m} till",
+  "upNeed": "Saknar {m}",
+  "undo": "ÅNGRA",
+  "merge": "SLÅ IHOP",
+  "mergedT": "Ihopslagna! Nu gyllene ✨",
+  "raidHint": "En rivals bas! HÅLL ÄT på en mindre brainrot för att sno den",
+  "raidOk": "Du åt en brainrot från {name}!",
+  "raidGuard": "{name} vaktar – kom tillbaka snart",
+  "grewBig": "NY STORLEK!",
+  "g5wait": "Hämta pengar från dina brainrots. Kraft kostar {m}.",
+  "dmTitle": "Dagens uppdrag",
+  "dm": {
+   "eat": "Ät {n} brainrots",
+   "buy": "Köp {n} sällsynta brainrots",
+   "coll": "Hämta {n}"
+  },
+  "dmReset": "Nya uppdrag varje midnatt",
+  "prestT": "Stora smällen",
+  "prestB": "Börja om från 1 m och tjäna +{p} % mer för alltid. Boken, slemmen, hattarna och köpen finns kvar.",
+  "prestBtn": "SMÄLL!",
+  "prestNeed": "Redo vid {m} m",
+  "prestAsk": "Pengarna, storleken, basen och krafterna börjar om. Inkomst +{p} % för alltid.",
+  "prestDone": "Nystart! Inkomst +{p} % för alltid.",
+  "prestGoal": "💥 Stora smällen är redo – tryck på Världar",
+  "prestNow": "Stora smällar: {n} · +{p} % inkomst",
+  "rushGold": "✨ Guldregn",
+  "rushBig": "🎢 Jätteband",
+  "rushGoldT": "GULDREGN! 4× gyllene brainrots",
+  "rushBigT": "JÄTTEBAND! Dubbelt så många brainrots",
+  "petT": "Du fick en samlare!",
+  "petB": "Din lilla kompis hämtar pengarna från alla dina socklar.",
+  "offerT": "Startpaketet – erbjudande",
+  "offerB": "Dubbla pengar i Startpaketet i 48 timmar: {m} + Guldslemmet.",
+  "offerBtn": "Ta det",
+  "offerLeft": "Dubbla pengar slutar om {t}",
+  "awayDouble": "Med Dubbel inkomst hade du fått {m}!",
+  "pass": "Slempasset",
+  "passB": "Var tredje brainrot du äter är ett steg. Gratis belöning på varje steg – passet dubblar dem och ger Neonslemmet.",
+  "passProg": "Nästa steg: {n}/{m} uppätna",
+  "passBuy": "Skaffa passet",
+  "raidComing": "{name} smyger in i din bas!",
+  "raidScared": "Du jagade bort {name}!",
+  "raidedYou": "{name} åt upp din {c}!",
+  "nDm": "📋 Nya dagens uppdrag väntar – 3 snabba belöningar!",
+  "nRush": "🎢 Jätteband just nu – dubbelt så många brainrots i 2 minuter!"
  },
  "store": {
   "subtitle": "Eat, grow & collect brainrots",
@@ -694,6 +798,16 @@
    "sv": [
     "Guldfeber",
     "Gyllene brainrots dubbelt så ofta"
+   ]
+  },
+  "pass": {
+   "en-US": [
+    "Slime Pass",
+    "Double pass rewards + the Neon slime"
+   ],
+   "sv": [
+    "Slempasset",
+    "Dubbla passbelöningar + Neonslemmet"
    ]
   }
  },

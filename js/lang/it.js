@@ -65,7 +65,9 @@ export default {
     "moon": "Polvere lunare",
     "nebula": "Nebulosa",
     "comet": "Cometa",
-    "galaxy": "Galassia"
+    "galaxy": "Galassia",
+    "neon": "Neon",
+    "boom": "Big Bang"
   },
   "skinSize": "Taglia {m} m",
   "skinShop": "Negozio",
@@ -74,15 +76,46 @@ export default {
   "shopNote": "Acquisti singoli, nessun abbonamento. Gli acquisti restano legati al tuo account Apple.",
   "owned": "✓ Tuo",
   "prod": {
-    "starter": ["Pacchetto iniziale", "2 ore di guadagni + lo slime Dorato"],
-    "double": ["Guadagni doppi", "2× soldi da ogni brainrot, per sempre"],
-    "luck": ["Fortuna VIP", "Brainrot molto più rari sul nastro"],
-    "allSkins": ["Tutti gli slime", "Sblocca subito tutti gli slime"],
-    "cash1": ["Spuntino di soldi", "30 minuti di guadagni"],
-    "cash2": ["Pranzo di soldi", "4 ore di guadagni"],
-    "cash3": ["Banchetto di soldi", "12 ore di guadagni"],
-    "spacePack": ["Pacchetto spaziale", "Base Lunare subito + slime Cometa e Galassia + cappello Razzo + 4 ore di guadagni"],
-    "goldRush": ["Febbre dell’oro", "Brainrot dorati il doppio delle volte – fanno 3× soldi"]
+    "starter": [
+      "Pacchetto iniziale",
+      "2 ore di guadagni + lo slime Dorato"
+    ],
+    "double": [
+      "Guadagni doppi",
+      "2× soldi da ogni brainrot, per sempre"
+    ],
+    "luck": [
+      "Fortuna VIP",
+      "Brainrot molto più rari sul nastro"
+    ],
+    "allSkins": [
+      "Tutti gli slime",
+      "Sblocca subito tutti gli slime"
+    ],
+    "cash1": [
+      "Spuntino di soldi",
+      "30 minuti di guadagni"
+    ],
+    "cash2": [
+      "Pranzo di soldi",
+      "4 ore di guadagni"
+    ],
+    "cash3": [
+      "Banchetto di soldi",
+      "12 ore di guadagni"
+    ],
+    "spacePack": [
+      "Pacchetto spaziale",
+      "Base Lunare subito + slime Cometa e Galassia + cappello Razzo + 4 ore di guadagni"
+    ],
+    "goldRush": [
+      "Febbre dell’oro",
+      "Brainrot dorati il doppio delle volte – fanno 3× soldi"
+    ],
+    "pass": [
+      "Pass Slime",
+      "Premi doppi a ogni livello del pass + slime Neon"
+    ]
   },
   "tags": {
     "popular": "Popolare",
@@ -268,5 +301,51 @@ export default {
   "gNext": "Avanti",
   "gSkip": "Salta la guida",
   "guideAgain": "Mostra la guida",
-  "gGift": "La guida ti offre un regalo!"
+  "gGift": "La guida ti offre un regalo!",
+  "tabMenu": "Menu",
+  "needMore": "Ti mancano {m}",
+  "upNeed": "Mancano {m}",
+  "undo": "ANNULLA",
+  "merge": "UNISCI",
+  "mergedT": "Uniti! Ora è dorato ✨",
+  "raidHint": "Una base rivale! TIENI PREMUTO MANGIA su un brainrot più piccolo per rubarlo",
+  "raidOk": "Hai mangiato un brainrot di {name}!",
+  "raidGuard": "{name} sta facendo la guardia – torna presto",
+  "grewBig": "NUOVA TAGLIA!",
+  "g5wait": "Raccogli i soldi dei tuoi brainrot. Il potere costa {m}.",
+  "dmTitle": "Missioni di oggi",
+  "dm": {
+    "eat": "Mangia {n} brainrot",
+    "buy": "Compra {n} brainrot rari",
+    "coll": "Raccogli {n}"
+  },
+  "dmReset": "Nuove missioni ogni mezzanotte",
+  "prestT": "Big Bang",
+  "prestB": "Ricomincia da 1 m e guadagna +{p}% per sempre. Tieni il libro, gli slime, i cappelli e gli acquisti.",
+  "prestBtn": "BIG BANG!",
+  "prestNeed": "Pronto a {m} m",
+  "prestAsk": "Soldi, taglia, base e poteri ripartono da zero. Guadagni +{p}% per sempre.",
+  "prestDone": "Nuovo inizio! Guadagni +{p}% per sempre.",
+  "prestGoal": "💥 Il Big Bang è pronto – tocca Mondi",
+  "prestNow": "Big Bang: {n} · +{p}% di guadagni",
+  "rushGold": "✨ Pioggia d'oro",
+  "rushBig": "🎢 Mega nastro",
+  "rushGoldT": "PIOGGIA D'ORO! 4× brainrot dorati",
+  "rushBigT": "MEGA NASTRO! Il doppio dei brainrot",
+  "petT": "Hai un Raccoglitore!",
+  "petB": "Il tuo piccolo amico raccoglie i soldi da tutti i piedistalli.",
+  "offerT": "Offerta pacchetto iniziale",
+  "offerB": "Soldi doppi nel pacchetto iniziale per 48 ore: {m} + lo slime dorato.",
+  "offerBtn": "Lo prendo",
+  "offerLeft": "I soldi doppi finiscono tra {t}",
+  "awayDouble": "Con Guadagni doppi avresti avuto {m}!",
+  "pass": "Pass Slime",
+  "passB": "Ogni 3 brainrot mangiati sali di un livello. Premio gratis a ogni livello – il pass lo raddoppia e ti dà lo slime Neon.",
+  "passProg": "Prossimo livello: {n}/{m} mangiati",
+  "passBuy": "Prendi il pass",
+  "raidComing": "{name} si sta intrufolando nella tua base!",
+  "raidScared": "Hai cacciato {name}!",
+  "raidedYou": "{name} ha mangiato il tuo {c}!",
+  "nDm": "📋 Nuove missioni del giorno ti aspettano – 3 premi veloci!",
+  "nRush": "🎢 Mega nastro adesso – il doppio dei brainrot per 2 minuti!"
 };

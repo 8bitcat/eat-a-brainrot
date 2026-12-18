@@ -8,7 +8,7 @@ const b = await chromium.launch({ headless: true, channel: 'msedge', args: ['--u
 const p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1, hasTouch: W < 900 }); const errs = [];
 p.on('pageerror', (e) => errs.push('pageerror: ' + e.stack));
 await p.addInitScript(() => { if (!sessionStorage.getItem('x')) { localStorage.clear(); sessionStorage.setItem('x', 1); } localStorage.setItem('eatabrainrot.lang', new URLSearchParams(location.search).get('lang') || 'sv'); });
-await p.goto(`http://localhost:8971/index.html?seed=7&shot=1${process.env.Q || ''}`);
+await p.goto(`http://localhost:${process.env.PORT || 8971}/index.html?seed=7&shot=1${process.env.Q || ''}`);
 const shot = async (n) => { await p.waitForTimeout(450); await p.screenshot({ path: `D:/GamesProjects/eat-a-brainrot/shots/guide-${n}-${W}x${H}.png` }); };
 const steg = () => p.evaluate(() => window.__eab.save.guide);
 await p.waitForTimeout(2600); console.log('steg', await steg()); await shot('1');

@@ -1,26 +1,57 @@
 {
-  "iap": {
-    "starter": ["Pakiet startowy", "2 godziny dochodu + Złoty glut"],
-    "double": ["Podwójny dochód", "2× więcej z każdego brainrota, na zawsze"],
-    "luck": ["Szczęście VIP", "Dużo rzadsze brainroty na taśmie"],
-    "allSkins": ["Wszystkie gluty", "Odblokuj teraz każdego gluta"],
-    "cash1": ["Kasowa przekąska", "30 minut dochodu od razu"],
-    "cash2": ["Kasowy obiad", "4 godziny dochodu od razu"],
-    "cash3": ["Kasowa uczta", "12 godzin dochodu od razu"],
-    "spacePack": ["Pakiet kosmiczny", "Baza Księżycowa, 2 gluty, czapka, 4 h kasy"],
-    "goldRush": ["Gorączka złota", "Złote brainroty dwa razy częściej"]
-  },
-  "push": {
-    "van": "{n} dodaje cię do znajomych 🧠",
-    "inne": "{n} gra teraz w Eat a Brainrot – wpadnij wymienić brainroty! 🔁",
-    "bud": "{n} proponuje wymianę: {a} za twojego {b} 🔁",
-    "present": "{n} daje ci prezent: {a}! 🎁",
-    "ja": "{n} mówi tak! {b} jest już w drodze do twojej bazy 🎉",
-    "nej": "{n} mówi nie – {a} wraca do twojej bazy"
-  },
-  "event": {
-    "name": "Start Bazy Księżycowej",
-    "short": "Nowy świat z 26 kosmicznymi brainrotami",
-    "long": "Poleć glutem do Bazy Księżycowej! Codziennie kosmiczny prezent, misja dnia i dwa razy więcej złotych."
-  }
+ "iap": {
+  "starter": [
+   "Pakiet startowy",
+   "2 godziny dochodu + Złoty glut"
+  ],
+  "double": [
+   "Podwójny dochód",
+   "2× więcej z każdego brainrota, na zawsze"
+  ],
+  "luck": [
+   "Szczęście VIP",
+   "Dużo rzadsze brainroty na taśmie"
+  ],
+  "allSkins": [
+   "Wszystkie gluty",
+   "Odblokuj teraz każdego gluta"
+  ],
+  "cash1": [
+   "Kasowa przekąska",
+   "30 minut dochodu od razu"
+  ],
+  "cash2": [
+   "Kasowy obiad",
+   "4 godziny dochodu od razu"
+  ],
+  "cash3": [
+   "Kasowa uczta",
+   "12 godzin dochodu od razu"
+  ],
+  "spacePack": [
+   "Pakiet kosmiczny",
+   "Baza Księżycowa, 2 gluty, czapka, 4 h kasy"
+  ],
+  "goldRush": [
+   "Gorączka złota",
+   "Złote brainroty dwa razy częściej"
+  ],
+  "pass": [
+   "Przepustka Gluta",
+   "Podwójne nagrody + glut Neon"
+  ]
+ },
+ "push": {
+  "van": "{n} dodaje cię do znajomych 🧠",
+  "inne": "{n} gra teraz w Eat a Brainrot – wpadnij wymienić brainroty! 🔁",
+  "bud": "{n} proponuje wymianę: {a} za twojego {b} 🔁",
+  "present": "{n} daje ci prezent: {a}! 🎁",
+  "ja": "{n} mówi tak! {b} jest już w drodze do twojej bazy 🎉",
+  "nej": "{n} mówi nie – {a} wraca do twojej bazy"
+ },
+ "event": {
+  "name": "Start Bazy Księżycowej",
+  "short": "Nowy świat z 26 kosmicznymi brainrotami",
+  "long": "Poleć glutem do Bazy Księżycowej! Codziennie kosmiczny prezent, misja dnia i dwa razy więcej złotych."
+ }
 }

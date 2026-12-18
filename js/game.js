@@ -40,7 +40,8 @@ export function emptyBase(open = SLOT_START) { return { slots: SLOTS.map(() => n
 export function createWorld(opts = {}) {
   const R = rng(opts.seed ?? (Math.random() * 1e9) | 0);
   const world = POOL[opts.world] ? opts.world : 1, pool = POOL[world];
-  const w = { R, t: 0, world, pool, gold: opts.gold ?? GOLD.chance, belt: [], walkers: [], events: [], beltT: 0, nextId: 1, up: opts.up || {}, target: null, eatT: 0, eatNeed: 1 };
+  const w = { R, t: 0, world, pool, gold: opts.gold ?? GOLD.chance, belt: [], walkers: [], events: [], beltT: 0, nextId: 1, up: opts.up || {}, target: null, eatT: 0, eatNeed: 1,
+    goldMul: 1, beltMul: 1, pet: false, petT: 6 };   // 1.2: bandets timmar (goldMul/beltMul) och samlarkompisen (pet)
   const base = opts.base || emptyBase();
   const p = { boost: opts.boost || 1, id: 0, house: 0, bot: false, name: opts.name || 'You', color: opts.color ?? 0x9be24f, r: opts.r || K.START_R, money: opts.money ?? 40, slots: base.slots, open: base.open, x: 0, z: 0, vx: 0, vz: 0, dir: 0, mouth: 0 };
   [p.x, p.z] = toWorld(0, 2.5, 0); p.dir = Math.PI / 2;
@@ -79,8 +80,15 @@ function spawnBelt(w, z = MAP.beltZ0) {
   const cash = w.player.money;
   if (!w.belt.some((it) => it.price <= cash) && pool[0].price <= cash) pool.forEach((c, i) => { if (c.price > cash) ws[i] = 0; });
   const sum = ws.reduce((a, b) => a + b, 0); let x = w.R() * sum, k = 0; while (k < ws.length - 1 && x > ws[k]) { x -= ws[k]; k++; }
-  const c = pool[k], gold = w.R() < w.gold;
+  const c = pool[k], gold = w.R() < w.gold * (w.goldMul || 1);
   const it = { id: w.nextId++, c, gold, x: (w.R() - 0.5) * 1.2, z, price: c.price * (gold ? GOLD.mul : 1), inc: c.inc * (gold ? GOLD.mul : 1), phase: w.R() * 10 };
+  w.belt.push(it); w.events.push({ type: 'beltSpawn', item: it });
+  return it;
+}
+// 1.2 guiden: en brainrot som spelaren har råd med läggs på bandet strax uppströms, så att den når fram på ~2 s
+export function spawnNear(w, z) {
+  const cash = w.player.money, c = [...w.pool].reverse().find((x) => x.price <= cash) || w.pool[0];
+  const it = { id: w.nextId++, c, gold: false, x: (w.R() - 0.5) * 0.6, z: Math.max(MAP.beltZ0, z), price: c.price, inc: c.inc, phase: w.R() * 10 };
   w.belt.push(it); w.events.push({ type: 'beltSpawn', item: it });
   return it;
 }
@@ -120,14 +128,24 @@ export function giveAway(w, o, i) {
   w.events.push({ type: 'gave', owner: o, slot: i, c: CR[s.t] });
   return { t: s.t, g: s.g };
 }
-function eat(w, o, i) {
-  const s = o.slots[i], c = CR[s.t];
-  o.money += s.acc;                                 // det som låg på sockeln följer med
-  o.slots[i] = null;
+// from = vars bas brainroten står i (1.2: man kan äta hos rivalerna); det som låg på sockeln följer med till den som äter
+function eat(w, o, i, from = o) {
+  const s = from.slots[i], c = CR[s.t];
+  o.money += s.acc;
+  from.slots[i] = null;
   const m = o.r * o.r + c.r * c.r * K.EAT_GAIN * (s.g ? K.GOLD_GAIN : 1) * smallFood(o.r, c);
   const before = o.r; o.r = Math.sqrt(m); o.mouth = 1;
-  w.events.push({ type: 'eat', owner: o, c, gold: !!s.g, slot: i, before, after: o.r });
+  w.events.push({ type: 'eat', owner: o, from, c, gold: !!s.g, slot: i, before, after: o.r });
 }
+// 1.2: två likadana (inte gyllene) blir en gyllene på sockel i; den andra sockeln blir ledig
+export const twinOf = (o, i) => { const s = o.slots[i]; if (!s || s.walk || s.g) return -1; return o.slots.findIndex((x, j) => j !== i && j < o.open && x && !x.walk && !x.g && x.t === s.t); };
+export function merge(w, o, i) {
+  const j = twinOf(o, i); if (j < 0) return false;
+  const s = o.slots[i]; s.g = 1; s.acc += o.slots[j].acc; o.slots[j] = null;
+  w.events.push({ type: 'merge', owner: o, slot: i, from: j, c: CR[s.t] });
+  return true;
+}
+export const RAID_CD = 45;   // en rivals bas kan bara plundras var 45:e s
 // det som är mycket mindre än en själv ger mindre tillväxt, så att man måste äta större för att fortsätta växa
 export const smallFood = (r, c) => Math.min(1, (c.r / (r * 0.6)) ** 2);
 export const eatNeed = (w, c) => (1.2 + c.r * 0.5) / (1 + (w.up.mouth || 0) * 0.25);   // fyra tuggor: ~1,3 s för de små
@@ -139,7 +157,7 @@ export function step(w, dt, input = {}) {
 
   // bandet
   w.beltT -= dt;
-  if (w.beltT <= 0) { w.beltT = K.BELT_EVERY; spawnBelt(w); }
+  if (w.beltT <= 0) { w.beltT = K.BELT_EVERY / (w.beltMul || 1); spawnBelt(w); }
   for (const it of w.belt) { it.z += K.BELT_SPEED * dt; it.phase += dt; }
   w.belt = w.belt.filter((it) => it.z < MAP.beltZ1);
 
@@ -175,6 +193,16 @@ export function step(w, dt, input = {}) {
   // inkomst
   for (const o of w.owners) { const mul = mulOf(o); for (const s of o.slots) if (s && !s.walk) s.acc += slotIncome(s) * mul * dt; }
 
+  // 1.2 samlarkompisen: hämtar pengarna från alla socklar var 6:e s
+  if (w.pet) {
+    w.petT -= dt;
+    if (w.petT <= 0) {
+      w.petT = 6; let v = 0;
+      for (const s of p.slots) if (s && !s.walk && s.acc >= 1) { const k = Math.floor(s.acc); v += k; s.acc -= k; }
+      if (v > 0) { p.money += v; w.events.push({ type: 'petCollect', value: v }); }
+    }
+  }
+
   // spelarens närhet: hämta pengar, vad knappen gör
   const vp = visPlayer(p.r), home = inHouse(0, p.x, p.z);
   let target = null, best = 1e9;
@@ -183,6 +211,15 @@ export function step(w, dt, input = {}) {
     const [sx, sz] = slotPos(0, i), d = Math.hypot(sx - p.x, sz - p.z), reach = vp + visR(CR[s.t].r) + 0.9;
     if (d < reach && s.acc >= 1 && w.t >= (s.ct || 0)) { const v = Math.floor(s.acc); p.money += v; s.acc -= v; s.ct = w.t + 1.2; w.events.push({ type: 'collect', slot: i, value: v, x: sx, z: sz }); }
     if (home && d < reach && d < best) { best = d; target = { kind: 'slot', i, s, c: CR[s.t] }; }
+  }
+  // 1.2 plundring: inne i en rivals hus kan man äta det som är mindre än en själv
+  if (!target) for (const o of w.owners) {
+    if (!o.bot || !inHouse(o.house, p.x, p.z)) continue;
+    for (let i = 0; i < o.open; i++) {
+      const s = o.slots[i]; if (!s || s.walk) continue;
+      const [sx, sz] = slotPos(o.house, i), d = Math.hypot(sx - p.x, sz - p.z), reach = vp + visR(CR[s.t].r) + 0.9;
+      if (d < reach && d < best) { best = d; target = { kind: 'raid', o, i, s, c: CR[s.t] }; }
+    }
   }
   // bandet: det räcker att stå vid kanten – det som är närmast i längdled väljs
   if (!target) for (const it of w.belt) {
@@ -199,8 +236,16 @@ export function step(w, dt, input = {}) {
       if (w.eatT >= w.eatNeed) { eat(w, p, target.i); w.eatT = 0; w.target = null; }
     } else { if (input.act && !canEat(p.r, target.c)) w.events.push({ type: 'cant', why: 'big', c: target.c }); w.eatT = 0; }
   }
+  if (target?.kind === 'raid') {
+    const o = target.o, cd = (o.raidT || 0) > w.t;
+    if (input.hold && canEat(p.r, target.c) && !cd) {
+      w.eatNeed = eatNeed(w, target.c) * 1.5; w.eatT += dt; p.mouth = Math.max(p.mouth, 0.6 + 0.4 * Math.sin(w.t * 18));
+      if (w.eatT >= w.eatNeed) { eat(w, p, target.i, o); o.raidT = w.t + RAID_CD; w.eatT = 0; w.target = null; w.events.push({ type: 'raid', owner: p, from: o }); }
+    } else { if (input.act && (cd || !canEat(p.r, target.c))) w.events.push({ type: 'cant', why: cd ? 'guard' : 'big', c: target.c }); if (!input.hold || cd) w.eatT = 0; }
+  }
+  if (input.merge && target?.kind === 'slot') merge(w, p, target.i);
 }
-const sameTarget = (a, b) => !!a && !!b && a.kind === b.kind && (a.kind === 'slot' ? a.i === b.i : a.item === b.item);
+const sameTarget = (a, b) => !!a && !!b && a.kind === b.kind && (a.kind === 'slot' ? a.i === b.i : a.kind === 'raid' ? a.o === b.o && a.i === b.i : a.item === b.item);
 
 // Rivalernas hjärna: handla på bandet när det finns plats och pengar, gå hem, ät ibland det minsta
 function botThink(w, o, dt) {
@@ -216,6 +261,13 @@ function botThink(w, o, dt) {
       }
       if (best) { o.state = 'shop'; o.want = best; }
     }
+    // 1.2 plundring tillbaka: när spelaren är borta från basen (och minst 2 m) smyger en rival ibland in och äter
+    // det minsta den orkar; högst var 4:e minut per rival, och kommer spelaren hem springer den
+    const p = w.player;
+    if (o.state === 'home' && p.r * 2 >= 2 && w.t > (o.raidCD ?? 90) && !inHouse(0, p.x, p.z) && w.R() < 0.06 * o.skill) {
+      let bi = -1; for (let i = 0; i < p.open; i++) { const s = p.slots[i]; if (s && !s.walk && canEat(o.r, CR[s.t]) && (bi < 0 || CR[s.t].r < CR[p.slots[bi].t].r)) bi = i; }
+      if (bi >= 0) { o.state = 'raid'; o.raidSlot = bi; o.raidS = p.slots[bi]; o.eatT = 0; o.raidCD = w.t + 240; w.events.push({ type: 'raidStart', owner: o }); }
+    }
     // ät det minsta som går att äta, ibland (så att de också växer)
     if (o.state === 'home' && w.R() < 0.12 * o.skill) {
       let bi = -1; for (let i = 0; i < o.open; i++) { const s = o.slots[i]; if (s && !s.walk && canEat(o.r, CR[s.t]) && (bi < 0 || CR[s.t].r < CR[o.slots[bi].t].r)) bi = i; }
@@ -228,6 +280,19 @@ function botThink(w, o, dt) {
     const dx = it.x - o.x, dz = it.z + 1.5 - o.z, d = Math.hypot(dx, dz);
     if (d < visPlayer(o.r) + visR(it.c.r) + 1) { buy(w, o, it); o.state = 'home'; return [0, 0]; }
     return [dx / d, dz / d];
+  }
+  if (o.state === 'raid') {
+    const p = w.player, s = p.slots[o.raidSlot];
+    if (!s || s !== o.raidS || s.walk) { o.state = 'home'; return [0, 0]; }
+    if (inHouse(0, p.x, p.z) && Math.hypot(p.x - o.x, p.z - o.z) < 7 + visPlayer(p.r)) { o.state = 'home'; w.events.push({ type: 'raidScared', owner: o }); return [0, 0]; }
+    const [sx, sz] = slotPos(0, o.raidSlot), dx = sx - o.x, dz = sz - o.z, d = Math.hypot(dx, dz);
+    if (d > visPlayer(o.r) + visR(CR[s.t].r) + 0.6) {
+      if (!inHouse(0, o.x, o.z)) { const [ex] = toWorld(0, HOUSE.w / 2 + 1, 0), ez = HOUSES[0].z, ddx = ex - o.x, ddz = ez - o.z, dd = Math.hypot(ddx, ddz) || 1; if (dd > 1.2) return [ddx / dd, ddz / dd]; }
+      return [dx / d, dz / d];
+    }
+    o.eatT += dt; o.mouth = 0.8;
+    if (o.eatT >= eatNeed({ up: {} }, CR[s.t]) * 1.5) { eat(w, o, o.raidSlot, p); o.state = 'home'; }
+    return [0, 0];
   }
   if (o.state === 'eat') {
     const s = o.slots[o.eatSlot]; if (!s) { o.state = 'home'; return [0, 0]; }

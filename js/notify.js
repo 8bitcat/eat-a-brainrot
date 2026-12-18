@@ -10,7 +10,7 @@ const plugins = () => { try { return window.Capacitor?.isNativePlatform?.() ? wi
 const LN = () => plugins().LocalNotifications || null;
 const PN = () => plugins().PushNotifications || null;
 const H = 3600000, DAY = 24 * H;
-const IDS = { daily: 401, streak: 402, upgrade: 403, back3: 404, back7: 405, back14: 406, streak2: 407 };
+const IDS = { daily: 401, streak: 402, upgrade: 403, back3: 404, back7: 405, back14: 406, streak2: 407, dm: 408, rush: 409 };
 let onOpen = () => {};
 
 function allowed(ms) {
@@ -34,6 +34,9 @@ export function plan(now = Date.now()) {
     const lv = (k) => k === 'slots' ? save.base.open - SLOT_START : save.up[k] || 0;
     const can = Object.keys(UPGRADES).find((k) => lv(k) < UPGRADES[k].max && upCost(k, lv(k)) <= save.money);
     if (can) out.push({ id: IDS.upgrade, prio: 3, t: now + 20 * H, body: t('nUpgrade'), data: { open: 'upgrades' } });
+    // 1.2: dagens uppdrag (dag 2) och bandets timmar (Jätteband kl. 19:00, udda timme)
+    if (save.days <= 3) out.push({ id: IDS.dm, prio: 2, t: at(1, 12), body: t('nDm'), data: { open: 'missions' } });
+    out.push({ id: IDS.rush, prio: 3, t: at(new Date(now).getHours() >= 19 ? 1 : 0, 19, 0), body: t('nRush'), data: { open: 'play' } });
     // 1.1: den som slutat innan Månbasen besökts får «Ny värld öppen!» (E6)
     const moon = !save.visited[2];
     out.push({ id: IDS.back3, prio: 4, t: at(3, 17), body: moon && worldOpen(2) ? rot('nMoon', 0) : rot('nBack', 0), data: { open: moon && worldOpen(2) ? 'worlds' : 'play' } });

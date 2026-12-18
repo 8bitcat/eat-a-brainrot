@@ -1,12 +1,14 @@
 // Eat a Brainrot 0.2 – rullbandsvärlden: grafik (low poly), styrning, HUD och rutor. Logiken ligger i game.js.
 import * as THREE from 'three';
 import { CREATURES, CR, POOL, WORLDS, COLLECTIONS, MISSIONS, HATS, EVENT, RARITY, RAR_ORDER, K, MAP, HOUSE, HOUSES, SLOTS, SLOT_START, UPGRADES, upCost, SKINS, HOUSE_COLORS, visR, visPlayer, canEat } from './data.js';
-import { createWorld, step, slotPos, toWorld, inHouse, incomeOf, mulOf, nextGoal, sizeM, slotPrice, receive, giveAway } from './game.js';
+import { createWorld, step, slotPos, toWorld, inHouse, incomeOf, mulOf, nextGoal, sizeM, slotPrice, receive, giveAway, spawnNear, twinOf, RAID_CD } from './game.js';
 import * as FR from './friends.js';
 import { CREATURE_MODELS, PROP_MODELS, HAT_MODELS, makeChomp } from './models.js';
 import { save, persist, dexAdd, dexCount, unseenDex, skinOpen, curSkin, PRODUCTS, cashFor, incomeBoost, luckBoost, setIncomeSource, dailyReady, claimDaily, dailyValue, DAILY, streakBonus, markStreak,
   worldOpen, collHave, collDone, collReady, collBonus, claimColl, collValue, missionNow, missionDone, missionsReady, claimMission, missionValue, hatOpen, curHat,
-  eventOn, eventGiftReady, claimEventGift, eventEaten, eventAte, eventGoalReady, claimEventGoal, goldChance, today } from './save.js';
+  eventOn, eventGiftReady, claimEventGift, eventEaten, eventAte, eventGoalReady, claimEventGoal, goldChance, today,
+  DM, dmDay, dmNeed, dmNow, dmDone, dmReady, dmValue, dmAdd, claimDm, PREST, prestReady, doPrest, offerWanted, offerLeft, offerStart, offerLive,
+  PASS, passStep, passValue, passReady, claimPass, dexSum } from './save.js';
 import { t, money, lang, setLang, LANGS, LANG_NAMES } from './i18n.js';
 import { sfx, unlock, playMusic, refreshMusic } from './audio.js';
 import { buy as iapBuy, restore, priceText, canBuy, startShop } from './shop.js';
@@ -15,7 +17,7 @@ import { startNotify, askOnce, canAsk } from './notify.js';
 import { betygOgonblick, BETYG_LANK } from './betyg.js';
 import { flerSpel, butikLank } from '../flerspel/data.js';
 import { startGC, showGC, gcTick } from './gamecenter.js';
-import { startGuide, guideTick, guideEvent, guideRestart, guideActive } from './guide.js';
+import { startGuide, guideTick, guideEvent, guideRestart, guideActive, guideStep } from './guide.js';
 // 📊 anonym statistik till stats.8bitcat.io (js/stats8.js, laddas i index.html före spelet)
 const st8 = (n) => { try { globalThis.stats8?.h(n); } catch { /* ok */ } };
 // ⭐ glatt ögonblick → kanske Apples betygsruta (js/betyg.js)
@@ -229,8 +231,17 @@ function startWorld() {
   buildOwners(); setPlayerSkin(); refreshPedestals();
 }
 // resan mellan världarna (1.1): basen, pengarna och storleken följer med; bandet, rivalerna och omgivningen byts
+// 1.2: raketfärd – skärmen fylls av en raket och stjärnor, världen byts mitt i, sedan landar man
 function travel(n) {
-  if (!world || n === world.world || !worldOpen(n)) return false;
+  if (!world || n === world.world || !worldOpen(n) || travelling) return false;
+  travelling = true; if (!panelEl.hidden) closePanel();
+  const fx = $('#travelFx'); fx.className = n === 2 ? 'up' : 'down'; fx.hidden = false; sfx('open'); st8('resa_' + n);
+  setTimeout(() => { travelNow(n); }, 750);
+  setTimeout(() => { fx.hidden = true; travelling = false; }, 1700);
+  return true;
+}
+let travelling = false;
+function travelNow(n) {
   sync(); save.world = n; const first = !save.visited[n]; save.visited[n] = true; persist();
   auto = false; clearLabels(); for (const q of gulps) scene.remove(q.m); gulps.length = 0;
   buildWorld(n); startWorld(); camX = world.player.x; camZ = world.player.z; lastEdible = CREATURES.filter((c) => canEat(world.player.r, c)).length;
@@ -240,15 +251,52 @@ function travel(n) {
   if (first && n === 2) { st8('manbas_forsta'); setTimeout(() => reward(hatIcon('antenna'), t('moonFirstT'), t('moonFirstB')), 1400); }
   return true;
 }
+// 1.2 Stora smällen: allt i basen, pengarna, storleken och krafterna börjar om; boken, slemmen, hattarna och köpen finns kvar
+function bigBang() {
+  if (!doPrest()) return;
+  st8('stora_smallen_' + save.prest);
+  auto = false; clearLabels(); for (const q of gulps) scene.remove(q.m); gulps.length = 0;
+  buildWorld(1); startWorld(); camX = world.player.x; camZ = world.player.z; lastEdible = CREATURES.filter((c) => canEat(world.player.r, c)).length;
+  if (!panelEl.hidden) closePanel();
+  sfx('win'); shake = 0.5; burst(world.player.x, 1.5, world.player.z, 2, [0xffcf3a, 0xff7ab6, 0x9be24f, 0xffffff], 40);
+  setTimeout(() => reward('<div class="boom big">💥</div>', t('prestT'), t('prestDone', { p: Math.round(PREST.bonus * 100 * save.prest) })), 600);
+}
+// 1.2: ny storlek firas ordentligt – en stor skylt med det man nu kan äta
+function celebrate(c) {
+  sfx('win'); const p = world.player; burst(p.x, visPlayer(p.r) * 2, p.z, 1.6, [0xffcf3a, 0xff7ab6, 0x9be24f, 0x4fc3ff], 34); shake = 0.25;
+  const el = $('#celebrate'); el.innerHTML = `<b>${t('grewBig')}</b><img src="${thumb(c.id)}" alt=""><small>${t('canEatNow', { name: c.name })}</small>`;
+  el.hidden = false; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+  clearTimeout(celebrate.t); celebrate.t = setTimeout(() => { el.hidden = true; }, 2300);
+}
+const hms = (ms) => { const x = Math.ceil(ms / 1000), h = Math.floor(x / 3600), m = Math.floor(x / 60) % 60, s = x % 60; return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`; };
+// 1.2 bandets timmar: de fem första minuterna varje timme – jämn timme Guldregn (4× gyllene), udda Jätteband (dubbelt så många)
+function rushNow() {
+  const d = new Date(), forced = Q.get('rush');
+  if (forced) return { kind: forced === 'big' ? 'big' : 'gold', left: 120 - (d.getSeconds() + d.getMinutes() * 60) % 120 };
+  if (d.getMinutes() >= 2) return null;
+  return { kind: d.getHours() % 2 ? 'big' : 'gold', left: 120 - (d.getMinutes() * 60 + d.getSeconds()) };
+}
+let rushWas = null;
+function updateRush() {
+  const r = rushNow(), el = $('#rush');
+  // Guldregn: nästan bara gyllene; Jätteband: dubbelt så tätt och mycket bättre tur (sällsynta)
+  world.goldMul = r?.kind === 'gold' ? 14 : 1; world.beltMul = r?.kind === 'big' ? 2 : 1;
+  const luck = upNow().luck + (r?.kind === 'big' ? 6 : 0); if (world.up.luck !== luck) world.up = { ...upNow(), luck };
+  el.hidden = !r;
+  if (r) { const txt = `${t(r.kind === 'gold' ? 'rushGold' : 'rushBig')} ${Math.floor(r.left / 60)}:${String(r.left % 60).padStart(2, '0')}`; if (el.textContent !== txt) el.textContent = txt; }
+  const k = r?.kind || null;
+  if (k && k !== rushWas && !guideActive()) { toast(t(k === 'gold' ? 'rushGoldT' : 'rushBigT')); sfx('star'); st8('timme_' + k); }
+  rushWas = k;
+}
 function sync() {
   const p = world.player;
-  save.money = p.money; save.r = p.r;
+  save.money = p.money; save.r = p.r; save.rBest = Math.max(save.rBest || 0, p.r);
   save.base = { slots: p.slots.map((s) => s && { t: s.t, g: s.g, acc: s.acc }), open: p.open };
   persist();
 }
 
 // ================= styrning =================
-const input = { x: 0, z: 0, act: false, hold: false, sell: false }, keys = new Set();
+const input = { x: 0, z: 0, act: false, hold: false, sell: false, merge: false }, keys = new Set();
 const joy = $('#joy'), knob = $('#knob'); let joyId = null, jx0 = 0, jy0 = 0;
 $('#c').addEventListener('pointerdown', (ev) => {
   unlock(); playMusic('game'); if (joyId !== null || !$('#panel').hidden) return;
@@ -269,6 +317,16 @@ const actEnd = (ev) => { if (ev.pointerId === actId) { actId = null; input.hold 
 act.addEventListener('pointerup', actEnd); act.addEventListener('pointercancel', actEnd); act.addEventListener('lostpointercapture', actEnd);
 $('#btnSell').addEventListener('pointerdown', (ev) => ev.stopPropagation());
 $('#btnSell').addEventListener('click', () => { input.sell = true; });
+// 1.2: SLÅ IHOP och ÅNGRA (sälj)
+let lastSold = null, soldCopy = null;
+for (const id of ['#btnMerge', '#btnUndo']) $(id).addEventListener('pointerdown', (ev) => ev.stopPropagation());
+$('#btnMerge').addEventListener('click', () => { input.merge = true; });
+$('#btnUndo').addEventListener('click', () => {
+  const p = world.player, u = lastSold; $('#btnUndo').hidden = true; lastSold = null;
+  if (!u || p.slots[u.i] || p.money < u.v) { sfx('bump'); return; }
+  p.money -= u.v; p.slots[u.i] = { t: u.s.t, g: u.s.g, acc: 0 }; sfx('click'); st8('salj_angra');
+  const [x, z] = slotPos(0, u.i); burst(x, 1, z, 0.8, [0xffffff, HOUSE_COLORS[0]], 10); sync();
+});
 addEventListener('keydown', (ev) => {
   unlock(); if (ev.repeat) return; keys.add(ev.code);
   if (ev.code === 'Space' || ev.code === 'KeyE') { input.act = true; ev.preventDefault(); }
@@ -285,8 +343,10 @@ function keyInput() {
 }
 
 // ================= HUD =================
-let toastT = 0;
-function toast(s) { const el = $('#toast'); el.textContent = s; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); toastT = 1.8; }
+// 1.2: meddelandena står i kö (förr skrev nästa över det förra direkt) och får radbrytas på två rader
+let toastT = 0; const toastQ = [];
+function toast(s) { if (toastQ.includes(s) || $('#toast').textContent === s && toastT > 0.6) return; if (toastQ.length >= 3) toastQ.shift(); toastQ.push(s); if (toastT <= 0) nextToast(); }
+function nextToast() { const s = toastQ.shift(); if (s === undefined) return; const el = $('#toast'); el.textContent = s; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); toastT = toastQ.length ? 1.1 : 1.8; }
 function screenOf(x, y, z) { P3.set(x, y, z).project(camera); return P3.z > 1 || Math.abs(P3.x) > 1.15 || Math.abs(P3.y) > 1.15 ? null : [(P3.x + 1) / 2 * innerWidth, (1 - P3.y) / 2 * innerHeight]; }
 function floater(x, y, z, text, cls = '') {
   const s = screenOf(x, y, z); if (!s) return;
@@ -300,41 +360,98 @@ const upLevel = (k) => k === 'slots' ? world.player.open - SLOT_START : save.up[
 
 function updateHud() {
   const p = world.player, inc = incomeOf(p);
-  $('#money').textContent = money(p.money);
   $('#inc').textContent = '+' + money(inc) + t('perSec');
   $('#size').textContent = sizeM(p.r).toFixed(1) + ' m';
   $('#mult').textContent = t('mult', { m: mulOf(p).toFixed(1) });
   const g = nextGoal(p.r, world.pool);
   let goal = g ? t('goalEat', { m: g.needM, name: g.c.name }) : world.world === 1 ? t('goalAllW1') : t('goalAll');
   if (!worldOpen(2) && save.r * 2 >= 1.4) goal += `<br><small>🚀 ${t('goalMoon', { m: WORLDS[2].gate.toFixed(1) })}</small>`;
+  if (prestReady()) goal += `<br><small>${t('prestGoal')}</small>`;
   if ($('#goal').innerHTML !== goal) $('#goal').innerHTML = goal;
   $('#dailyBadge').hidden = !dailyReady();
   // 1.1: «Nytt» på de nya knapparna tills de öppnats, sedan siffror för det som går att hämta
   const wb = $('#worldBadge'), wTxt = save.nytt.worlds ? t('newTag') : (eventGiftReady() || eventGoalReady() || (worldOpen(2) && !save.visited[2])) ? '!' : '';
   wb.hidden = !wTxt; if (wTxt && wb.textContent !== wTxt) wb.textContent = wTxt;
-  const nm = missionsReady().length, mb = $('#misBadge'), mTxt = nm ? String(nm) : save.nytt.missions ? t('newTag') : '';
+  dmDay(inc);
+  const nm = missionsReady().length + dmReady().length + passReady(), mb = $('#misBadge'), mTxt = nm ? String(nm) : save.nytt.missions ? t('newTag') : '';
   mb.hidden = !mTxt; if (mTxt && mb.textContent !== mTxt) mb.textContent = mTxt;
   newsCheck();
   $('#streakN').textContent = save.streak.n; $('#btnStreak').hidden = save.streak.n < 2;
   $('#bookBadge').hidden = !unseenDex() && !collReady().length;
   $('#frBadge').hidden = !FR.incomingBids().length;
   $('#upBadge').hidden = !Object.keys(UPGRADES).some((k) => upLevel(k) < UPGRADES[k].max && p.money >= upCost(k, upLevel(k)));
+  // 1.2: nästa steg efter guiden – de första dagarna gungar knappen med det man kan göra nu
+  const nud = save.guide < 0 && save.days <= 3 ? (!$('#upBadge').hidden ? '.side-btn[data-panel="upgrades"]' : nm ? '#btnMissions' : dailyReady() ? '#btnDaily' : '') : '';
+  if (nud !== lastNudge) { document.querySelector(lastNudge || 'x-none')?.classList.remove('nudge'); if (nud) document.querySelector(nud)?.classList.add('nudge'); lastNudge = nud; }
   $('#tip').hidden = true;
-  guideTick();
+  // 1.2: startpaketet som erbjudande (en gång, från dag 2 vid 1,5 m), med märke på Butik så länge det gäller
+  $('#shopBadge').hidden = !offerLive();
+  if (offerWanted() && !save.offer.at && panelEl.hidden && $('#reward').hidden && !guideActive() && $('#boot').classList.contains('gone') && !Q.has('bot')) {
+    offerStart(); st8('erbjudande_visat');
+    ask(t('offerT'), t('offerB', { m: money(cashFor('starter', inc)) }), () => buyNow('starter', 'erbjudande'));
+    $('#rwIcon').innerHTML = `<div class="offerSlime"></div>`; $('#rwOk').textContent = `${t('offerBtn')} · ${priceText('starter')}`; $('#rwNo').textContent = t('later');
+  }
+  if (curPanel === 'shop') { const cd = document.querySelector('#pbody [data-cd]'); if (cd) cd.textContent = '⏳ ' + t('offerLeft', { t: hms(offerLeft()) }); }
+  // 1.2 samlarkompisen vid 2,5 m
+  world.pet = Math.max(save.r, save.rBest) * 2 >= 2.5;
+  if (world.pet && !save.pet && panelEl.hidden && $('#reward').hidden && !guideActive()) {
+    save.pet = true; persist(); st8('samlare');
+    setTimeout(() => { reward('<div class="offerSlime pet"></div>', t('petT'), t('petB')); }, 400);
+  }
+  if (world.target?.kind === 'raid' && !save.raidHint && !guideActive()) { save.raidHint = 1; toast(t('raidHint')); }
+  updateRush();
 }
+let lastNudge = '';
 const told = new Set();
 function newsCheck(first) {
   for (const m of MISSIONS) if (missionDone(m) && !told.has('m' + m.id)) { told.add('m' + m.id); if (!first && !save.missions[m.id]) { sfx('star'); toast(t('missionDone')); } }
   for (const c of COLLECTIONS) if (collDone(c) && !told.has('c' + c.id)) { told.add('c' + c.id); if (!first && !save.colls[c.id]) { sfx('star'); setTimeout(() => toast(t('collDoneToast')), 1200); } }
 }
+// 1.2: pengarna räknas upp i stället för att hoppa; utgifter syns direkt
+let shownMoney = -1, brokeUntil = 0;
+function updateMoney(dt) {
+  const m = world.player.money;
+  if (shownMoney < 0 || m < shownMoney || m - shownMoney < 2) shownMoney = m; else shownMoney += (m - shownMoney) * Math.min(1, dt * 7) + 1;
+  const txt = money(Math.min(shownMoney, m)); const el = $('#money'); if (el.textContent !== txt) el.textContent = txt;
+}
+// 1.2: när en pengaruta stängs flyger mynten från rutan till pengarna
+function flyFromBox() {
+  const r = $('#rwIcon').getBoundingClientRect(), mb = $('.moneybox').getBoundingClientRect();
+  for (let i = 0; i < 7; i++) {
+    const c = document.createElement('i'); c.className = 'coin flycoin'; c.style.left = r.left + r.width / 2 + (Math.random() - 0.5) * 60 + 'px'; c.style.top = r.top + r.height / 2 + (Math.random() - 0.5) * 40 + 'px'; $('#floaters').appendChild(c);
+    const dx = mb.left + mb.width / 2 - parseFloat(c.style.left), dy = mb.top + mb.height / 2 - parseFloat(c.style.top);
+    c.animate([{ transform: 'translate(-50%,-50%) scale(1.3)' }, { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.6)` }], { duration: 600 + i * 60, easing: 'cubic-bezier(.5,0,.8,.6)' }).onfinish = () => { c.remove(); sfx('coin'); };
+  }
+}
+// mynt flyger från platsen till pengarutan
+function flyCoins(x, y, z, n = 4) {
+  const s = screenOf(x, y, z), mb = $('.moneybox').getBoundingClientRect(); if (!s) return;
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement('i'); c.className = 'coin flycoin'; c.style.left = s[0] + (Math.random() - 0.5) * 30 + 'px'; c.style.top = s[1] + (Math.random() - 0.5) * 20 + 'px';
+    $('#floaters').appendChild(c);
+    const dx = mb.left + mb.width / 2 - s[0], dy = mb.top + mb.height / 2 - s[1];
+    c.animate([{ transform: 'translate(-50%,-50%) scale(1)' }, { transform: `translate(calc(-50% + ${dx * 0.3}px), calc(-50% + ${dy * 0.3 - 40}px)) scale(1.2)`, offset: 0.3 }, { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.6)` }],
+      { duration: 650 + i * 70, easing: 'cubic-bezier(.5,0,.8,.6)' }).onfinish = () => { c.remove(); const b = $('.moneybox'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); };
+  }
+}
 function updateAction() {
   const p = world.player, tg = world.target, ring = $('#actRing');
   act.hidden = !tg; $('#btnSell').hidden = tg?.kind !== 'slot';
+  // 1.2: två likadana i basen → SLÅ IHOP till en gyllene
+  $('#btnMerge').hidden = !(tg?.kind === 'slot' && twinOf(p, tg.i) >= 0);
   if (!tg) return;
   let cls = '', off = 276.5;
   if (tg.kind === 'belt') {
-    $('#actT').textContent = t('buy'); $('#actS').textContent = money(tg.item.price);
-    if (p.money < tg.item.price) cls = 'no';
+    const broke = performance.now() < brokeUntil && p.money < tg.item.price;
+    $('#actT').textContent = t('buy'); $('#actS').textContent = broke ? t('upNeed', { m: money(Math.ceil(tg.item.price - p.money)) }) : money(tg.item.price);
+    if (p.money < tg.item.price) cls = broke ? 'no red' : 'no';
+  } else if (tg.kind === 'raid') {
+    // 1.2 plundring hos en rival: håll ÄT (lite långsammare), sedan vaktar rivalen en stund
+    const ok = canEat(p.r, tg.c), cd = Math.ceil((tg.o.raidT || 0) - world.t);
+    cls = ok && cd <= 0 ? 'eat' : 'no';
+    $('#actT').textContent = ok ? t('eat') : t('tooBig');
+    $('#actS').textContent = !ok ? t('needM', { m: (tg.c.r / K.EAT * 2 + 0.05).toFixed(1) }) : cd > 0 ? `${cd} s` : t('hold');
+    if (ok && cd <= 0) off = 276.5 * (1 - Math.min(1, world.eatT / world.eatNeed));
   } else {
     const ok = canEat(p.r, tg.c);
     cls = ok ? 'eat' : 'no';
@@ -350,11 +467,13 @@ function updateAction() {
 function updateLabels() {
   for (const el of labelPool.values()) el.dataset.used = '';
   const p = world.player;
-  for (const it of world.belt) {
-    const d = Math.hypot(it.x - p.x, it.z - p.z); if (d > 34) continue;
+  // 1.2: hela etiketten bara på de tre närmaste (och den man står vid); de andra visar bara priset
+  const near = world.belt.map((it) => [it, Math.hypot(it.x - p.x, it.z - p.z)]).filter(([, d]) => d <= 34).sort((a, b) => a[1] - b[1]);
+  const full = new Set(near.slice(0, 3).map(([it]) => it));
+  for (const [it, d] of near) {
     const el = label('b' + it.id, 'blab'), h = (crGeo[it.c.id].userData.height || 1.5) * visR(it.c.r);
     if (!el.firstChild) el.innerHTML = `<span class="bn">${it.gold ? t('gold') + ' ' : ''}${it.c.name}</span><span class="br" style="color:${RARITY[it.c.rar].col}">${t('rar')[it.c.rar]}</span><span class="bp"></span><span class="bi">+${money(it.inc)}${t('perSec')}</span>`;
-    el.classList.toggle('sel', world.target?.item === it); el.classList.toggle('far', d > 14);
+    el.classList.toggle('sel', world.target?.item === it); el.classList.toggle('far', d > 14 || (!full.has(it) && world.target?.item !== it));
     const bp = el.querySelector('.bp'); bp.textContent = money(it.price); bp.style.color = p.money >= it.price ? '#7dff6a' : '#ff6a7a';
     place(el, it.x, 0.6 + h + 0.3, it.z);
   }
@@ -377,21 +496,47 @@ function handleEvents() {
       sfx('buy'); floater(ev.item.x, 2, ev.item.z, '-' + money(ev.item.price), 'bad');
       if (dexAdd(ev.item.c.id, 'buy', ev.item.gold)) { toast(t('newBrainrot')); if (STOR.includes(ev.item.c.rar)) glad('ny_' + ev.item.c.rar); }
       if (save.tut === 0) { save.tut = 1; st8('forsta_brainrot'); }
+      if (ev.item.c.rar !== 'common') dmAdd('buy');
       guideEvent('buy');
       sync();
     } else if (ev.type === 'pity' && ev.owner === p) { sfx('coin'); toast(t('pity')); sync(); }
-    else if (ev.type === 'cant') { sfx('bump'); toast(ev.why === 'full' ? t('full') : ev.why === 'money' ? t('noMoney') : t('tooBig')); }
+    else if (ev.type === 'cant') {
+      sfx('bump');
+      if (ev.why === 'money') {
+        // 1.2: tydligt när pengarna inte räcker – rutan skakar rött och det står hur mycket som fattas
+        const it = world.target?.item, mb = $('.moneybox'); mb.classList.remove('broke'); void mb.offsetWidth; mb.classList.add('broke');
+        act.animate([{ translate: '-9px 0' }, { translate: '9px 0' }, { translate: '-7px 0' }, { translate: '7px 0' }, { translate: '0 0' }], 450);
+        toast(it ? t('needMore', { m: money(Math.ceil(it.price - p.money)) }) : t('noMoney')); if (it) brokeUntil = performance.now() + 1000;
+      } else toast(ev.why === 'full' ? t('full') : ev.why === 'guard' ? t('raidGuard', { name: world.target?.o?.name || '' }) : t('tooBig'));
+    }
+    else if (ev.type === 'petCollect') {
+      sfx('coin'); const pv = petG; if (pv) { floater(pv.position.x, 1.6, pv.position.z, '+' + money(ev.value)); flyCoins(pv.position.x, 1, pv.position.z, 3); }
+      dmAdd('coll', ev.value);
+    }
+    else if (ev.type === 'merge' && ev.owner === p) {
+      sfx('star'); const [x, z] = slotPos(0, ev.slot); burst(x, 1.2, z, 1.3, [0xffe14d, 0xffffff, 0xffcf3a], 26); shake = 0.2;
+      const d = save.dex[ev.c.id]; if (d) d.gold++;
+      toast(t('mergedT')); st8('ihop'); sync();
+    }
+    else if (ev.type === 'raidStart') { if (!guideActive()) toast(t('raidComing', { name: ev.owner.name })); }
+    else if (ev.type === 'raidScared') { sfx('star'); toast(t('raidScared', { name: ev.owner.name })); st8('plundring_jagad'); }
+    else if (ev.type === 'eat' && ev.from === p && ev.owner !== p) { sfx('bump'); const [x, z] = slotPos(0, ev.slot); burst(x, 1, z, 1, crumbs(ev.c.id), 14); toast(t('raidedYou', { name: ev.owner.name, c: ev.c.name })); sync(); }
+    else if (ev.type === 'raid') { toast(t('raidOk', { name: ev.from.name })); if (!save.raided) { save.raided = 1; st8('plundring_forsta'); } }
     else if (ev.type === 'gift' && ev.owner === p) { sfx('gift'); const h = HOUSES[0]; burst(0, 1.2, h.z, 1.2, [0xffe14d, 0xff7ab6, 0x9be24f], 26); if (dexAdd(ev.c.id, 'buy', ev.gold)) setTimeout(() => toast(t('newBrainrot')), 2000); st8('byte_fick'); glad('byte'); }
     else if (ev.type === 'gave' && ev.owner === p) { sfx('click'); const [x, z] = slotPos(0, ev.slot); burst(x, 1, z, 1, [0xffffff, 0x9be24f], 14); }
     else if (ev.type === 'arrive' && ev.owner === p) { sfx('click'); const [x, z] = slotPos(0, ev.slot); burst(x, 1, z, 0.6, [0xffffff, HOUSE_COLORS[0]], 8); }
     else if (ev.type === 'collect') {
-      sfx('coin'); floater(ev.x, 2.2, ev.z, '+' + money(ev.value));
-      const mb = $('.moneybox'); mb.classList.remove('bump'); void mb.offsetWidth; mb.classList.add('bump');
+      sfx('coin'); floater(ev.x, 2.2, ev.z, '+' + money(ev.value)); flyCoins(ev.x, 1.4, ev.z, ev.value > 50 ? 4 : 2);
+      dmAdd('coll', ev.value);
       if (save.tut === 1) { save.tut = 2; st8('forsta_pengar'); }
       guideEvent('collect');
-    } else if (ev.type === 'sell' && ev.owner === p) { sfx('coin'); const [x, z] = slotPos(0, ev.slot); floater(x, 2, z, '+' + money(ev.value)); sync(); }
+    } else if (ev.type === 'sell' && ev.owner === p) {
+      sfx('coin'); const [x, z] = slotPos(0, ev.slot); floater(x, 2, z, '+' + money(ev.value)); sync();
+      // 1.2: ÅNGRA i 3 s, om man råkade sälja fel
+      lastSold = { i: ev.slot, s: soldCopy, v: ev.value, until: performance.now() + 3000 }; $('#btnUndo').hidden = false;
+    }
     else if (ev.type === 'eat') {
-      const o = ev.owner, [x, z] = slotPos(o.house, ev.slot);
+      const o = ev.owner, [x, z] = slotPos((ev.from || o).house, ev.slot);
       const m = mesh(crGeo[ev.c.id], ev.gold ? GOLDM : LAM); m.position.set(x, 0.65, z); m.scale.setScalar(visR(ev.c.r)); scene.add(m);
       gulps.push({ m, o, t: 0, s0: visR(ev.c.r) });
       if (o === p) {
@@ -399,8 +544,9 @@ function handleEvents() {
         floater(p.x, visPlayer(p.r) * 2 + 0.5, p.z, `+${(sizeM(ev.after) - sizeM(ev.before)).toFixed(2)} m`, 'big');
         if (dexAdd(ev.c.id, 'eat', ev.gold)) { toast(t('newBrainrot')); if (STOR.includes(ev.c.rar)) glad('at_' + ev.c.rar); } else toast(t('grew', { m: sizeM(ev.after).toFixed(1) }));
         const n = CREATURES.filter((c) => canEat(p.r, c)).length;
+        dmAdd('eat');
         if (n > lastEdible && lastEdible >= 0) {
-          setTimeout(() => { sfx('star'); toast(t('canEatNow', { name: CREATURES[n - 1].name })); }, 1900);
+          setTimeout(() => celebrate(CREATURES[n - 1]), 1300);
           if (!save.st8vinst) { save.st8vinst = 1; st8('forsta_vinst'); }   // första gången slemmet vuxit till en ny sort
           if ([5, 10, 20, 30, 45, 60, 70, 83].includes(n)) st8('kan_ata_' + n);   // milstolpar i tratten
           if (n >= 20) glad('vaxte');   // tidigt växer man ofta – räknas först när man kommit en bit
@@ -430,14 +576,18 @@ function draw(dt, time) {
     m.position.set(x, 0.65 + Math.abs(Math.sin(time * 2 + i)) * 0.05, z); m.rotation.set(0, -HOUSES[o.house].side * PI / 2 + Math.sin(time * 0.8 + i) * 0.25, 0); m.scale.setScalar(s);
     // den man äter just nu: tuggas i fyra bett, darrar och krymper
     const tg = world.target;
-    if (o === world.player && tg?.kind === 'slot' && tg.i === i && world.eatT > 0) {
+    if (((tg?.kind === 'slot' && o === world.player) || (tg?.kind === 'raid' && o === tg.o)) && tg.i === i && world.eatT > 0) {
       const k = Math.min(1, world.eatT / world.eatNeed), n = Math.min(3, Math.floor(k * 4));
       if (n > lastBite) { lastBite = n; sfx('chomp'); burst(x, 0.9 + s, z, 0.7 + s * 0.3, crumbs(c.id), 8); shake = Math.max(shake, 0.14); floater(x, 1.4 + s * 2, z, t('bite'), 'bite'); }
       m.scale.setScalar(s * (1 - 0.17 * n) * (1 + Math.sin(time * 45) * 0.06));
       m.rotation.z = Math.sin(time * 30) * 0.12; m.position.y += Math.abs(Math.sin(time * 22)) * 0.12;
     }
   });
-  if (!(world.target?.kind === 'slot' && world.eatT > 0)) lastBite = 0;
+  const eating = (world.target?.kind === 'slot' || world.target?.kind === 'raid') && world.eatT > 0;
+  if (!eating) lastBite = 0;
+  // 1.2: gyllene brainrots glittrar
+  for (const it of world.belt) if (it.gold && Math.random() < dt * 2.5) burst(it.x + (Math.random() - 0.5), 0.8 + visR(it.c.r) * 1.6, it.z, 0.35, [0xfff3a8, 0xffffff, 0xffcf3a], 2);
+  for (const o of world.owners) o.slots.forEach((sl, i) => { if (sl?.g && !sl.walk && i < o.open && Math.random() < dt * 1.5) { const [x, z] = slotPos(o.house, i); burst(x + (Math.random() - 0.5), 1 + visR(CR[sl.t].r) * 1.6, z, 0.35, [0xfff3a8, 0xffffff, 0xffcf3a], 2); } });
   // gröna ringar under det spelaren kan äta
   if (rings.length) world.player.slots.forEach((sl, i) => {
     const r = rings[i], ok = sl && !sl.walk && i < world.player.open && canEat(world.player.r, CR[sl.t]);
@@ -460,8 +610,8 @@ function draw(dt, time) {
     v.rot += ((((o.dir - v.rot) % (2 * PI)) + 3 * PI) % (2 * PI) - PI) * Math.min(1, dt * 10);
     const sp = Math.hypot(o.vx, o.vz), w = Math.sin(time * 10 + o.id) * Math.min(0.07, sp * 0.012);
     let ex = 0, ez = 0, sq = 0;
-    if (o === world.player && world.target?.kind === 'slot' && world.eatT > 0) {   // lutar sig mot sockeln och tuggar
-      const [sx, sz] = slotPos(0, world.target.i), a = Math.atan2(sx - o.x, sz - o.z), l = Math.abs(Math.sin(time * 16)) * 0.35 * s;
+    if (o === world.player && eating) {   // lutar sig mot sockeln och tuggar
+      const [sx, sz] = slotPos(world.target.o?.house ?? 0, world.target.i), a = Math.atan2(sx - o.x, sz - o.z), l = Math.abs(Math.sin(time * 16)) * 0.35 * s;
       v.rot += ((((a - v.rot) % (2 * PI)) + 3 * PI) % (2 * PI) - PI) * Math.min(1, dt * 14);
       ex = Math.sin(a) * l; ez = Math.cos(a) * l; sq = Math.sin(time * 16) * 0.08;
     }
@@ -474,11 +624,45 @@ function draw(dt, time) {
     else if (o.galaxy) g.userData.mat.color.setHSL(0.66 + Math.sin(time * 0.9) * 0.12, 0.85, 0.55 + Math.sin(time * 2.3) * 0.08);
   }
   if (beltTex) beltTex.offset.y = (beltTex.offset.y + K.BELT_SPEED * dt / (MAP.beltHalfW * 2)) % 1;
+  drawPet(dt, time); drawArrow(time);
   drawParts(dt);
+}
+// 1.2 samlarkompisen: ett litet guldslem som skuttar efter spelaren
+function drawPet(dt, time) {
+  if (!world.pet) { if (petG) petG.visible = false; return; }
+  if (!petG) { petG = makeChomp(0xffcf3a); petG.traverse((m) => { if (m.isMesh) m.castShadow = true; }); petG.position.set(world.player.x, 0, world.player.z); scene.add(petG); }
+  const g = petG, p = world.player, vp = visPlayer(p.r), back = vp + 1.2;
+  g.visible = true;
+  const tx = p.x - Math.sin(p.dir) * back + Math.cos(p.dir) * 0.8, tz = p.z - Math.cos(p.dir) * back - Math.sin(p.dir) * 0.8;
+  const k = Math.min(1, dt * 4); g.position.x += (tx - g.position.x) * k; g.position.z += (tz - g.position.z) * k;
+  g.position.y = Math.abs(Math.sin(time * 7)) * 0.35 + (Math.abs(g.position.x) < MAP.beltHalfW + 0.3 ? 0.5 : 0);
+  g.rotation.y = Math.atan2(p.x - g.position.x, p.z - g.position.z); g.scale.setScalar(0.32);
+}
+// 1.2: pil på marken som visar vart man ska gå (guiden, och de första dagarna när det finns något att köpa)
+let arrowM = null, arrowTo = null, petG = null;
+function drawArrow(time) {
+  if (!arrowM) { arrowM = mesh(new THREE.ConeGeometry(0.7, 1.6, 3).rotateX(PI / 2), flat(0xffcf3a), false); scene.add(arrowM); }
+  const p = world.player, a = arrowTo;
+  if (!a || Math.hypot(a[0] - p.x, a[1] - p.z) < visPlayer(p.r) + 2.2) { arrowM.visible = false; return; }
+  const d = Math.atan2(a[0] - p.x, a[1] - p.z), r = visPlayer(p.r) + 1.6 + Math.sin(time * 6) * 0.3;
+  arrowM.visible = true; arrowM.position.set(p.x + Math.sin(d) * r, 0.35, p.z + Math.cos(d) * r); arrowM.rotation.set(0, d, 0); arrowM.scale.setScalar(Math.max(1, visPlayer(p.r) * 0.6));
+}
+function pickArrow() {
+  const p = world.player, st = guideStep(), home = inHouse(0, p.x, p.z);
+  const door = toWorld(0, HOUSE.w / 2 + 1, 0);
+  const toSlot = (i) => { const [x, z] = slotPos(0, i); return home ? [x, z] : door; };
+  if (st === 'buy' && world.target?.kind !== 'belt') return [Math.sign(p.x || 1) * (MAP.beltHalfW + 1.5), p.z];
+  if (st === 'collect') { const i = p.slots.findIndex((sl) => sl && !sl.walk && sl.acc >= 1); return i >= 0 ? toSlot(i) : null; }
+  if (st === 'eat' && world.target?.kind !== 'slot') { const i = edibleSlot(); return i >= 0 ? toSlot(i) : null; }
+  if (st || save.days > 2 || save.guide >= 0) return null;
+  // de första två dagarna efter guiden: tom sockel + råd med något → pil till bandet
+  if (!world.target && p.slots.slice(0, p.open).some((sl) => !sl) && world.belt.some((it) => it.price <= p.money) && !auto && Math.abs(p.x) > MAP.beltHalfW + 4) return [Math.sign(p.x) * (MAP.beltHalfW + 1.5), p.z];
+  return null;
 }
 function updateCamera(dt) {
   const p = world.player, f = camera.aspect < 1 ? Math.min(1.45, 0.7 / camera.aspect) : 1;
-  const h = (19 + visPlayer(p.r) * 3.5) * f;
+  // 1.2: kameran går lite närmare medan man äter
+  const h = (19 + visPlayer(p.r) * 3.5) * f * ((world.target?.kind === 'slot' || world.target?.kind === 'raid') && world.eatT > 0 ? 0.82 : 1);
   camH += (h - camH) * Math.min(1, dt * 2); camX += (p.x - camX) * Math.min(1, dt * 6); camZ += (p.z - camZ) * Math.min(1, dt * 6);
   const sx = shake > 0 ? (Math.random() - 0.5) * shake : 0; shake = Math.max(0, shake - dt * 1.5);
   camera.position.set(camX + sx, camH, camZ + camH * 0.75); camera.lookAt(camX + sx, 0, camZ - 1);
@@ -521,10 +705,22 @@ function closePanel() { panelEl.hidden = true; curPanel = ''; sfx('click'); }
 let curPanel = '';
 document.querySelectorAll('[data-panel]').forEach((b) => b.addEventListener('click', () => openPanel(b.dataset.panel)));
 $('#btnStreak').addEventListener('click', () => openPanel('daily'));
-$('.moneybox').addEventListener('click', () => openPanel('shop'));
-function openPanel(name) {
+// 1.2: pengarutan är en knapp till butiken (förr gick trycket igenom till styrspaken)
+$('.moneybox').addEventListener('pointerdown', (ev) => ev.stopPropagation());
+$('.moneybox').addEventListener('click', () => openPanel('shop', 'pengar'));
+// 1.2: köp direkt från ett erbjudande (startpaketet, Dubbel inkomst, Rymdpaketet, passet)
+async function buyNow(k, src) {
+  if (!canBuy()) { toast('App Store'); return; }
+  st8('kopforsok_' + k + '_' + src);
+  const r = await iapBuy(k);
+  if (r === 'ok') { st8('kop'); st8('kop_' + k); sfx('buy'); applyKop(); reward('<i class="ic ic-gift"></i>', t('bought'), t('prod')[k][0]); if (!panelEl.hidden) openPanel(curPanel); }
+}
+let bookTab = 0;
+function openPanel(name, src) {
   if (curPanel !== name) sfx('open');
-  const keep = curPanel === name, body = $('#pbody'), title = $('#ptitle'), p = world.player, top = body.scrollTop; body.innerHTML = ''; panelEl.hidden = false; body.scrollTop = 0; curPanel = name;
+  const keep = curPanel === name;
+  if (name === 'shop' && !keep) st8('butik_oppnad_' + (src || 'knapp'));
+  const body = $('#pbody'), title = $('#ptitle'), p = world.player, top = body.scrollTop; body.innerHTML = ''; panelEl.hidden = false; body.scrollTop = 0; curPanel = name;
   input.hold = false; input.x = input.z = 0;
   guideEvent('panel:' + name);
   if (name === 'friends') { friendsPanel(body, title); if (keep) body.scrollTop = top; else { frSyncT = 8; frSync(true); } }   // öppnad nu: hämta det senaste direkt
@@ -533,7 +729,17 @@ function openPanel(name) {
     title.textContent = t('book');
     body.insertAdjacentHTML('beforeend', `<p class="hint">${t('bookHint', { n: dexCount(), total: CREATURES.length })} · ${t('collBonusNow', { p: Math.round(collBonus() * 100) })}</p>`);
     const inc = incomeOf(p);
+    // 1.2: en flik per värld (boken var 18 skärmar lång)
+    if (!keep || !bookTab) bookTab = world.world;
+    const tabs = document.createElement('div'); tabs.className = 'tabs';
     for (const w of [1, 2]) {
+      const all = COLLECTIONS.find((c) => c.id === `w${w}-all`), b = document.createElement('button');
+      b.className = 'goo small' + (w === bookTab ? '' : ' alt'); b.textContent = `${t('worldNames')[w]} ${collHave(all)}/${all.ids.length}`;
+      b.addEventListener('click', () => { if (bookTab === w) return; bookTab = w; sfx('click'); openPanel('book'); body.scrollTop = 0; });
+      tabs.appendChild(b);
+    }
+    body.appendChild(tabs);
+    for (const w of [bookTab]) {
       body.insertAdjacentHTML('beforeend', `<h4>${t('worldNames')[w]}${w === 2 && !save.visited[2] ? ` <span class="ny">${t('newTag')}</span>` : ''}</h4>`);
       const cl = document.createElement('div'); cl.className = 'colls';
       for (const c of COLLECTIONS.filter((x) => x.w === w)) {
@@ -557,16 +763,26 @@ function openPanel(name) {
   } else if (name === 'upgrades') {
     title.textContent = t('upgrades');
     const names = { slots: ['upSlots', 'upSlotsD'], luck: ['upLuck', 'upLuckD'], speed: ['upSpeed', 'upSpeedD'], mouth: ['upMouth', 'upMouthD'] };
-    for (const k of Object.keys(UPGRADES)) {
-      const lv = upLevel(k), U = UPGRADES[k], cost = upCost(k, lv), maxed = lv >= U.max;
+    // 1.2: billigast först, det som är fullt sist; det man inte har råd med är grått och säger hur mycket som fattas
+    const ord = Object.keys(UPGRADES).sort((a, b) => (upLevel(a) >= UPGRADES[a].max) - (upLevel(b) >= UPGRADES[b].max) || upCost(a, upLevel(a)) - upCost(b, upLevel(b)));
+    for (const k of ord) {
+      const lv = upLevel(k), U = UPGRADES[k], cost = upCost(k, lv), maxed = lv >= U.max, poor = !maxed && p.money < cost;
       const row = document.createElement('div'); row.className = 'row';
       row.innerHTML = `<div class="ri"><i class="ic ic-up"></i></div><div class="rt"><b>${t(names[k][0])}</b><small>${t(names[k][1])}</small><div class="lvdots">${Array.from({ length: U.max }, (_, i) => `<i class="${i < lv ? 'on' : ''}"></i>`).join('')}</div></div>`;
-      const b = document.createElement('button'); b.className = 'goo small' + (maxed ? '' : ' gold'); b.textContent = maxed ? t('max') : money(cost); b.disabled = maxed;
+      if (poor) row.querySelector('.rt').insertAdjacentHTML('beforeend', `<small class="need">${t('upNeed', { m: money(Math.ceil(cost - p.money)) })}</small>`);
+      const b = document.createElement('button'); b.className = 'goo small' + (maxed ? '' : poor ? ' poor' : ' gold'); b.textContent = maxed ? t('max') : money(cost); b.disabled = maxed;
       b.addEventListener('click', () => {
-        if (p.money < cost) { sfx('bump'); b.animate([{ transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], 200); return; }
+        if (p.money < cost) { sfx('bump'); toast(t('needMore', { m: money(Math.ceil(cost - p.money)) })); b.animate([{ transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], 200); return; }
         p.money -= cost; if (k === 'slots') { p.open++; refreshPedestals(); } else { save.up[k]++; world.up = upNow(); }
         sfx('buy'); sync(); openPanel('upgrades');
       });
+      row.appendChild(b); body.appendChild(row);
+    }
+    // 1.2: Dubbel inkomst som en kraft för pengar (köp i appen)
+    if (!save.kop.double) {
+      const row = document.createElement('div'); row.className = 'row offer';
+      row.innerHTML = `<div class="ri"><b style="font:400 30px Modak">2×</b></div><div class="rt"><b>${t('prod').double[0]}</b><small>${t('prod').double[1]} · +${money(incomeOf(p))}${t('perSec')}</small></div>`;
+      const b = document.createElement('button'); b.className = 'goo small gold'; b.textContent = priceText('double'); b.addEventListener('click', () => buyNow('double', 'kraft'));
       row.appendChild(b); body.appendChild(row);
     }
   } else if (name === 'skins') {
@@ -576,8 +792,8 @@ function openPanel(name) {
       const open = skinOpen(s), el = document.createElement('button');
       el.className = 'skin' + (save.skin === s.id ? ' sel' : '') + (open ? '' : ' locked');
       const bg = s.rainbow ? 'linear-gradient(90deg,#ff5a6a,#ffcf3a,#9be24f,#4fc3ff,#9a6bff)' : '#' + s.body.toString(16).padStart(6, '0');
-      el.innerHTML = `<div class="sb" style="background:${bg}"></div>${t('skinNames')[s.id]}<br><small>${open ? '' : s.pack ? t('prod')[s.pack][0] : s.kop ? t('skinShop') : t('skinSize', { m: s.size })}</small>${s.nytt && open ? '' : s.nytt ? ` <span class="ny">${t('newTag')}</span>` : ''}`;
-      el.addEventListener('click', () => { if (!open) { if (s.kop) openPanel('shop'); else sfx('bump'); return; } save.skin = s.id; persist(); setPlayerSkin(); sfx('click'); openPanel('skins'); });
+      el.innerHTML = `<div class="sb" style="background:${bg}"></div>${t('skinNames')[s.id]}<br><small>${open ? '' : s.prest ? t('prestT') : s.pass ? t('pass') : s.pack ? t('prod')[s.pack][0] : s.kop ? t('skinShop') : t('skinSize', { m: s.size })}</small>${s.nytt && open ? '' : s.nytt ? ` <span class="ny">${t('newTag')}</span>` : ''}`;
+      el.addEventListener('click', () => { if (!open) { if (s.prest) openPanel('worlds'); else if (s.pass) openPanel('missions'); else if (s.kop) openPanel('shop', 'slem'); else sfx('bump'); return; } save.skin = s.id; persist(); setPlayerSkin(); sfx('click'); openPanel('skins'); });
       grid.appendChild(el);
     }
     body.appendChild(grid);
@@ -588,7 +804,7 @@ function openPanel(name) {
       const open = hatOpen(h), el = document.createElement('button');
       el.className = 'skin hat' + (save.hat === h.id ? ' sel' : '') + (open ? '' : ' locked');
       el.innerHTML = `<div class="hb">${h.id === 'none' ? '—' : hatIcon(h.id)}</div>${t('hatNames')[h.id]}<br><small>${open ? '' : t('hatHow')[h.how === 'coll' ? h.coll : h.how]}</small>`;
-      el.addEventListener('click', () => { if (!open) { if (h.how === 'kop') openPanel('shop'); else if (h.how === 'coll') openPanel('book'); else if (h.how === 'moon') openPanel('worlds'); else sfx('bump'); return; } save.hat = h.id; persist(); setPlayerHat(); sfx('click'); openPanel('skins'); });
+      el.addEventListener('click', () => { if (!open) { if (h.how === 'kop') openPanel('shop', 'hatt'); else if (h.how === 'coll') openPanel('book'); else if (h.how === 'moon') openPanel('worlds'); else sfx('bump'); return; } save.hat = h.id; persist(); setPlayerHat(); sfx('click'); openPanel('skins'); });
       hg.appendChild(el);
     }
     body.appendChild(hg);
@@ -621,15 +837,84 @@ function openPanel(name) {
       }
       body.appendChild(el);
     }
-    if (!worldOpen(2)) {
+    if (!worldOpen(2) && save.r * 2 >= 2.5 && !save.kop.spacePack) {
+      // 1.2: Rymdpaketet som erbjudande när man börjar närma sig Månbasen
+      const o = document.createElement('div'); o.className = 'row offer space';
+      o.innerHTML = `<div class="ri"><i class="ic ic-rocket"></i></div><div class="rt"><b>${t('prod').spacePack[0]}</b><small>${t('prod').spacePack[1]}</small></div>`;
+      const b = document.createElement('button'); b.className = 'goo small gold'; b.textContent = priceText('spacePack'); b.addEventListener('click', () => buyNow('spacePack', 'varldar'));
+      o.appendChild(b); body.appendChild(o);
+      if (!save.st8space) { save.st8space = 1; st8('erbjudande_visat_space'); }
+    } else if (!worldOpen(2)) {
       const b = document.createElement('button'); b.className = 'goo small alt'; b.style.margin = '4px auto'; b.style.display = 'flex'; b.textContent = t('gateShop');
-      b.addEventListener('click', () => openPanel('shop')); body.appendChild(b);
+      b.addEventListener('click', () => openPanel('shop', 'varldar')); body.appendChild(b);
     }
     body.insertAdjacentHTML('beforeend', `<p class="hint">${t('worldHint')}</p>`);
+    // 1.2 Stora smällen: börja om från 1 m med mer inkomst för alltid
+    {
+      const pb = Math.round(PREST.bonus * 100), el = document.createElement('div'); el.className = 'wcard prest' + (prestReady() ? ' ready' : ' locked');
+      el.innerHTML = `<div class="boom">💥</div><div class="rt"><b>${t('prestT')}</b><small>${t('prestB', { p: pb })}</small>${save.prest ? `<small>${t('prestNow', { n: save.prest, p: pb * save.prest })}</small>` : ''}</div>`;
+      if (prestReady()) {
+        const b = document.createElement('button'); b.className = 'goo small gold'; b.textContent = t('prestBtn');
+        b.addEventListener('click', () => { ask(t('prestT'), t('prestAsk', { p: pb }), () => bigBang()); $('#rwIcon').innerHTML = '<div class="boom big">💥</div>'; $('#rwOk').textContent = t('prestBtn'); $('#rwNo').textContent = t('later'); });
+        el.appendChild(b);
+      } else {
+        const k = Math.min(1, save.r * 2 / PREST.size);
+        el.insertAdjacentHTML('beforeend', `<div class="gate"><small>${t('prestNeed', { m: PREST.size.toFixed(1) })}</small><i class="bar"><i style="width:${Math.round(k * 100)}%"></i></i></div>`);
+      }
+      body.appendChild(el);
+    }
   } else if (name === 'missions') {
     title.textContent = t('missions');
     if (save.nytt.missions) { save.nytt.missions = false; persist(); }
     const inc = incomeOf(p), rank = (m) => save.missions[m.id] ? 2 : missionDone(m) ? 0 : 1;
+    // 1.2 dagens uppdrag: tre små mål som byts vid midnatt
+    dmDay(inc);
+    body.insertAdjacentHTML('beforeend', `<h4>${t('dmTitle')}</h4>`);
+    for (const m of DM) {
+      const now = dmNow(m), need = dmNeed(m), got = !!save.dm.got[m.k], done = dmDone(m), row = document.createElement('div');
+      row.className = 'row mis dm' + (got ? ' got' : done ? ' ready' : '');
+      const lbl = t('dm')[m.k].replace('{n}', m.k === 'coll' ? money(need) : need), shown = m.k === 'coll' ? `${money(Math.min(now, need))}/${money(need)}` : `${Math.min(now, need)}/${need}`;
+      row.innerHTML = `<div class="ri"><i class="ic ic-gift"></i></div><div class="rt"><b>${lbl}</b><small>${shown} · ${t('reward')} ${money(dmValue(m, inc))}</small><i class="bar"><i style="width:${Math.round(Math.min(1, now / need) * 100)}%"></i></i></div>`;
+      if (got) row.insertAdjacentHTML('beforeend', '<em class="ok">✓</em>');
+      else if (done) {
+        const b = document.createElement('button'); b.className = 'goo small gold'; b.textContent = t('claimShort');
+        b.addEventListener('click', () => { const v = claimDm(m, incomeOf(p)); if (!v) return; p.money += v; sync(); sfx('win'); st8('dagens_' + m.k); reward('<i class="ic ic-gift"></i>', '+' + money(v), lbl); openPanel('missions'); });
+        row.appendChild(b);
+      }
+      body.appendChild(row);
+    }
+    body.insertAdjacentHTML('beforeend', `<p class="hint">${t('dmReset')}</p>`);
+    // 1.2 slempasset: ett steg per tre uppätna brainrots; gratis belöning på varje steg, dubbelt + Neonslemmet med passet
+    {
+      const n = passStep(), eaten = dexSum('eaten'), box = document.createElement('div'); box.className = 'pass';
+      box.innerHTML = `<h4>${t('pass')} <small>${n}/${PASS.steps}</small></h4><p class="hint">${t('passB')}</p>` +
+        (n < PASS.steps ? `<small class="pprog">${t('passProg', { n: eaten % PASS.per, m: PASS.per })}</small><i class="bar"><i style="width:${Math.round((eaten % PASS.per) / PASS.per * 100)}%"></i></i>` : '');
+      if (!save.kop.pass) {
+        const b = document.createElement('button'); b.className = 'goo small gold'; b.style.margin = '8px auto'; b.style.display = 'flex'; b.textContent = `${t('passBuy')} · ${priceText('pass')}`;
+        b.addEventListener('click', () => buyNow('pass', 'pass')); box.appendChild(b);
+      }
+      const grid = document.createElement('div'); grid.className = 'psteps';
+      const from = Math.max(0, Math.min(n - 1, PASS.steps - 6));
+      for (let i = 0; i < PASS.steps; i++) {
+        const open = i < n, c = document.createElement('div'); c.className = 'pstep' + (open ? ' open' : '') + (i === n ? ' next' : '');
+        c.innerHTML = `<b>${i + 1}</b>`;
+        const mk = (prem) => {
+          const got = (prem ? save.pass.gotP : save.pass.got)[i], v = passValue(i, inc) * (prem ? 2 : 1), el = document.createElement('button');
+          el.className = 'pr' + (prem ? ' prem' : '') + (got ? ' got' : open && (!prem || save.kop.pass) ? ' ready' : '');
+          el.innerHTML = got ? '✓' : prem && !save.kop.pass ? `🔒 ${money(v)}` : money(v);
+          el.addEventListener('click', () => {
+            if (prem && !save.kop.pass) return buyNow('pass', 'pass_steg');
+            const r = claimPass(i, prem, incomeOf(p)); if (!r) { sfx('bump'); return; }
+            p.money += r; sync(); sfx('coin'); st8('pass_steg_' + (i + 1) + (prem ? 'p' : '')); flyCoins(world.player.x, 1, world.player.z, 3); openPanel('missions');
+          });
+          return el;
+        };
+        c.append(mk(false), mk(true)); grid.appendChild(c);
+        if (i === from) requestAnimationFrame(() => { grid.scrollLeft = c.offsetLeft - grid.offsetLeft - 6; });
+      }
+      box.appendChild(grid); body.appendChild(box);
+    }
+    body.insertAdjacentHTML('beforeend', `<h4>${t('missions')}</h4>`);
     for (const m of [...MISSIONS].sort((a, b) => rank(a) - rank(b))) {
       const now = missionNow(m), got = !!save.missions[m.id], done = missionDone(m), row = document.createElement('div');
       row.className = 'row mis' + (got ? ' got' : done ? ' ready' : '');
@@ -647,18 +932,20 @@ function openPanel(name) {
   } else if (name === 'shop') {
     title.textContent = t('shop');
     const inc = incomeOf(p);
-    const first = (k) => PRODUCTS[k].nytt && !save.kop[k] ? 0 : 1;   // 1.1: det nya överst
+    // 1.2: startpaketet först och Dubbel inkomst sedan (det som säljer bäst i liknande spel), sedan det nya; det man redan har sist
+    const first = (k) => PRODUCTS[k].once && save.kop[k] ? 9 : k === 'starter' ? 0 : k === 'double' ? 1 : PRODUCTS[k].nytt ? 2 : 3;
     for (const k of Object.keys(PRODUCTS).sort((a, b) => first(a) - first(b))) {
       const pr = PRODUCTS[k], [nm, desc] = t('prod')[k], owned = pr.once && save.kop[k];
       const row = document.createElement('div'); row.className = 'row';
-      const icon = k === 'spacePack' ? '<i class="ic ic-rocket"></i>' : k === 'goldRush' ? '<i class="coin" style="width:40px;height:40px;filter:saturate(1.6)"></i>' : pr.hours ? '<i class="coin" style="width:36px;height:36px"></i>' : k === 'allSkins' ? '<i class="ic ic-skin"></i>' : k === 'double' ? '<b style="font:400 30px Modak">2×</b>' : k === 'luck' ? '<i class="ic ic-up"></i>' : '<i class="ic ic-gift"></i>';
-      const extra = pr.hours || k === 'starter' ? ` · <b>${money(cashFor(k, inc))}</b>` : '';
+      const icon = k === 'pass' ? '<i class="ic ic-trophy"></i>' : k === 'spacePack' ? '<i class="ic ic-rocket"></i>' : k === 'goldRush' ? '<i class="coin" style="width:40px;height:40px;filter:saturate(1.6)"></i>' : pr.hours ? '<i class="coin" style="width:36px;height:36px"></i>' : k === 'allSkins' ? '<i class="ic ic-skin"></i>' : k === 'double' ? '<b style="font:400 30px Modak">2×</b>' : k === 'luck' ? '<i class="ic ic-up"></i>' : '<i class="ic ic-gift"></i>';
+      const extra = (pr.hours || k === 'starter' ? ` · <b>${money(cashFor(k, inc))}</b>` : '') + (k === 'starter' && offerLive() ? `<br><b class="cd" data-cd="1">⏳ ${t('offerLeft', { t: hms(offerLeft()) })}</b>` : '');
+      if (k === 'starter' && !owned) row.classList.add('offer');
       row.innerHTML = `<div class="ri">${icon}</div><div class="rt"><b>${nm}${pr.nytt && !owned ? ` <span class="ny">${t('newTag')}</span>` : ''}${pr.tag ? ` <small style="background:var(--brain);color:#fff;border-radius:8px;padding:0 6px">${t('tags')[pr.tag]}</small>` : ''}</b><small>${desc}${extra}</small></div>`;
       const b = document.createElement('button'); b.className = 'goo small' + (owned ? '' : ' gold'); b.textContent = owned ? t('owned') : priceText(k); b.disabled = owned;
       b.addEventListener('click', async () => {
         if (!canBuy()) { toast('App Store'); return; }
         const r = await iapBuy(k);
-        if (r === 'ok') { st8('kop'); sfx('buy'); applyKop(); reward('<i class="ic ic-gift"></i>', t('bought'), nm); openPanel('shop'); }
+        if (r === 'ok') { st8('kop'); st8('kop_' + k); sfx('buy'); applyKop(); reward('<i class="ic ic-gift"></i>', t('bought'), nm); openPanel('shop'); }
       });
       row.appendChild(b); body.appendChild(row);
     }
@@ -733,7 +1020,7 @@ function clearLabels() { for (const el of labelPool.values()) el.remove(); label
 function applyKop() { world.player.boost = incomeBoost(); world.up = upNow(); world.gold = goldChance(); setPlayerSkin(); setPlayerHat(); }
 let rwYes = null;
 function reward(iconHtml, title, text) { $('#rwOk').textContent = t('yay'); $('#rwNo')?.remove(); rwYes = null; $('#rwIcon').innerHTML = iconHtml; $('#rwTitle').textContent = title; $('#rwText').textContent = text || ''; $('#reward').hidden = false; }
-$('#rwOk').addEventListener('click', () => { $('#reward').hidden = true; sfx('click'); const f = rwYes; rwYes = null; $('#rwNo')?.remove(); f?.(); });
+$('#rwOk').addEventListener('click', () => { if ($('#rwTitle').textContent.startsWith('+')) flyFromBox(); $('#reward').hidden = true; sfx('click'); const f = rwYes; rwYes = null; $('#rwNo')?.remove(); f?.(); });
 function ask(title, text, yes) {
   reward('<i class="ic ic-gift"></i>', title, text); rwYes = yes; $('#rwOk').textContent = t('notifYes');
   const no = document.createElement('button'); no.id = 'rwNo'; no.className = 'goo small alt'; no.textContent = t('notifNo');
@@ -909,18 +1196,32 @@ function frame(now) {
   requestAnimationFrame(frame);
   const rdt = Math.min(0.05, (now - last) / 1000); last = now;
   const [kx, kz, kh] = keyInput();
-  let inp = { x: input.x + kx, z: input.z + kz, act: input.act, hold: input.hold || kh, sell: input.sell };
-  input.act = false; input.sell = false;
+  let inp = { x: input.x + kx, z: input.z + kz, act: input.act, hold: input.hold || kh, sell: input.sell, merge: input.merge };
+  input.act = false; input.sell = false; input.merge = false;
+  if (inp.sell && world.target?.kind === 'slot') soldCopy = { t: world.target.s.t, g: world.target.s.g };
+  if (lastSold && now > lastSold.until) { lastSold = null; $('#btnUndo').hidden = true; }
+  guideCheap(rdt);
   if (auto) { if (Math.hypot(inp.x, inp.z) > 0.2 || !panelEl.hidden) auto = false; else { const a = autoInput(); if (a) { inp.x = a.x; inp.z = a.z; } } }
   if (Q.has('bot')) inp = botInput();
   for (let i = 0; i < speed; i++) { step(world, rdt, inp); handleEvents(); inp.act = false; }
+  arrowTo = pickArrow();
   draw(rdt, now / 1000); updateCamera(rdt);
   hudT -= rdt; if (hudT <= 0) { hudT = 0.1; updateHud(); }
+  updateMoney(rdt); guideTick();
   updateAction(); updateLabels(); updateGo();
-  if (toastT > 0) { toastT -= rdt; if (toastT <= 0) $('#toast').classList.remove('on'); }
+  if (toastT > 0) { toastT -= rdt; if (toastT <= 0) { $('#toast').classList.remove('on'); if (toastQ.length) setTimeout(nextToast, 150); } }
   syncT -= rdt; if (syncT <= 0) { syncT = 4; sync(); }
   friendsTick(rdt);
   renderer.render(scene, camera);
+}
+// 1.2 guiden: står spelaren vid bandet utan något den har råd med på väg, läggs en billig brainrot strax uppströms
+let cheapT = 0;
+function guideCheap(dt) {
+  cheapT -= dt; if (cheapT > 0 || guideStep() !== 'buy') return;
+  const p = world.player; if (Math.abs(p.x) > MAP.beltHalfW + 7) return;
+  cheapT = 6;
+  if (world.belt.some((it) => it.price <= p.money && it.z < p.z + 1 && it.z > p.z - 12)) return;
+  spawnNear(world, p.z - K.BELT_SPEED * 2);
 }
 // test: ?bot – en enkel bot köper, går hem, hämtar och äter (för skärmbilder)
 function botInput() {
@@ -951,11 +1252,23 @@ if (save.lastSeen > 0) {
   const away = (Date.now() - save.lastSeen) / 1000;
   if (away > 60) {
     const earned = Math.round(incomeOf(world.player) * Math.min(away, K.OFFLINE_MAX) * K.OFFLINE_SHARE);
-    if (earned >= 1) { world.player.money += earned; sync(); setTimeout(() => { sfx('win'); reward('<i class="coin" style="width:80px;height:80px"></i>', '+' + money(earned), t('away') + ' ' + t('awayT')); }, 900); }
+    if (earned >= 1) {
+      world.player.money += earned; sync();
+      setTimeout(() => {
+        sfx('win');
+        // 1.2: utan Dubbel inkomst visas vad man hade fått med den, med en knapp direkt till köpet
+        if (!save.kop.double && save.days >= 2 && !Q.has('bot')) {
+          ask('+' + money(earned), t('away') + ' ' + t('awayT') + '\n' + t('awayDouble', { m: money(earned * 2) }), () => buyNow('double', 'borta'));
+          $('#rwIcon').innerHTML = '<i class="coin" style="width:80px;height:80px"></i>'; $('#rwOk').textContent = `2× · ${priceText('double')}`; $('#rwNo').textContent = t('yay');
+          st8('erbjudande_visat_dubbel');
+        } else reward('<i class="coin" style="width:80px;height:80px"></i>', '+' + money(earned), t('away') + ' ' + t('awayT'));
+      }, 900);
+    }
   }
 }
 newsCheck(true);
 startGuide({ world: () => world, save, persist, t, sfx, st8, toast: (m) => toast(m), isNew: () => save.tut < 3 && dexCount() === 0,
+  money, holding: () => input.hold && world.eatT > 0, minUp: () => Math.min(...Object.keys(UPGRADES).filter((k) => upLevel(k) < UPGRADES[k].max).map((k) => upCost(k, upLevel(k))), 1e15),
   busy: () => !panelEl.hidden || !$('#reward').hidden || !$('#boot').classList.contains('gone'),
   gift: (v) => { world.player.money += v; sfx('coin'); toast(t('gGift')); sync(); } });
 // «Nytt i 1.1» en gång för den som spelade 1.0 (nya spelare får guiden i stället, och märkena på knapparna)

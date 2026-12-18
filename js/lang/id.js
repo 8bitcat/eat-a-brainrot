@@ -66,7 +66,9 @@ export default {
     "moon": "Debu bulan",
     "nebula": "Nebula",
     "comet": "Komet",
-    "galaxy": "Galaksi"
+    "galaxy": "Galaksi",
+    "neon": "Neon",
+    "boom": "Ledakan"
   },
   "skinSize": "Ukuran {m} m",
   "skinShop": "Toko",
@@ -75,15 +77,46 @@ export default {
   "shopNote": "Pembelian sekali bayar – tanpa langganan. Pembelian mengikuti akun Apple-mu.",
   "owned": "✓ Punyamu",
   "prod": {
-    "starter": ["Paket pemula", "Pendapatan 2 jam + slime Emas"],
-    "double": ["Pendapatan ganda", "2× uang dari setiap brainrot, selamanya"],
-    "luck": ["Hoki VIP", "Brainrot jauh lebih langka di ban berjalan"],
-    "allSkins": ["Semua slime", "Buka semua slime sekarang"],
-    "cash1": ["Camilan uang", "Pendapatan 30 menit"],
-    "cash2": ["Santapan uang", "Pendapatan 4 jam"],
-    "cash3": ["Pesta uang", "Pendapatan 12 jam"],
-    "spacePack": ["Paket angkasa", "Markas Bulan sekarang + slime Komet & Galaksi + topi roket + pendapatan 4 jam"],
-    "goldRush": ["Demam emas", "Brainrot emas dua kali lebih sering – memberi 3× uang"]
+    "starter": [
+      "Paket pemula",
+      "Pendapatan 2 jam + slime Emas"
+    ],
+    "double": [
+      "Pendapatan ganda",
+      "2× uang dari setiap brainrot, selamanya"
+    ],
+    "luck": [
+      "Hoki VIP",
+      "Brainrot jauh lebih langka di ban berjalan"
+    ],
+    "allSkins": [
+      "Semua slime",
+      "Buka semua slime sekarang"
+    ],
+    "cash1": [
+      "Camilan uang",
+      "Pendapatan 30 menit"
+    ],
+    "cash2": [
+      "Santapan uang",
+      "Pendapatan 4 jam"
+    ],
+    "cash3": [
+      "Pesta uang",
+      "Pendapatan 12 jam"
+    ],
+    "spacePack": [
+      "Paket angkasa",
+      "Markas Bulan sekarang + slime Komet & Galaksi + topi roket + pendapatan 4 jam"
+    ],
+    "goldRush": [
+      "Demam emas",
+      "Brainrot emas dua kali lebih sering – memberi 3× uang"
+    ],
+    "pass": [
+      "Pass Slime",
+      "Hadiah ganda di setiap tingkat + slime Neon"
+    ]
   },
   "tags": {
     "popular": "Populer",
@@ -269,5 +302,51 @@ export default {
   "gNext": "Lanjut",
   "gSkip": "Lewati panduan",
   "guideAgain": "Tampilkan panduan",
-  "gGift": "Hadiah dari panduan!"
+  "gGift": "Hadiah dari panduan!",
+  "tabMenu": "Menu",
+  "needMore": "Kurang {m} lagi",
+  "upNeed": "Kurang {m}",
+  "undo": "BATAL",
+  "merge": "GABUNG",
+  "mergedT": "Tergabung! Sekarang emas ✨",
+  "raidHint": "Markas saingan! TAHAN MAKAN pada brainrot yang lebih kecil untuk mencurinya",
+  "raidOk": "Kamu memakan brainrot milik {name}!",
+  "raidGuard": "{name} sedang berjaga – kembali lagi nanti",
+  "grewBig": "UKURAN BARU!",
+  "g5wait": "Ambil uang dari brainrot-mu. Kekuatan harganya {m}.",
+  "dmTitle": "Misi hari ini",
+  "dm": {
+    "eat": "Makan {n} brainrot",
+    "buy": "Beli {n} brainrot langka",
+    "coll": "Kumpulkan {n}"
+  },
+  "dmReset": "Misi baru setiap tengah malam",
+  "prestT": "Ledakan Besar",
+  "prestB": "Mulai lagi dari 1 m dan dapatkan +{p}% penghasilan selamanya. Buku, slime, topi, dan pembelianmu tetap ada.",
+  "prestBtn": "LEDAKAN!",
+  "prestNeed": "Siap di {m} m",
+  "prestAsk": "Uang, ukuran, markas, dan kekuatanmu mulai dari awal. Penghasilan +{p}% selamanya.",
+  "prestDone": "Awal baru! Penghasilan +{p}% selamanya.",
+  "prestGoal": "💥 Ledakan Besar siap – ketuk Dunia",
+  "prestNow": "Ledakan Besar: {n} · +{p}% penghasilan",
+  "rushGold": "✨ Hujan emas",
+  "rushBig": "🎢 Sabuk raksasa",
+  "rushGoldT": "HUJAN EMAS! 4× brainrot emas",
+  "rushBigT": "SABUK RAKSASA! Brainrot dua kali lipat",
+  "petT": "Kamu dapat Pengumpul!",
+  "petB": "Teman kecilmu mengambil uang dari semua alasmu.",
+  "offerT": "Penawaran paket pemula",
+  "offerB": "Uang dua kali lipat di paket pemula selama 48 jam: {m} + slime emas.",
+  "offerBtn": "Ambil",
+  "offerLeft": "Uang dua kali lipat berakhir dalam {t}",
+  "awayDouble": "Dengan Penghasilan ganda kamu akan dapat {m}!",
+  "pass": "Pass Slime",
+  "passB": "Setiap 3 brainrot yang kamu makan adalah satu tingkat. Hadiah gratis di setiap tingkat – pass menggandakannya dan memberi slime Neon.",
+  "passProg": "Tingkat berikutnya: {n}/{m} dimakan",
+  "passBuy": "Ambil pass",
+  "raidComing": "{name} menyelinap ke markasmu!",
+  "raidScared": "Kamu mengusir {name}!",
+  "raidedYou": "{name} memakan {c} milikmu!",
+  "nDm": "📋 Misi harian baru menunggu – 3 hadiah cepat!",
+  "nRush": "🎢 Sabuk raksasa sekarang – brainrot dua kali lipat selama 2 menit!"
 };

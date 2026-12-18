@@ -1,26 +1,57 @@
 {
-  "iap": {
-    "starter": ["Paket Pemula", "Pendapatan 2 jam + slime Emas"],
-    "double": ["Pendapatan Ganda", "2× uang dari setiap brainrot, selamanya"],
-    "luck": ["Hoki VIP", "Brainrot jauh lebih langka di ban"],
-    "allSkins": ["Semua Slime", "Buka semua slime sekarang"],
-    "cash1": ["Camilan Uang", "Pendapatan 30 menit langsung"],
-    "cash2": ["Santapan Uang", "Pendapatan 4 jam langsung"],
-    "cash3": ["Pesta Uang", "Pendapatan 12 jam langsung"],
-    "spacePack": ["Paket Angkasa", "Markas Bulan, 2 slime, topi, 4 jam uang"],
-    "goldRush": ["Demam Emas", "Brainrot emas dua kali lebih sering"]
-  },
-  "push": {
-    "van": "{n} menambahkanmu sebagai teman 🧠",
-    "inne": "{n} sedang main Eat a Brainrot – ayo tukar brainrot! 🔁",
-    "bud": "{n} mau menukar {a} miliknya dengan {b} milikmu 🔁",
-    "present": "{n} memberimu {a}! 🎁",
-    "ja": "{n} setuju! {b} sedang menuju markasmu 🎉",
-    "nej": "{n} menolak – {a} kembali ke markasmu"
-  },
-  "event": {
-    "name": "Peluncuran Markas Bulan",
-    "short": "Dunia baru dengan 26 brainrot luar angkasa",
-    "long": "Terbangkan slime-mu ke Markas Bulan! Hadiah angkasa setiap hari, misi harian, dan brainrot emas 2× lebih sering."
-  }
+ "iap": {
+  "starter": [
+   "Paket Pemula",
+   "Pendapatan 2 jam + slime Emas"
+  ],
+  "double": [
+   "Pendapatan Ganda",
+   "2× uang dari setiap brainrot, selamanya"
+  ],
+  "luck": [
+   "Hoki VIP",
+   "Brainrot jauh lebih langka di ban"
+  ],
+  "allSkins": [
+   "Semua Slime",
+   "Buka semua slime sekarang"
+  ],
+  "cash1": [
+   "Camilan Uang",
+   "Pendapatan 30 menit langsung"
+  ],
+  "cash2": [
+   "Santapan Uang",
+   "Pendapatan 4 jam langsung"
+  ],
+  "cash3": [
+   "Pesta Uang",
+   "Pendapatan 12 jam langsung"
+  ],
+  "spacePack": [
+   "Paket Angkasa",
+   "Markas Bulan, 2 slime, topi, 4 jam uang"
+  ],
+  "goldRush": [
+   "Demam Emas",
+   "Brainrot emas dua kali lebih sering"
+  ],
+  "pass": [
+   "Pass Slime",
+   "Hadiah ganda + slime Neon"
+  ]
+ },
+ "push": {
+  "van": "{n} menambahkanmu sebagai teman 🧠",
+  "inne": "{n} sedang main Eat a Brainrot – ayo tukar brainrot! 🔁",
+  "bud": "{n} mau menukar {a} miliknya dengan {b} milikmu 🔁",
+  "present": "{n} memberimu {a}! 🎁",
+  "ja": "{n} setuju! {b} sedang menuju markasmu 🎉",
+  "nej": "{n} menolak – {a} kembali ke markasmu"
+ },
+ "event": {
+  "name": "Peluncuran Markas Bulan",
+  "short": "Dunia baru dengan 26 brainrot luar angkasa",
+  "long": "Terbangkan slime-mu ke Markas Bulan! Hadiah angkasa setiap hari, misi harian, dan brainrot emas 2× lebih sering."
+ }
 }

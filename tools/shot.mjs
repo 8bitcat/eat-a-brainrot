@@ -20,7 +20,7 @@ if (rich) await p.addInitScript(() => {
   }));
 });
 const q = what === 'bot' ? '?bot=1&fast=1&seed=7' : '?seed=7';
-await p.goto(`http://localhost:8971/index.html${q}&shot=1${process.env.Q || ''}`);
+await p.goto(`http://localhost:${process.env.PORT || 8971}/index.html${q}&shot=1${process.env.Q || ''}`);
 await p.waitForTimeout(1800);
 if (what === 'bot') {
   await p.waitForTimeout(+(process.env.SEK || 20) * 1000);

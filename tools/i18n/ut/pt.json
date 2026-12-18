@@ -1,26 +1,57 @@
 {
-  "iap": {
-    "starter": ["Pacote inicial", "2 horas de renda + o slime Dourado"],
-    "double": ["Renda dobrada", "2× dinheiro de cada brainrot, para sempre"],
-    "luck": ["Sorte VIP", "Brainrots muito mais raros na esteira"],
-    "allSkins": ["Todos os slimes", "Desbloqueie todos os slimes agora"],
-    "cash1": ["Lanchinho de grana", "30 minutos de renda na hora"],
-    "cash2": ["Refeição de grana", "4 horas de renda na hora"],
-    "cash3": ["Banquete de grana", "12 horas de renda na hora"],
-    "spacePack": ["Pacote espacial", "Base Lunar já, 2 slimes, chapéu, 4 h de renda"],
-    "goldRush": ["Corrida do ouro", "Brainrots dourados com o dobro de frequência"]
-  },
-  "push": {
-    "van": "{n} adicionou você como amigo 🧠",
-    "inne": "{n} está jogando Eat a Brainrot agora – vem trocar brainrots! 🔁",
-    "bud": "{n} quer trocar {a} pelo seu {b} 🔁",
-    "present": "{n} te deu {a} de presente! 🎁",
-    "ja": "{n} disse sim! {b} está a caminho da sua base 🎉",
-    "nej": "{n} disse não – {a} está voltando para sua base"
-  },
-  "event": {
-    "name": "Lançamento da Base Lunar",
-    "short": "Um mundo novo com 26 brainrots espaciais",
-    "long": "Voe com seu slime para a Base Lunar! Um presente espacial por dia, uma missão diária e o dobro de brainrots dourados."
-  }
+ "iap": {
+  "starter": [
+   "Pacote inicial",
+   "2 horas de renda + o slime Dourado"
+  ],
+  "double": [
+   "Renda dobrada",
+   "2× dinheiro de cada brainrot, para sempre"
+  ],
+  "luck": [
+   "Sorte VIP",
+   "Brainrots muito mais raros na esteira"
+  ],
+  "allSkins": [
+   "Todos os slimes",
+   "Desbloqueie todos os slimes agora"
+  ],
+  "cash1": [
+   "Lanchinho de grana",
+   "30 minutos de renda na hora"
+  ],
+  "cash2": [
+   "Refeição de grana",
+   "4 horas de renda na hora"
+  ],
+  "cash3": [
+   "Banquete de grana",
+   "12 horas de renda na hora"
+  ],
+  "spacePack": [
+   "Pacote espacial",
+   "Base Lunar já, 2 slimes, chapéu, 4 h de renda"
+  ],
+  "goldRush": [
+   "Corrida do ouro",
+   "Brainrots dourados com o dobro de frequência"
+  ],
+  "pass": [
+   "Passe Gosma",
+   "Prêmios em dobro + gosma Neon"
+  ]
+ },
+ "push": {
+  "van": "{n} adicionou você como amigo 🧠",
+  "inne": "{n} está jogando Eat a Brainrot agora – vem trocar brainrots! 🔁",
+  "bud": "{n} quer trocar {a} pelo seu {b} 🔁",
+  "present": "{n} te deu {a} de presente! 🎁",
+  "ja": "{n} disse sim! {b} está a caminho da sua base 🎉",
+  "nej": "{n} disse não – {a} está voltando para sua base"
+ },
+ "event": {
+  "name": "Lançamento da Base Lunar",
+  "short": "Um mundo novo com 26 brainrots espaciais",
+  "long": "Voe com seu slime para a Base Lunar! Um presente espacial por dia, uma missão diária e o dobro de brainrots dourados."
+ }
 }

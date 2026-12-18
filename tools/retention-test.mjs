@@ -22,7 +22,7 @@ try {
     window.__betygAnrop = 0; window.__betygTest = { requestReview: () => { window.__betygAnrop++; return Promise.resolve(); } };
     window.__flerTest = (u) => { window.__flerLank = u; };
   });
-  await p.goto('http://localhost:8971/index.html?stats8=1&seed=3&shot=1');
+  await p.goto(`http://localhost:${process.env.PORT || 8971}/index.html?stats8=1&seed=3&shot=1`);
   await p.waitForTimeout(2600);
   const k0 = kroppar[0] || {};
   ok(kroppar.length === 1, `startpingen fångad: ${JSON.stringify(k0)}`);

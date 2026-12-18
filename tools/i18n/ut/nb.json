@@ -1,26 +1,57 @@
 {
-  "iap": {
-    "starter": ["Startpakke", "2 timers inntekt + Gullslimet"],
-    "double": ["Dobbel inntekt", "2× penger fra hver brainrot, for alltid"],
-    "luck": ["VIP-flaks", "Mye sjeldnere brainrots på båndet"],
-    "allSkins": ["Alle slimer", "Lås opp alle slimer nå"],
-    "cash1": ["Pengesnacks", "30 minutters inntekt med en gang"],
-    "cash2": ["Pengemiddag", "4 timers inntekt med en gang"],
-    "cash3": ["Pengefest", "12 timers inntekt med en gang"],
-    "spacePack": ["Rompakken", "Månebasen nå, 2 slimer, lue, 4 t inntekt"],
-    "goldRush": ["Gullfeber", "Gylne brainrots dobbelt så ofte"]
-  },
-  "push": {
-    "van": "{n} la deg til som venn 🧠",
-    "inne": "{n} spiller Eat a Brainrot akkurat nå – kom og bytt brainrots! 🔁",
-    "bud": "{n} vil bytte {a} mot din {b} 🔁",
-    "present": "{n} ga deg {a}! 🎁",
-    "ja": "{n} sa ja! {b} er på vei til basen din 🎉",
-    "nej": "{n} sa nei – {a} går tilbake til basen din"
-  },
-  "event": {
-    "name": "Månebasen letter",
-    "short": "En ny verden med 26 rom-brainrots",
-    "long": "Fly slimet ditt til Månebasen! En romgave hver dag, dagens oppdrag og gylne brainrots dobbelt så ofte."
-  }
+ "iap": {
+  "starter": [
+   "Startpakke",
+   "2 timers inntekt + Gullslimet"
+  ],
+  "double": [
+   "Dobbel inntekt",
+   "2× penger fra hver brainrot, for alltid"
+  ],
+  "luck": [
+   "VIP-flaks",
+   "Mye sjeldnere brainrots på båndet"
+  ],
+  "allSkins": [
+   "Alle slimer",
+   "Lås opp alle slimer nå"
+  ],
+  "cash1": [
+   "Pengesnacks",
+   "30 minutters inntekt med en gang"
+  ],
+  "cash2": [
+   "Pengemiddag",
+   "4 timers inntekt med en gang"
+  ],
+  "cash3": [
+   "Pengefest",
+   "12 timers inntekt med en gang"
+  ],
+  "spacePack": [
+   "Rompakken",
+   "Månebasen nå, 2 slimer, lue, 4 t inntekt"
+  ],
+  "goldRush": [
+   "Gullfeber",
+   "Gylne brainrots dobbelt så ofte"
+  ],
+  "pass": [
+   "Slimpasset",
+   "Doble belønninger + Neon-slimet"
+  ]
+ },
+ "push": {
+  "van": "{n} la deg til som venn 🧠",
+  "inne": "{n} spiller Eat a Brainrot akkurat nå – kom og bytt brainrots! 🔁",
+  "bud": "{n} vil bytte {a} mot din {b} 🔁",
+  "present": "{n} ga deg {a}! 🎁",
+  "ja": "{n} sa ja! {b} er på vei til basen din 🎉",
+  "nej": "{n} sa nei – {a} går tilbake til basen din"
+ },
+ "event": {
+  "name": "Månebasen letter",
+  "short": "En ny verden med 26 rom-brainrots",
+  "long": "Fly slimet ditt til Månebasen! En romgave hver dag, dagens oppdrag og gylne brainrots dobbelt så ofte."
+ }
 }

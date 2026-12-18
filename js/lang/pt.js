@@ -65,7 +65,9 @@ export default {
     "moon": "Poeira lunar",
     "nebula": "Nebulosa",
     "comet": "Cometa",
-    "galaxy": "Galáxia"
+    "galaxy": "Galáxia",
+    "neon": "Neon",
+    "boom": "Big Bang"
   },
   "skinSize": "Tamanho {m} m",
   "skinShop": "Loja",
@@ -74,15 +76,46 @@ export default {
   "shopNote": "Compras únicas – sem assinaturas. As compras ficam na sua conta Apple.",
   "owned": "✓ Seu",
   "prod": {
-    "starter": ["Pacote inicial", "2 horas de renda + o slime Dourado"],
-    "double": ["Renda dobrada", "2× dinheiro de cada brainrot, para sempre"],
-    "luck": ["Sorte VIP", "Brainrots muito mais raros na esteira"],
-    "allSkins": ["Todos os slimes", "Desbloqueie todos os slimes agora"],
-    "cash1": ["Lanchinho de grana", "30 minutos de renda"],
-    "cash2": ["Refeição de grana", "4 horas de renda"],
-    "cash3": ["Banquete de grana", "12 horas de renda"],
-    "spacePack": ["Pacote espacial", "Base Lunar agora + slimes Cometa e Galáxia + chapéu Foguete + 4 horas de renda"],
-    "goldRush": ["Corrida do ouro", "Brainrots dourados com o dobro de frequência – dão 3× dinheiro"]
+    "starter": [
+      "Pacote inicial",
+      "2 horas de renda + o slime Dourado"
+    ],
+    "double": [
+      "Renda dobrada",
+      "2× dinheiro de cada brainrot, para sempre"
+    ],
+    "luck": [
+      "Sorte VIP",
+      "Brainrots muito mais raros na esteira"
+    ],
+    "allSkins": [
+      "Todos os slimes",
+      "Desbloqueie todos os slimes agora"
+    ],
+    "cash1": [
+      "Lanchinho de grana",
+      "30 minutos de renda"
+    ],
+    "cash2": [
+      "Refeição de grana",
+      "4 horas de renda"
+    ],
+    "cash3": [
+      "Banquete de grana",
+      "12 horas de renda"
+    ],
+    "spacePack": [
+      "Pacote espacial",
+      "Base Lunar agora + slimes Cometa e Galáxia + chapéu Foguete + 4 horas de renda"
+    ],
+    "goldRush": [
+      "Corrida do ouro",
+      "Brainrots dourados com o dobro de frequência – dão 3× dinheiro"
+    ],
+    "pass": [
+      "Passe Gosma",
+      "Prêmios em dobro em cada nível + a gosma Neon"
+    ]
   },
   "tags": {
     "popular": "Popular",
@@ -268,5 +301,51 @@ export default {
   "gNext": "Próximo",
   "gSkip": "Pular guia",
   "guideAgain": "Ver o guia",
-  "gGift": "O guia te dá um presente!"
+  "gGift": "O guia te dá um presente!",
+  "tabMenu": "Menu",
+  "needMore": "Faltam {m}",
+  "upNeed": "Faltam {m}",
+  "undo": "DESFAZER",
+  "merge": "JUNTAR",
+  "mergedT": "Juntados! Agora é dourado ✨",
+  "raidHint": "Uma base rival! SEGURE COMER num brainrot menor para roubá-lo",
+  "raidOk": "Você comeu um brainrot de {name}!",
+  "raidGuard": "{name} está de guarda – volte logo",
+  "grewBig": "NOVO TAMANHO!",
+  "g5wait": "Pegue o dinheiro dos seus brainrots. O poder custa {m}.",
+  "dmTitle": "Missões de hoje",
+  "dm": {
+    "eat": "Coma {n} brainrots",
+    "buy": "Compre {n} brainrots raros",
+    "coll": "Pegue {n}"
+  },
+  "dmReset": "Missões novas toda meia-noite",
+  "prestT": "Big Bang",
+  "prestB": "Recomece com 1 m e ganhe +{p}% de renda para sempre. Você mantém o livro, as gosmas, os chapéus e as compras.",
+  "prestBtn": "BIG BANG!",
+  "prestNeed": "Pronto com {m} m",
+  "prestAsk": "Seu dinheiro, tamanho, base e poderes recomeçam. Renda +{p}% para sempre.",
+  "prestDone": "Recomeço! Renda +{p}% para sempre.",
+  "prestGoal": "💥 O Big Bang está pronto – toque em Mundos",
+  "prestNow": "Big Bangs: {n} · +{p}% de renda",
+  "rushGold": "✨ Chuva de ouro",
+  "rushBig": "🎢 Megaesteira",
+  "rushGoldT": "CHUVA DE OURO! 4× brainrots dourados",
+  "rushBigT": "MEGAESTEIRA! O dobro de brainrots",
+  "petT": "Você ganhou um Coletor!",
+  "petB": "Seu amiguinho pega o dinheiro de todos os seus pedestais.",
+  "offerT": "Oferta do pacote inicial",
+  "offerB": "Dinheiro em dobro no pacote inicial por 48 horas: {m} + a gosma dourada.",
+  "offerBtn": "Quero",
+  "offerLeft": "O dinheiro em dobro acaba em {t}",
+  "awayDouble": "Com Renda dupla você teria ganhado {m}!",
+  "pass": "Passe Gosma",
+  "passB": "A cada 3 brainrots que você come, sobe um nível. Prêmio grátis em cada nível – o passe dobra e dá a gosma Neon.",
+  "passProg": "Próximo nível: {n}/{m} comidos",
+  "passBuy": "Pegar o passe",
+  "raidComing": "{name} está entrando escondido na sua base!",
+  "raidScared": "Você espantou {name}!",
+  "raidedYou": "{name} comeu seu {c}!",
+  "nDm": "📋 Novas missões diárias esperando – 3 prêmios rápidos!",
+  "nRush": "🎢 Megaesteira agora – o dobro de brainrots por 2 minutos!"
 };
