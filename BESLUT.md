@@ -2,6 +2,15 @@
 
 Rekommenderade val som tagits utan att fråga Carl (rules/appstore.md, autonom-korning.md). Nyast överst.
 
+## 2026-12-18 – Apprapporten (tornet, Carl 17 dec: «gör den för de appar som inte fått den … och genomför allt»)
+
+- 08:55 · **Rapporten klar:** https://kingensdator.taildec823.ts.net/rapport/eat-a-brainrot/ (källa
+  `D:\GamesProjects\kontrolltorn\app\rapporter\eat-a-brainrot\`, skripten i `verktyg\`). Fem flikar, 31 förslag.
+  Störst: pengarna öppnar inte Butik (HUD:en släpper igenom tryck), meddelandena klipps på 390 punkter, första ätningen
+  sker under guidens nedtoning, inga pilar mot bandet och basen. App Store: 266 visningar, 3,4 % öppnar sidan,
+  2 nedladdningar, D1 6,7 %, 0 köp. 1.1 är READY_FOR_SALE. Alla förslag följer med 1.2 (bygge 9), eftersom spelet
+  saknar självuppdatering. Ingen kod ändrad under granskningen.
+
 ## 2026-12-16 – Ljudval från ljudsidan (Carl 10:54: «Skicka till fixning»)
 
 - Carls val: **game.m4a → GÖR NY LÅT**, de 11 effekterna «Bra» och orörda. Inga miljöslingor är beställda för spelet, och
