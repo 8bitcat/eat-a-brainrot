@@ -1,52 +1,37 @@
-# HANDOVER – Eat a Brainrot (uppdaterad 2026-12-21)
-
-## Läge nu (21 dec)
-- **1.2 bygge 10 är READY_FOR_SALE.**
-- **PPO-testet «Månbasen först» väntar hos Apple:** experiment `92c3595b`, reviewSubmission `fec9f1b4`, WAITING_FOR_REVIEW.
-  Varianten är 1.2:s bilder med Månbasen först (bbdd5e8), 15 språk, 50 % trafik.
-- **Nästa steg när tornet väcker (testet godkänt):** `node app/tools/asc-ppo.mjs starta 1.2`, sedan `lage` för att se
-  att det står som startat. Släpp ingen ny version medan testet går. Utvärdera tidigast 4 jan (helst 4–6 veckor) i ASC.
-- Testet avvisat: läs svaret, rätta bilderna i `app/store/ppo-manen/`, kör `bilder manen --om` och `skicka 1.2` igen.
-
----
-## Tidigare (18 dec)
+# HANDOVER – Eat a Brainrot: Idle Tycoon (avslutad 2026-12-21)
 
 ## Läge nu
-- **1.2 bygge 10 ligger hos Apple:** reviewSubmission `b4571f31-efe6-4345-804e-53acd5c4b9f1`, WAITING_FOR_REVIEW,
-  AFTER_APPROVAL (går ut själv när den är godkänd). I inskicket: versionen, nya köpet Slempasset
-  (`io.eightbitcat.eatabrainrot.pass`, $4.99, NON_CONSUMABLE) och Game Center-prestationen Book Worm (`ach.book60`).
-- 1.1 (bygge 7) är READY_FOR_SALE. TestFlight: bygge 10 IN_BETA_TESTING, Carl INSTALLED ✓.
-- Inga bakgrundsjobb, vakter eller köjobb körs. Arbetskopian är committad.
+- **1.2 (bygge 10) är READY_FOR_SALE** i App Store. 1.1 är ersatt.
+- **PPO-testet «Månbasen först» ligger hos Apple:** experiment `92c3595b-484e-4a95-9005-8812a50317f8`, variant
+  `13e5ee2c-4534-4e7a-94ea-2c9e5f87a289`, reviewSubmission `fec9f1b4-ab3e-4044-8513-055fb269047e`, WAITING_FOR_REVIEW.
+  50 % av trafiken, 15 språk, iPhone 6 + iPad 6 bilder per språk (alla COMPLETE).
+- Inga bakgrundsjobb, vakter, loopar eller köjobb körs. Arbetskopian är committad.
 
 ## Klart
-- Apprapporten (5 flikar, 31 förslag): https://kingensdator.taildec823.ts.net/rapport/eat-a-brainrot/
-- Alla 30 förslag som Carl valde är byggda (framsteg 30/30, p7 belöningsvideo hoppad eftersom en annonstjänst vore ny).
-- Namn enligt NAMNVAL: «Eat a Brainrot: Idle Tycoon» på 15 språk. Undertiteln «Grow a slime, collect memes» är översatt.
-  Bundle-id och SKU är orörda.
-- Nya skärmbilder (en/sv, iPhone + iPad, ätbilden först), uppladdade till 1.2. Granskningsnoterna nämner Slempasset och
-  starterbjudandet.
-- Rättat före bygge 10: meddelandet (#toast) hoppade åt höger när det gungade in (cc50f2c).
-- Kina otillgänglig ✓, likhetskoll högst 5 % ✓, ljudet är ambient (rekommenderat val).
+- 21 dec: varianten byggdes om från 1.2:s skärmbilder (Månbasen först, sedan ät, band, bas, samla, byt) i bbdd5e8,
+  eftersom mappen var från 1.1. Laddades upp med `bilder manen --om` (originalets filnamn är desamma) och skickades in
+  med `skicka 1.2`.
+- 18 dec: 1.2 med alla 30 förslag ur apprapporten, Slempasset ($4.99), Game Center-prestationen Book Worm, nytt namn
+  enligt NAMNVAL, nya skärmbilder. Se BESLUT.md.
 
 ## Väntar på
-- **Apple:** granskningen av 1.2 (b4571f31).
+- **Apple:** granskningen av PPO-testet (fec9f1b4).
 
 ## Nästa steg när tornet väcker
-1. **1.2 godkänd / READY_FOR_SALE:** starta PPO-testet «Månbasen först»:
-   `node app/tools/asc-ppo.mjs skapa`, `bilder`, `skicka 1.2`, och efter godkännandet `starta 1.2`. Bilderna finns i
-   `app/store/ppo-manen/`. Kontrollera att verktyget tar versionen som argument, eftersom det skrevs för 1.1.
-2. **1.2 avvisad:** läs Apples svar (Resolution Center via ASC API), rätta, bygg via byggkön (`jobb.mjs ny --ko bygg` +
-   `MSYS_NO_PATHCONV=1 node jobb.mjs kor <jobb> -- wsl.exe -d Ubuntu -- bash /mnt/c/GamesProjects/eat-a-brainrot/ios-linux/bygg.sh brainrot 1.2`,
-   sedan `git checkout -- app/ios`) och skicka igen med `asc-app.mjs bygge` + `skicka`.
+1. **Testet godkänt:** `node app/tools/asc-ppo.mjs starta 1.2`, sedan `node app/tools/asc-ppo.mjs lage` och kolla att
+   testet står som startat (startdatum satt). Skicka ett klart.mjs-meddelande till Carl.
+2. **Testet avvisat:** läs Apples svar, rätta bilderna i `app/store/ppo-manen/<en|sv>/`, kör
+   `node app/tools/asc-ppo.mjs bilder manen --om` och `node app/tools/asc-ppo.mjs skicka 1.2` igen.
+3. **Medan testet går: släpp ingen ny version**, eftersom det avbryter testet. Utvärdera tidigast 4 jan 2027 (helst efter
+   4–6 veckor) i App Store Connect → Product Page Optimization. Byt bara vid «performing better» med ~90 % sannolikhet:
+   «Apply treatment» i ASC, eller kopiera bilderna till nästa version med `asc-app.mjs bilder --om --mapp ppo-manen`.
 
 ## Öppna frågor
-- Inga till Carl. Topplistan `lb.book` har bara 4 språk (LIVE, stoppar inget), och de övriga 11 kan läggas till vid tillfälle.
-- `tools/retention-test.mjs` var rött redan före 1.2 (kampanjkoden och applistan hämtas från nätet). Det har inte
-  åtgärdats.
+- Inga till Carl.
+- Topplistan `lb.book` har bara 4 språk (LIVE, stoppar inget). De övriga 11 kan läggas till vid tillfälle.
+- `tools/retention-test.mjs` var rött redan före 1.2 (hämtar kampanjkod och applista från nätet). Det har inte åtgärdats.
 
 ## Bevis
-- BESLUT.md (avsnittet 2026-12-18): alla val, avvikelser, tider och id:n.
-- Commits: d593e81 (30 förslag), 16b555e (Slempasset i asc-iap), 179188b (namn/texter), cc50f2c (toast + bilder),
-  122ce4b / 33d57d2 (beslut).
-- Prov: `tools/prov-12.mjs`, `tools/guide-test.mjs`, `tools/trade-test.mjs` (PORT=18971), `tools/ljud-status0-test.mjs`.
-- Bygget: byggkön job-000237 (bygg:176), 1.2 (10) VALID 2026-12-18 08:23.
+- BESLUT.md, avsnitten 2026-12-21 (PPO) och 2026-12-18 (1.2).
+- Commits: bbdd5e8 (variantbilderna från 1.2), 91a6d34 (PPO inskickat), d593e81 / 179188b / cc50f2c (1.2).
+- `node app/tools/asc-ppo.mjs lage` visar experimentet, varianten och bildantalen per språk.
