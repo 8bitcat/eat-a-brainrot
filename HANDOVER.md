@@ -1,4 +1,15 @@
-# HANDOVER – Eat a Brainrot (avslutad 2026-12-18 ~09:45)
+# HANDOVER – Eat a Brainrot (uppdaterad 2026-12-21)
+
+## Läge nu (21 dec)
+- **1.2 bygge 10 är READY_FOR_SALE.**
+- **PPO-testet «Månbasen först» väntar hos Apple:** experiment `92c3595b`, reviewSubmission `fec9f1b4`, WAITING_FOR_REVIEW.
+  Varianten är 1.2:s bilder med Månbasen först (bbdd5e8), 15 språk, 50 % trafik.
+- **Nästa steg när tornet väcker (testet godkänt):** `node app/tools/asc-ppo.mjs starta 1.2`, sedan `lage` för att se
+  att det står som startat. Släpp ingen ny version medan testet går. Utvärdera tidigast 4 jan (helst 4–6 veckor) i ASC.
+- Testet avvisat: läs svaret, rätta bilderna i `app/store/ppo-manen/`, kör `bilder manen --om` och `skicka 1.2` igen.
+
+---
+## Tidigare (18 dec)
 
 ## Läge nu
 - **1.2 bygge 10 ligger hos Apple:** reviewSubmission `b4571f31-efe6-4345-804e-53acd5c4b9f1`, WAITING_FOR_REVIEW,

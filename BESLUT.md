@@ -2,6 +2,16 @@
 
 Rekommenderade val som tagits utan att fråga Carl (rules/appstore.md, autonom-korning.md). Nyast överst.
 
+## 2026-12-21 – 1.2 ute, PPO-testet «Månbasen först» inskickat
+- 1.2 (bygge 10) är READY_FOR_SALE. Ingen ny version skickas in, eftersom en ny version skulle avbryta testet.
+- **Varianten byggdes om från 1.2:s bilder (rekommenderat val):** ppo-manen var från 1.1, men originalet i butiken är nu
+  1.2:s bilder med ätbilden först. Varianten = samma 1.2-bilder med Månbasen (bild 6) först, sedan ät, band, bas, samla, byt
+  (bbdd5e8). Uppladdad med `--om`, eftersom originalets filnamn är desamma.
+- Experiment `92c3595b-484e-4a95-9005-8812a50317f8`, variant `13e5ee2c`, 15 språk × (iPhone 6 + iPad 6) COMPLETE, 50 % trafik.
+- Inskickat till App Review: reviewSubmission `fec9f1b4-ab3e-4044-8513-055fb269047e`, WAITING_FOR_REVIEW.
+- Nästa steg: efter godkännandet `node app/tools/asc-ppo.mjs starta 1.2`. Utvärdera tidigast 4 jan, helst efter 4–6 veckor.
+  Släpp ingen ny version under tiden.
+
 ## 2026-12-18 – Apprapporten (tornet, Carl 17 dec: «gör den för de appar som inte fått den … och genomför allt»)
 
 - 08:55 · **Rapporten klar:** https://kingensdator.taildec823.ts.net/rapport/eat-a-brainrot/ (källa
