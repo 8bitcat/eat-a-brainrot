@@ -3,6 +3,7 @@ import InAppReviewPlugin
 import AppPlugin
 import LocalNotificationsPlugin
 import PushNotificationsPlugin
+import CapacitorUpdaterPlugin
 import NativePurchasesPlugin
 
 // xtool länkar med lld och -dead_strip, som tar bort pluginklasserna: Capacitor hittar dem bara via namn
@@ -14,6 +15,7 @@ enum XtoolPluginer {
         AppPlugin.self,
         LocalNotificationsPlugin.self,
         PushNotificationsPlugin.self,
+        CapacitorUpdaterPlugin.self,   // självuppdateringen (js/appupdate.js)
         NativePurchasesPlugin.self,
         GameCenterPlugin.self,   // eget, i appens modul (mall/GameCenterPlugin.swift)
     ]

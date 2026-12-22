@@ -40,7 +40,7 @@ tr -d '\r' < "$IOS/SceneDelegate.swift" > "$UT/Sources/$APPNAMN/SceneDelegate.sw
 
 mkdir -p "$UT/plugins"
 for p in @capacitor-community/in-app-review @capacitor/app @capacitor/local-notifications @capacitor/push-notifications \
-         @capgo/native-purchases; do
+         @capgo/capacitor-updater @capgo/native-purchases; do
   n=${p#*/}
   rsync -a --exclude android --exclude node_modules "$APP/node_modules/$p/" "$UT/plugins/$n/"
   # npm-paketen saknar ibland testmappar som deras Package.swift pekar på (capgo-updater) – SwiftPM vägrar då
@@ -62,4 +62,9 @@ if 'GameCenterPlugin' not in l: l.append('GameCenterPlugin')
 json.dump(c, open(p, 'w'), indent='\t')
 PY2
 grep -q '"GameCenterPlugin"' "$UT/res/capacitor.config.json" || { echo "GameCenterPlugin kom inte med i packageClassList"; exit 1; }
+# självuppdateringen: paketet i bygget heter som appen (1.5 → 1.5.0), så att appen aldrig hämtar ett äldre paket
+PNR=$VERSION; case "$PNR" in *.*.*) ;; *) PNR=$PNR.0 ;; esac
+sed -i -E "s/PAKET = '[^']*'/PAKET = '$PNR'/" "$UT/res/public/js/paketversion.js"
+grep -q "PAKET = '$PNR'" "$UT/res/public/js/paketversion.js" || { echo "kunde inte sätta PAKET i js/paketversion.js"; exit 1; }
+grep -q '"CapacitorUpdaterPlugin"' "$UT/res/capacitor.config.json" || { echo "CapacitorUpdaterPlugin saknas i packageClassList – kör npx cap sync ios"; exit 1; }
 echo "klart: $UT ($NAMN, $BUNDLE, version $VERSION, bygge $BUILD)"

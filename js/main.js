@@ -18,6 +18,7 @@ import { betygOgonblick, BETYG_LANK } from './betyg.js';
 import { flerSpel, butikLank } from '../flerspel/data.js';
 import { startGC, showGC, gcTick } from './gamecenter.js';
 import { startGuide, guideTick, guideEvent, guideRestart, guideActive, guideStep } from './guide.js';
+import { startaAppuppdatering } from './appupdate.js';
 // 📊 anonym statistik till stats.8bitcat.io (js/stats8.js, laddas i index.html före spelet)
 const st8 = (n) => { try { globalThis.stats8?.h(n); } catch { /* ok */ } };
 // ⭐ glatt ögonblick → kanske Apples betygsruta (js/betyg.js)
@@ -1293,3 +1294,6 @@ requestAnimationFrame(frame);
 (document.fonts?.ready || Promise.resolve()).then(() => { texts(); setTimeout(() => $('#boot').classList.add('gone'), 400); });
 addEventListener('resize', () => setTimeout(texts, 100));
 window.__eab = { get world() { return world; }, save, openPanel, handleEvents, sync, FR, setSpeed: (s) => { speed = s; }, slotPos };
+
+// appen har startat: godkänn paketet och leta efter ett nyare (självuppdatering)
+startaAppuppdatering();
