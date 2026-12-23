@@ -26,7 +26,11 @@ const PV = path.join(ROOT, K.js, 'paketversion.js'), nu = fs.readFileSync(PV, 'u
 
 if (!PROVA) {
   if (!nyare(V, nu)) stopp(`${V} är inte nyare än ${nu}`);
-  if (las('git', ['branch', '--show-current']) !== K.gren) stopp(`grenen är inte ${K.gren}`);
+  // En annan gren än main går bra om den innehåller allt i origin/main (släpp från en egen worktree, till exempel balansen).
+  if (las('git', ['branch', '--show-current']) !== K.gren) {
+    las('git', ['fetch', '-q', 'origin', K.gren]);
+    if (las('git', ['log', '--oneline', `HEAD..origin/${K.gren}`])) stopp(`grenen är inte ${K.gren} och saknar commits från origin/${K.gren}`);
+  }
   if (las('git', ['status', '--porcelain', '--untracked-files=no'])) stopp('det finns ändringar som inte är committade');
   const { call } = await import('file:///D:/GamesProjects/appstore-oversikt/asc.mjs');
   const v = (await call('GET', `/v1/apps/${K.appid}/appStoreVersions?limit=5&fields[appStoreVersions]=versionString,appVersionState`)).data.map((x) => x.attributes);
