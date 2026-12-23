@@ -40,7 +40,7 @@ async function call(method, p, body, forsok = 0) {
   const r = await fetch(p.startsWith('http') ? p : API + p, { method, headers: { Authorization: `Bearer ${jwt()}`, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
   const txt = await r.text(); let j = null; try { j = JSON.parse(txt); } catch { /* tomt */ }
   // 429: timkvoten på den delade nyckeln är slut (fylls på varje hel timme) – anropet nådde aldrig fram, så det går att göra om
-  if (r.status === 429 && forsok < 65) { if (!forsok) console.log('  (429: väntar på Apples kvot)'); await new Promise((res) => setTimeout(res, 60000)); return call(method, p, body, forsok + 1); }
+  if (r.status === 429 && forsok < 3) { if (!forsok) console.log('  (429: väntar på Apples kvot)'); await new Promise((res) => setTimeout(res, 3600000 - (Date.now() % 3600000) + 20000 + Math.random() * 40000)); return call(method, p, body, forsok + 1); }
   if (!r.ok) { const e = new Error(`${method} ${p} → ${r.status}: ${txt.slice(0, 900)}`); e.status = r.status; throw e; }
   return j;
 }

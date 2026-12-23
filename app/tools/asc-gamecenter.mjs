@@ -33,7 +33,7 @@ async function call(method, p, body, forsok = 0) {
   }
   const txt = await r.text(); let j = null; try { j = JSON.parse(txt); } catch { /* tomt */ }
   // 429 (Apple: för många anrop – 9 prestationer × 15 språk × bild blir många): vänta och försök igen
-  if (r.status === 429 && forsok < 65) { await new Promise((res) => setTimeout(res, 60000)); return call(method, p, body, forsok + 1); }
+  if (r.status === 429 && forsok < 3) { await new Promise((res) => setTimeout(res, 3600000 - (Date.now() % 3600000) + 20000 + Math.random() * 40000)); return call(method, p, body, forsok + 1); }
   if (!r.ok) { const e = new Error(`${method} ${p} → ${r.status}: ${txt.slice(0, 700)}`); e.status = r.status; throw e; }
   return j;
 }
