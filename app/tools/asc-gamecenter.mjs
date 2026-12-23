@@ -6,6 +6,7 @@
 //   node app/tools/asc-gamecenter.mjs lista                      vad som finns (versioner, språk, bilder)
 //   node app/tools/asc-gamecenter.mjs allt                       skapa det som saknas
 //   node app/tools/asc-gamecenter.mjs koll                       före inskick: varje språkversion av en prestation har bild
+//   node app/tools/asc-gamecenter.mjs nybilder [vendorId]       ny version + nya bilder på prestationer som redan är ute (kör om tills ALLA BILDER KLARA)
 //   node app/tools/asc-gamecenter.mjs koppla <appversion>        slå på Game Center för appversionen (t.ex. 1.1)
 //   node app/tools/asc-gamecenter.mjs skicka <reviewSubmissionId>  lägg alla versioner som väntar i inskicket
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url';
@@ -32,7 +33,7 @@ async function call(method, p, body, forsok = 0) {
   }
   const txt = await r.text(); let j = null; try { j = JSON.parse(txt); } catch { /* tomt */ }
   // 429 (Apple: för många anrop – 9 prestationer × 15 språk × bild blir många): vänta och försök igen
-  if (r.status === 429 && forsok < 8) { await new Promise((res) => setTimeout(res, 30000 * (forsok + 1))); return call(method, p, body, forsok + 1); }
+  if (r.status === 429 && forsok < 65) { await new Promise((res) => setTimeout(res, 60000)); return call(method, p, body, forsok + 1); }
   if (!r.ok) { const e = new Error(`${method} ${p} → ${r.status}: ${txt.slice(0, 700)}`); e.status = r.status; throw e; }
   return j;
 }
@@ -169,6 +170,34 @@ async function skicka(subId) {
   }
 }
 
+// Byter bild på prestationer som redan är LIVE: en ny version per prestation (PREPARE_FOR_SUBMISSION), språken med
+// dagens texter och den nya bilden på varje språk. Går att köra om: en färdig bild med rätt filstorlek hoppas över.
+async function nybilder(bara) {
+  const did = await detalj(false); let kvar = 0;
+  for (const a of await alla(`/v1/gameCenterDetails/${did}/gameCenterAchievementsV2?limit=200`)) {
+    const vid = a.attributes.vendorIdentifier, id = kort(vid.slice(PRE.length)); if (bara && bara !== vid) continue;
+    const fil = path.join(GC, 'bilder', id + '.png'), storlek = fs.statSync(fil).size;
+    let v = senaste(await alla(`/v2/gameCenterAchievements/${a.id}/versions?limit=50`));
+    if (v.attributes.state === 'LIVE') { v = (await call('POST', '/v2/gameCenterAchievementVersions', { data: { type: 'gameCenterAchievementVersions', relationships: { achievement: rel('gameCenterAchievements', a.id) } } })).data; console.log(`+ ${vid} version ${v.attributes.version}`); }
+    if (v.attributes.state !== 'PREPARE_FOR_SUBMISSION') { console.log(`  ${vid}: ${v.attributes.state}, rörs inte`); continue; }
+    const j = await call('GET', `/v2/gameCenterAchievementVersions/${v.id}/localizations?limit=50&include=image`);
+    const bilder = Object.fromEntries((j.included || []).map((x) => [x.id, x])), har = Object.fromEntries(j.data.map((l) => [l.attributes.locale, l]));
+    let nya = 0, klara = 0;
+    for (const [loc, t] of Object.entries(TEXT)) {
+      const x = t.achievements[id]; if (!x) continue;
+      let l = har[loc];
+      if (!l) l = (await call('POST', '/v2/gameCenterAchievementLocalizations', { data: { type: 'gameCenterAchievementLocalizations', attributes: { locale: loc, name: x.name, beforeEarnedDescription: x.before, afterEarnedDescription: x.after }, relationships: { version: rel('gameCenterAchievementVersions', v.id) } } })).data;
+      const b = bilder[l.relationships?.image?.data?.id];
+      if (b?.attributes?.fileSize === storlek && b.attributes.assetDeliveryState?.state !== 'AWAITING_UPLOAD' && b.attributes.assetDeliveryState?.state !== 'FAILED') { if (b.attributes.assetDeliveryState?.state === 'COMPLETE') klara++; continue; }
+      if (b) await call('DELETE', `/v2/gameCenterAchievementImages/${b.id}`);
+      await laddaUppBild(l.id, fil); nya++;
+    }
+    const antal = Object.keys(TEXT).length; if (klara < antal) kvar++;
+    console.log(`  ${vid}: version ${v.attributes.version}, ${klara}/${antal} klara, +${nya} nya bilder`);
+  }
+  console.log(kvar ? `${kvar} prestationer inte bekräftade än, kör igen` : 'ALLA BILDER KLARA');
+}
+
 const [cmd, arg] = process.argv.slice(2);
 console.log(`Eat a Brainrot (${APP})`);
 if (cmd === 'lista' || cmd === 'allt') {
@@ -208,5 +237,6 @@ if (cmd === 'lista' || cmd === 'allt') {
     console.log(`  bild ${nid}: ${st}`); if (st === 'COMPLETE' || st === 'FAILED') break;
   }
 } else if (cmd === 'koppla' && arg) await koppla(arg);
+else if (cmd === 'nybilder') await nybilder(arg);
 else if (cmd === 'skicka' && arg) await skicka(arg);
 else { console.log('kommandon: lista | allt | koll | koppla <appversion> | skicka <reviewSubmissionId>'); process.exit(1); }

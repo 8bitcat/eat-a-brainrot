@@ -53,7 +53,8 @@ try {
   // Bo: rutan Vänner visar budet → BYT!
   await B.evaluate(() => window.__eab.openPanel('friends'));
   await B.waitForSelector('.bid', { timeout: 20000 }); await B.waitForTimeout(300);
-  ok(await B.evaluate(() => !document.querySelector('#frBadge').hidden), 'Bo har en bricka på Vänner-knappen');
+  // brickan tänds vid nästa HUD-varv, som kan dröja på en belastad dator
+  ok(await B.waitForFunction(() => !document.querySelector('#frBadge').hidden, null, { timeout: 5000 }).then(() => true, () => false), 'Bo har en bricka på Vänner-knappen');
   await B.screenshot({ path: SHOTS + 'trade-5-offer.png' });
   await B.click('.bid .frbtns button.gold');
   await B.waitForFunction(() => window.__eab.world.player.slots.some((s) => s && s.t === 'trafficlight' && s.g), null, { timeout: 30000 });

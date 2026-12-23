@@ -2,10 +2,19 @@
 
 Rekommenderade val som tagits utan att fråga Carl (rules/appstore.md, autonom-korning.md). Nyast överst.
 
-## 2026-12-23 – Omritningen (1.3, bygge 11), bara till TestFlight
+## 2026-12-23 – 1.3 (bygge 11) inskickad till App Review
+- 07:01 · reviewSubmission `a19e19c0-eb05-4b06-b66f-f3629b8c7ea7`, WAITING_FOR_REVIEW, AFTER_APPROVAL. Kina avstängt, inga priser ändrade.
+- **Rättelse:** versionen väntar inte på PPO-testet. En ny version avbryter det inte (kollat hos Apple på två andra spel).
+  Testets läge var detsamma före och efter: APPROVED, 50 %, 21 dec 2026–21 mar 2027. Kollas igen när 1.3 är ute.
+- Siffror före och efter bildbytet går inte att jämföra rakt av: originalet får ny grafik, varianten har den gamla.
+- **Game Center-bilderna följer inte med.** Uppladdningen tog slut på Apples timkvot, som alla spel delar. 14 av 21
+  prestationer har fått nya bilder i utkast, resten byts efter godkännandet i ett eget inskick (HANDOVER.md).
+- Kontroller: likhetskoll högst 3 % mot 95 spel, inskickskoll 0 fel, WebKit med rotation, TestFlight-raderna ✓.
+
+## 2026-12-23 – Omritningen (1.3, bygge 11) till TestFlight
 - All grafik omritad i kod med Opus 5.6: 109 brainrots, slemmen, hattarna, båda världarna, ikonerna och menyerna.
   Samma figurer, färger och silhuetter. Spelregler, priser och sparfil är oförändrade.
-- **Inget inskick och ingen självuppdatering nu (rekommenderat val):** 1.2 i App Store kan inte uppdatera sig själv, och en
+- **Inget inskick och ingen självuppdatering nu (fel antagande om PPO-testet, se rättelsen ovan):** 1.2 i App Store kan inte uppdatera sig själv, och en
   ny App Store-version avbryter PPO-testet «Månbasen först» (startat 21 dec 22:31 PT, slutar senast 21 mar 2027).
 - Appikonen, Game Center-bilderna, butiksbilderna (en/sv, iPhone/iPad) och «Nytt i 1.3» på 15 språk är klara i repot men
   inte uppladdade. `app/store/ppo-manen` är testets bilder från 1.2 och är orörd.
@@ -15,7 +24,7 @@ Rekommenderade val som tagits utan att fråga Carl (rules/appstore.md, autonom-k
   Inte provat på en äldre iPhone.
 
 ## 2026-12-21 – 1.2 ute, PPO-testet «Månbasen först» inskickat
-- 1.2 (bygge 10) är READY_FOR_SALE. Ingen ny version skickas in, eftersom en ny version skulle avbryta testet.
+- 1.2 (bygge 10) är READY_FOR_SALE. Ingen ny version skickas in, eftersom en ny version skulle avbryta testet (fel, se 23 dec).
 - **Varianten byggdes om från 1.2:s bilder (rekommenderat val):** ppo-manen var från 1.1, men originalet i butiken är nu
   1.2:s bilder med ätbilden först. Varianten = samma 1.2-bilder med Månbasen (bild 6) först, sedan ät, band, bas, samla, byt
   (bbdd5e8). Uppladdad med `--om`, eftersom originalets filnamn är desamma.
