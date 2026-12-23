@@ -20,7 +20,7 @@ export const RAR_ORDER = ['common', 'rare', 'epic', 'legendary', 'mythic', 'cosm
 // Storlek, inkomst och pris räknas fram ur platsen i listan, så att stegen blir jämna. Exponenten skalas med
 // K_STEG = 41/82 så att den största är lika stor, dyr och långt bort som när listan var 42 lång:
 //   r = 0,26 × 1,075^(i·K_STEG) (m, radie – avgör vem som kan äta vem)
-//   inc = 1,42^(i·K_STEG) ($/s i basen)    price = inc × 25 s × 1,15^(i·K_STEG)
+//   inc = 1,42^(i·K_STEG) ($/s i basen)    price = pris(inc, e), se PRIS nedan
 const LIST = [
   ['eraser', 'Gomma Bruchina', 'common'], ['tomato', 'Pomodorino Pulcino', 'common'], ['trippi', 'Trippi Troppi', 'common'],
   ['toast', 'Toastolino Frogetti', 'common'], ['bubble', 'Bolla Pesciolina', 'common'], ['blueberry', 'Blueberrinni Octopussini', 'common'],
@@ -55,11 +55,19 @@ const LIST = [
   ['vaca', 'La Vaca Saturno Saturnita', 'cosmic'],
 ];
 const K_STEG = 41 / 82;
+// Priset i sekunder av figurens egen inkomst (balansen 2026-12-23). Till och med PRIS.start är det som förut, så att de första
+// minuterna inte blir långsammare. Sedan växer det fortare till PRIS.brant och därefter lugnare: storleken räcker i tre veckor.
+const PRIS = { start: 5, upp: 1.4, brant: 17, sen: 1.085 };
+const prisGammal = (inc, e) => inc * 25 * Math.pow(1.15, e);
+// aldrig under det gamla priset: den som har en jättestor figur ska få lika mycket när den säljs
+const pris = (inc, e) => Math.max(prisGammal(inc, e), prisGammal(inc, Math.min(e, PRIS.start)) * Math.pow(PRIS.upp, Math.max(0, Math.min(e, PRIS.brant) - PRIS.start)) * Math.pow(PRIS.sen, Math.max(0, e - PRIS.brant)));
+// priset före balansen: bara för att räkna om pengarna i äldre sparfiler (save.js)
+export const prisFore = (c) => nice(prisGammal(c.inc, c.e));
 const nice = (v) => { if (v < 10) return Math.max(1, Math.round(v)); const e = Math.pow(10, Math.floor(Math.log10(v)) - 1); return Math.round(v / e) * e; };
 let lastInc = 0;   // varje steg ska tjäna minst $1/s mer än förra, annars blir de minsta likadana
 const W1 = LIST.map(([id, name, rar], i) => {
   const e = i * K_STEG, inc = lastInc = Math.max(nice(Math.pow(1.42, e)), lastInc + 1);
-  return { id, name, rar, w: 1, idx: i, r: +(0.26 * Math.pow(1.075, e)).toFixed(3), inc, price: nice(inc * 25 * Math.pow(1.15, e)) };
+  return { id, name, rar, w: 1, idx: i, e, r: +(0.26 * Math.pow(1.075, e)).toFixed(3), inc, price: nice(pris(inc, e)) };
 });
 // 1.1 Månbasen (värld 2): 26 rymd-brainrots. Samma formler, men platsen i stegen (vi) står uttryckligen: de minsta ligger
 // mitt bland de episka på Ängen och de största långt bortom de kosmiska, så att utbyggnaden gör spelet längre.
@@ -73,7 +81,7 @@ const LIST2 = [
 ];
 const W2 = LIST2.map(([id, name, rar, vi], i) => {
   const e = vi * K_STEG, inc = nice(Math.pow(1.42, e));
-  return { id, name, rar, w: 2, idx: LIST.length + i, r: +(0.26 * Math.pow(1.075, e)).toFixed(3), inc, price: nice(inc * 25 * Math.pow(1.15, e)) };
+  return { id, name, rar, w: 2, idx: LIST.length + i, e, r: +(0.26 * Math.pow(1.075, e)).toFixed(3), inc, price: nice(pris(inc, e)) };
 });
 // alla i storleksordning (nästa mål, «nu kan du äta», billigast först); POOL = det som åker på bandet i varje värld
 export const CREATURES = [...W1, ...W2].sort((a, b) => a.r - b.r || a.w - b.w);
@@ -124,7 +132,7 @@ export const K = {
   MULT_EXP: 0.5,                 // inkomstfaktor = (r / START_R)^MULT_EXP – att äta gör ALLA brainrots i basen mer värda
   SELL: 0.5,                     // sälj för halva priset
   BELT_SPEED: 2.6, BELT_EVERY: 2.2,
-  OFFLINE_MAX: 2 * 3600, OFFLINE_SHARE: 0.5,   // pengar medan man är borta: högst 2 h, halva takten
+  OFFLINE_MAX: 2 * 3600, OFFLINE_SHARE: 0.1,   // pengar medan man är borta: högst 2 h, en tiondel av takten (= 12 min inkomst, balansen 2026-12-23)
 };
 export const incomeMul = (r) => Math.pow(r / K.START_R, K.MULT_EXP);
 export const canEat = (r, c) => c.r < r * K.EAT;
@@ -146,11 +154,14 @@ export const SLOT_START = 6;
 // Uppgraderingar för pengar
 export const UPGRADES = {
   slots: { max: SLOTS.length - SLOT_START, base: 500,  grow: 4.5 },   // +1 sockel
-  luck:  { max: 10, base: 800,  grow: 2.6 },                          // bättre brainrots på bandet
-  speed: { max: 8,  base: 300,  grow: 2.4 },                          // gå fortare
-  mouth: { max: 8,  base: 600,  grow: 2.5 },                          // äta fortare
+  // steg = så många nivåer fanns före balansen (samma priser); nivåerna efter dem växer med sen, så att krafterna räcker i tre veckor
+  luck:  { max: 16, base: 800,  grow: 2.6, steg: 10, sen: 5 },        // bättre brainrots på bandet
+  speed: { max: 12, base: 200,  grow: 2.4, steg: 8,  sen: 5 },        // gå fortare
+  mouth: { max: 14, base: 600,  grow: 2.5, steg: 8,  sen: 5 },        // äta fortare
 };
-export const upCost = (k, lvl) => { const v = UPGRADES[k].base * Math.pow(UPGRADES[k].grow, lvl); return v > 1000 ? Math.round(v / 100) * 100 : Math.round(v / 10) * 10; };
+// farten: 0,7 per nivå som förut, de nya nivåerna 0,3 så att figuren går att styra
+export const fartPlus = (lv) => Math.min(lv, 8) * 0.7 + Math.max(0, lv - 8) * 0.3;
+export const upCost = (k, lvl) => { const U = UPGRADES[k], steg = U.steg ?? U.max, v = U.base * Math.pow(U.grow, Math.min(lvl, steg)) * Math.pow(U.sen || 1, Math.max(0, lvl - steg)); return v > 1000 ? Math.round(v / 100) * 100 : Math.round(v / 10) * 10; };
 
 export const SKINS = [
   { id: 'lime',   body: 0x9be24f, size: 0 },

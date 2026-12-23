@@ -9,7 +9,7 @@ const p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor
 p.on('pageerror', (e) => errs.push('pageerror: ' + e.stack));
 await p.addInitScript(() => { if (!sessionStorage.getItem('x')) { localStorage.clear(); sessionStorage.setItem('x', 1); } localStorage.setItem('eatabrainrot.lang', new URLSearchParams(location.search).get('lang') || 'sv'); });
 await p.goto(`http://localhost:${process.env.PORT || 8971}/index.html?seed=7&shot=1${process.env.Q || ''}`);
-const shot = async (n) => { await p.waitForTimeout(450); await p.screenshot({ path: `D:/GamesProjects/eat-a-brainrot/shots/guide-${n}-${W}x${H}.png` }); };
+const shot = async (n) => { await p.waitForTimeout(450); await p.screenshot({ path: `shots/guide-${n}-${W}x${H}.png` }); };
 const steg = () => p.evaluate(() => window.__eab.save.guide);
 await p.waitForTimeout(2600); console.log('steg', await steg()); await shot('1');
 await p.click('#guide [data-g=next]'); console.log('efter Nästa', await steg()); await shot('2');

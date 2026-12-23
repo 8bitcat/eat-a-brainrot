@@ -125,7 +125,7 @@ export default {
   "dayN": "Giorno {n}",
   "claim": "Prendilo!",
   "claimed": "Torna domani!",
-  "streakInfo": "{n} giorni di fila: +{p}% soldi",
+  "streakInfo": "{n} giorni di gioco: +{p}% soldi",
   "tabFriends": "Amici",
   "friends": "Scambia con gli amici",
   "frIntro": "Scambia brainrot con i tuoi amici! Prendi il tuo codice amico e dallo a un amico.",
@@ -190,12 +190,10 @@ export default {
   "goEat": "🍴 VAI A MANGIARE!",
   "bite": "GNAM!",
   "nStreakKeep": [
-    "🔥 Il giorno {n} ti aspetta – non perdere la tua serie!",
-    "Il tuo slime ha di nuovo fame. Serie di {n} giorni?",
+    "🔥 Il giorno {n} ti aspetta!",
+    "Il tuo slime ha di nuovo fame. Si parte con il giorno {n}?",
     "Potrebbe esserci un brainrot raro sul nastro proprio ora 👀 Giorno {n}!"
   ],
-  "nStreakLast": "Ultima occasione oggi per la tua serie di {n} giorni 🔥",
-  "nStreakRisk": "La tua serie di {n} giorni finisce stanotte! Fai un salto per salvarla 🔥",
   "nDaily": [
     "🎁 Il tuo regalo del giorno è pronto!",
     "Un regalo ti aspetta in Eat a Brainrot 🎁",
@@ -208,7 +206,7 @@ export default {
     "Il tuo slime sente la tua mancanza… e sta morendo di fame."
   ],
   "notifAskT": "Promemoria?",
-  "notifAskB": "Possiamo avvisarti quando il regalo del giorno è pronto e quando la tua serie è in pericolo. Mai di notte.",
+  "notifAskB": "Possiamo avvisarti quando il regalo del giorno è pronto. Mai di notte.",
   "notifYes": "Sì, grazie",
   "notifNo": "Non ora",
   "worlds": "Mondi",
@@ -340,7 +338,7 @@ export default {
   "offerLeft": "I soldi doppi finiscono tra {t}",
   "awayDouble": "Con Guadagni doppi avresti avuto {m}!",
   "pass": "Pass Slime",
-  "passB": "Ogni 3 brainrot mangiati sali di un livello. Premio gratis a ogni livello – il pass lo raddoppia e ti dà lo slime Neon.",
+  "passB": "Mangia brainrot per salire di livello. Premio gratis a ogni livello – il pass lo raddoppia e ti dà lo slime Neon.",
   "passProg": "Prossimo livello: {n}/{m} mangiati",
   "passBuy": "Prendi il pass",
   "raidComing": "{name} si sta intrufolando nella tua base!",

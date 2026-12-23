@@ -126,7 +126,7 @@ export default {
   "dayN": "Hari {n}",
   "claim": "Ambil!",
   "claimed": "Kembali besok ya!",
-  "streakInfo": "{n} hari berturut-turut: +{p}% uang",
+  "streakInfo": "{n} hari bermain: +{p}% uang",
   "tabFriends": "Teman",
   "friends": "Tukar dengan teman",
   "frIntro": "Tukar brainrot dengan teman-temanmu! Ambil kode temanmu dan berikan ke teman.",
@@ -191,12 +191,10 @@ export default {
   "goEat": "🍴 AYO MAKAN!",
   "bite": "HAP!",
   "nStreakKeep": [
-    "🔥 Hari {n} menunggu – jaga streak-mu!",
-    "Slime-mu lapar lagi. Lanjut streak hari {n}?",
+    "🔥 Hari {n} menunggumu!",
+    "Slime-mu lapar lagi. Siap untuk hari {n}?",
     "Brainrot langka mungkin ada di ban berjalan sekarang 👀 Hari {n}!"
   ],
-  "nStreakLast": "Kesempatan terakhir hari ini untuk streak {n} harimu 🔥",
-  "nStreakRisk": "Streak {n} harimu berakhir malam ini! Mampir dan selamatkan 🔥",
   "nDaily": [
     "🎁 Hadiah harianmu sudah siap!",
     "Ada hadiah menunggu di Eat a Brainrot 🎁",
@@ -209,7 +207,7 @@ export default {
     "Slime-mu kangen kamu… dan dia kelaparan."
   ],
   "notifAskT": "Pengingat?",
-  "notifAskB": "Kami bisa memberi tahu saat hadiah harianmu siap dan saat streak-mu dalam bahaya. Tidak pernah di malam hari.",
+  "notifAskB": "Kami bisa memberi tahu saat hadiah harianmu siap. Tidak pernah di malam hari.",
   "notifYes": "Boleh",
   "notifNo": "Nanti saja",
   "worlds": "Dunia",
@@ -341,7 +339,7 @@ export default {
   "offerLeft": "Uang dua kali lipat berakhir dalam {t}",
   "awayDouble": "Dengan Penghasilan ganda kamu akan dapat {m}!",
   "pass": "Pass Slime",
-  "passB": "Setiap 3 brainrot yang kamu makan adalah satu tingkat. Hadiah gratis di setiap tingkat – pass menggandakannya dan memberi slime Neon.",
+  "passB": "Makan brainrot untuk naik tingkat. Hadiah gratis di setiap tingkat – pass menggandakannya dan memberi slime Neon.",
   "passProg": "Tingkat berikutnya: {n}/{m} dimakan",
   "passBuy": "Ambil pass",
   "raidComing": "{name} menyelinap ke markasmu!",

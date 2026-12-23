@@ -127,7 +127,7 @@
   "dayN": "Day {n}",
   "claim": "Take it!",
   "claimed": "Come back tomorrow!",
-  "streakInfo": "{n} days in a row: +{p}% money",
+  "streakInfo": "{n} days played: +{p}% money",
   "tabFriends": "Friends",
   "friends": "Trade with friends",
   "frIntro": "Trade brainrots with your friends! Get your friend code and give it to a friend.",
@@ -192,12 +192,10 @@
   "goEat": "🍴 GO EAT!",
   "bite": "CHOMP!",
   "nStreakKeep": [
-   "🔥 Day {n} is waiting – keep your streak alive!",
-   "Your slime is hungry again. Day {n} streak?",
+   "🔥 Day {n} is waiting for you!",
+   "Your slime is hungry again. Ready for day {n}?",
    "A rare brainrot could be on the belt right now 👀 Day {n}!"
   ],
-  "nStreakLast": "Last chance today for your {n}-day streak 🔥",
-  "nStreakRisk": "Your {n}-day streak ends tonight! Pop in to save it 🔥",
   "nDaily": [
    "🎁 Your daily gift is ready!",
    "A gift is waiting in Eat a Brainrot 🎁",
@@ -210,7 +208,7 @@
    "Your slime misses you… and it is starving."
   ],
   "notifAskT": "Reminders?",
-  "notifAskB": "We can tell you when your daily gift is ready and when your streak is in danger. Never at night.",
+  "notifAskB": "We can tell you when your daily gift is ready. Never at night.",
   "notifYes": "Yes please",
   "notifNo": "Not now",
   "worlds": "Worlds",
@@ -342,7 +340,7 @@
   "offerLeft": "Double money ends in {t}",
   "awayDouble": "With Double income you would have got {m}!",
   "pass": "Slime Pass",
-  "passB": "Every 3 brainrots you eat is a step. Free reward on every step – the pass doubles them and gives the Neon slime.",
+  "passB": "Eat brainrots to climb the steps. Free reward on every step – the pass doubles them and gives the Neon slime.",
   "passProg": "Next step: {n}/{m} eaten",
   "passBuy": "Get the pass",
   "raidComing": "{name} is sneaking into your base!",
@@ -478,7 +476,7 @@
   "dayN": "Dag {n}",
   "claim": "Ta den!",
   "claimed": "Kom tillbaka i morgon!",
-  "streakInfo": "{n} dagar i rad: +{p} % pengar",
+  "streakInfo": "{n} speldagar: +{p} % pengar",
   "tabFriends": "Vänner",
   "friends": "Byt med kompisar",
   "frIntro": "Byt brainrots med dina kompisar! Skaffa din vänkod och ge den till en kompis.",
@@ -543,12 +541,10 @@
   "goEat": "🍴 GÅ OCH ÄT!",
   "bite": "MUMS!",
   "nStreakKeep": [
-   "🔥 Dag {n} väntar – håll streaken vid liv!",
-   "Ditt slem är hungrigt igen. Dag {n} i rad?",
+   "🔥 Dag {n} väntar på dig!",
+   "Ditt slem är hungrigt igen. Redo för dag {n}?",
    "En sällsynt brainrot kan åka på bandet just nu 👀 Dag {n}!"
   ],
-  "nStreakLast": "Sista chansen i dag för din streak på {n} dagar 🔥",
-  "nStreakRisk": "Din streak på {n} dagar tar slut i kväll! Titta in och rädda den 🔥",
   "nDaily": [
    "🎁 Dagens gåva är redo!",
    "En gåva väntar i Eat a Brainrot 🎁",
@@ -561,7 +557,7 @@
    "Ditt slem saknar dig… och det är jättehungrigt."
   ],
   "notifAskT": "Påminnelser?",
-  "notifAskB": "Vi kan säga till när dagens gåva är redo och när din streak är i fara. Aldrig på natten.",
+  "notifAskB": "Du kan få veta när dagens gåva är redo. Aldrig på natten.",
   "notifYes": "Ja tack",
   "notifNo": "Inte nu",
   "worlds": "Världar",
@@ -693,7 +689,7 @@
   "offerLeft": "Dubbla pengar slutar om {t}",
   "awayDouble": "Med Dubbel inkomst hade du fått {m}!",
   "pass": "Slempasset",
-  "passB": "Var tredje brainrot du äter är ett steg. Gratis belöning på varje steg – passet dubblar dem och ger Neonslemmet.",
+  "passB": "Ät brainrots för att nå nästa steg. Gratis belöning på varje steg – passet dubblar dem och ger Neonslemmet.",
   "passProg": "Nästa steg: {n}/{m} uppätna",
   "passBuy": "Skaffa passet",
   "raidComing": "{name} smyger in i din bas!",
@@ -706,7 +702,7 @@
   "subtitle": "Grow a slime, collect memes",
   "promo": "NEW: the Moon Base! 26 space brainrots, two new rarities, collections, missions, hats and Game Center. Buy brainrots, let them earn money – then hold EAT and grow!",
   "description": "Eat a Brainrot is a silly, colourful low poly game about a hungry slime called Chomp. Buy brainrots, build up your base and eat your way to the top!\n\nBUY FROM THE BELT\nA conveyor belt runs through the middle of the map and carries brainrots of every rarity. Walk up to one and tap BUY – it walks home to a pedestal in your base and starts earning money.\n\nEAT TO GROW\nInside your house, HOLD EAT next to a brainrot that is smaller than you. Four big bites, crumbs everywhere, a loud burp – and Chomp grows. The bigger you are, the bigger and rarer the brainrots you can eat, and the more money your whole base makes.\n\nNEW: THE MOON BASE\nGrow to 3 m and fly to the Moon Base: a new world with its own belt, 26 space brainrots and two new rarities, Galactic and Infinite.\n\n109 BRAINROTS TO COLLECT\nCommon, Rare, Epic, Legendary, Mythic, Cosmic, Galactic and Infinite – plus Golden ones that earn three times as much. Complete a collection for a big reward, a lasting income bonus and new hats.\n\nMISSIONS AND GAME CENTER\n21 missions with rewards, Game Center achievements and leaderboards for the biggest slime and the fullest Brainrot Book.\n\nTRADE WITH FRIENDS\nAdd friends with a friend code, send them brainrots as gifts or make trade offers. You get a notification when a friend answers.\n\nPOWER-UPS, SLIMES AND DAILY GIFTS\nUnlock more pedestals and better belt luck, dress Chomp in twelve slimes and fun hats, and come back every day for a bigger gift.\n\nIn 15 languages. Made by 8bitcat Productions. No ads. Music and sound effects made for this game.",
-  "whatsNew": "NEW in 1.2:\n• Daily missions and the Slime Pass: a reward for every 3 brainrots you eat\n• Big Bang: start over at 5 m with +25% income forever and a new slime\n• Raid rival bases – and chase rivals out of yours\n• Golden rain and Mega belt for 2 minutes every hour\n• Merge two twins into a golden brainrot, plus a Collector buddy at 2.5 m\n• Rocket ride to the Moon Base, flying coins and a clearer guide\n• Tap your money to open the shop, and undo a sale",
+  "whatsNew": "NEW in 1.3: everything is redrawn!\n• All 109 brainrots, the slimes and the hats have smooth new models\n• New houses, paths, gardens and Moon Base\n• New icons and menus – every power has its own picture\n• See your slimes in 3D before you pick one",
   "keywords": "brainrot,italian brainrot,meme,eat,grow,slime,tycoon,idle,conveyor,moon,space,collect,trade,friends"
  },
  "iap": {

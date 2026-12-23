@@ -125,7 +125,7 @@ export default {
   "dayN": "Tag {n}",
   "claim": "Abholen!",
   "claimed": "Komm morgen wieder!",
-  "streakInfo": "{n} Tage in Folge: +{p} % Geld",
+  "streakInfo": "{n} Spieltage: +{p} % Geld",
   "tabFriends": "Freunde",
   "friends": "Mit Freunden tauschen",
   "frIntro": "Tausche Brainrots mit deinen Freunden! Hol dir deinen Freundescode und gib ihn einem Freund.",
@@ -190,12 +190,10 @@ export default {
   "goEat": "🍴 ESSEN GEHEN!",
   "bite": "MAMPF!",
   "nStreakKeep": [
-    "🔥 Tag {n} wartet – halte deine Serie am Leben!",
-    "Dein Schleim hat wieder Hunger. Tag {n} in Folge?",
+    "🔥 Tag {n} wartet auf dich!",
+    "Dein Schleim hat wieder Hunger. Bereit für Tag {n}?",
     "Gerade könnte ein seltener Brainrot auf dem Band sein 👀 Tag {n}!"
   ],
-  "nStreakLast": "Letzte Chance heute für deine {n}-Tage-Serie 🔥",
-  "nStreakRisk": "Deine {n}-Tage-Serie endet heute Nacht! Schau kurz rein und rette sie 🔥",
   "nDaily": [
     "🎁 Dein Tagesgeschenk ist bereit!",
     "In Eat a Brainrot wartet ein Geschenk 🎁",
@@ -208,7 +206,7 @@ export default {
     "Dein Schleim vermisst dich… und hat Riesenhunger."
   ],
   "notifAskT": "Erinnerungen?",
-  "notifAskB": "Wir sagen dir Bescheid, wenn dein Tagesgeschenk bereit ist und wenn deine Serie in Gefahr ist. Nie nachts.",
+  "notifAskB": "Wir sagen dir Bescheid, wenn dein Tagesgeschenk bereit ist. Nie nachts.",
   "notifYes": "Ja, gerne",
   "notifNo": "Jetzt nicht",
   "worlds": "Welten",
@@ -340,7 +338,7 @@ export default {
   "offerLeft": "Doppeltes Geld endet in {t}",
   "awayDouble": "Mit Doppeltem Einkommen hättest du {m} bekommen!",
   "pass": "Schleimpass",
-  "passB": "Alle 3 gegessenen Brainrots gibt es eine Stufe. Gratis-Belohnung auf jeder Stufe – der Pass verdoppelt sie und gibt dir den Neon-Schleim.",
+  "passB": "Iss Brainrots, um die nächste Stufe zu erreichen. Gratis-Belohnung auf jeder Stufe – der Pass verdoppelt sie und gibt dir den Neon-Schleim.",
   "passProg": "Nächste Stufe: {n}/{m} gegessen",
   "passBuy": "Pass holen",
   "raidComing": "{name} schleicht sich in deine Basis!",

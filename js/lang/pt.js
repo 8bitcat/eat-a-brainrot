@@ -125,7 +125,7 @@ export default {
   "dayN": "Dia {n}",
   "claim": "Pegar!",
   "claimed": "Volte amanhã!",
-  "streakInfo": "{n} dias seguidos: +{p}% de dinheiro",
+  "streakInfo": "{n} dias jogados: +{p}% de dinheiro",
   "tabFriends": "Amigos",
   "friends": "Troque com amigos",
   "frIntro": "Troque brainrots com seus amigos! Pegue seu código de amigo e passe para um amigo.",
@@ -190,12 +190,10 @@ export default {
   "goEat": "🍴 BORA COMER!",
   "bite": "NHAC!",
   "nStreakKeep": [
-    "🔥 O dia {n} está esperando – mantenha sua sequência viva!",
-    "Seu slime está com fome de novo. Sequência de {n} dias?",
+    "🔥 O dia {n} está esperando por você!",
+    "Seu slime está com fome de novo. Vamos para o dia {n}?",
     "Pode ter um brainrot raro na esteira agora mesmo 👀 Dia {n}!"
   ],
-  "nStreakLast": "Última chance hoje para sua sequência de {n} dias 🔥",
-  "nStreakRisk": "Sua sequência de {n} dias acaba hoje à noite! Dê uma passada para salvá-la 🔥",
   "nDaily": [
     "🎁 Seu presente diário está pronto!",
     "Tem um presente esperando no Eat a Brainrot 🎁",
@@ -208,7 +206,7 @@ export default {
     "Seu slime está com saudade… e morrendo de fome."
   ],
   "notifAskT": "Lembretes?",
-  "notifAskB": "Podemos avisar quando seu presente diário estiver pronto e quando sua sequência estiver em perigo. Nunca à noite.",
+  "notifAskB": "Podemos avisar quando seu presente diário estiver pronto. Nunca à noite.",
   "notifYes": "Sim, por favor",
   "notifNo": "Agora não",
   "worlds": "Mundos",
@@ -340,7 +338,7 @@ export default {
   "offerLeft": "O dinheiro em dobro acaba em {t}",
   "awayDouble": "Com Renda dupla você teria ganhado {m}!",
   "pass": "Passe Gosma",
-  "passB": "A cada 3 brainrots que você come, sobe um nível. Prêmio grátis em cada nível – o passe dobra e dá a gosma Neon.",
+  "passB": "Coma brainrots para subir de nível. Prêmio grátis em cada nível – o passe dobra e dá a gosma Neon.",
   "passProg": "Próximo nível: {n}/{m} comidos",
   "passBuy": "Pegar o passe",
   "raidComing": "{name} está entrando escondido na sua base!",

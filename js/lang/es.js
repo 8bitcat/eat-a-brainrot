@@ -125,7 +125,7 @@ export default {
   "dayN": "Día {n}",
   "claim": "¡Recógelo!",
   "claimed": "¡Vuelve mañana!",
-  "streakInfo": "{n} días seguidos: +{p} % de dinero",
+  "streakInfo": "{n} días jugados: +{p} % de dinero",
   "tabFriends": "Amigos",
   "friends": "Intercambia con amigos",
   "frIntro": "¡Intercambia brainrots con tus amigos! Consigue tu código de amigo y dáselo a un amigo.",
@@ -190,12 +190,10 @@ export default {
   "goEat": "🍴 ¡A COMER!",
   "bite": "¡ÑAM!",
   "nStreakKeep": [
-    "🔥 El día {n} te espera: ¡no pierdas tu racha!",
-    "Tu slime vuelve a tener hambre. ¿Racha de {n} días?",
+    "🔥 ¡El día {n} te espera!",
+    "Tu slime vuelve a tener hambre. ¿Listo para el día {n}?",
     "Puede que haya un brainrot raro en la cinta ahora mismo 👀 ¡Día {n}!"
   ],
-  "nStreakLast": "Última oportunidad hoy para tu racha de {n} días 🔥",
-  "nStreakRisk": "¡Tu racha de {n} días termina esta noche! Entra un momento para salvarla 🔥",
   "nDaily": [
     "🎁 ¡Tu regalo diario está listo!",
     "Un regalo te espera en Eat a Brainrot 🎁",
@@ -208,7 +206,7 @@ export default {
     "Tu slime te echa de menos… y se muere de hambre."
   ],
   "notifAskT": "¿Recordatorios?",
-  "notifAskB": "Podemos avisarte cuando tu regalo diario esté listo y cuando tu racha esté en peligro. Nunca de noche.",
+  "notifAskB": "Podemos avisarte cuando tu regalo diario esté listo. Nunca de noche.",
   "notifYes": "Sí, gracias",
   "notifNo": "Ahora no",
   "worlds": "Mundos",
@@ -340,7 +338,7 @@ export default {
   "offerLeft": "El doble de dinero termina en {t}",
   "awayDouble": "¡Con Ingresos dobles habrías conseguido {m}!",
   "pass": "Pase Slime",
-  "passB": "Cada 3 brainrots que comes es un nivel. Premio gratis en cada nivel; el pase lo duplica y te da el slime Neón.",
+  "passB": "Come brainrots para subir de nivel. Premio gratis en cada nivel; el pase lo duplica y te da el slime Neón.",
   "passProg": "Siguiente nivel: {n}/{m} comidos",
   "passBuy": "Consigue el pase",
   "raidComing": "¡{name} se cuela en tu base!",

@@ -2,7 +2,7 @@
 // Rullbandet i mitten bär brainrots som man köper. De går hem till ens hus och tjänar pengar på sin sockel.
 // Inne i sitt eget hus kan man hålla inne och ÄTA en brainrot som är mindre än en själv: man växer, och
 // växer man blir alla brainrots i basen mer värda (incomeMul) och man kan äta större.
-import { CREATURES, CR, POOL, RARITY, RAR_ORDER, GOLD, K, incomeMul, canEat, visR, visPlayer, MAP, HOUSE, HOUSES, SLOTS, SLOT_START, RIVAL_NAMES, RIVAL_COLORS } from './data.js';
+import { CREATURES, CR, POOL, RARITY, RAR_ORDER, GOLD, K, incomeMul, canEat, visR, visPlayer, MAP, HOUSE, HOUSES, SLOTS, SLOT_START, RIVAL_NAMES, RIVAL_COLORS, fartPlus } from './data.js';
 
 export function rng(seed) {   // mulberry32
   let a = seed >>> 0;
@@ -77,8 +77,9 @@ function spawnBelt(w, z = MAP.beltZ0) {
   });
   // finns inget på bandet som spelaren har råd med nu, kommer nästa ur det hen har råd med (83 brainrots gjorde
   // starten seg: första köpet dröjde 2 min)
+  // (bara det som inte har åkt förbi spelarens hus räknas, annars kunde en ny spelare vänta två minuter på nästa)
   const cash = w.player.money;
-  if (!w.belt.some((it) => it.price <= cash) && pool[0].price <= cash) pool.forEach((c, i) => { if (c.price > cash) ws[i] = 0; });
+  if (!w.belt.some((it) => it.price <= cash && it.z < HOUSES[0].z) && pool[0].price <= cash) pool.forEach((c, i) => { if (c.price > cash) ws[i] = 0; });
   const sum = ws.reduce((a, b) => a + b, 0); let x = w.R() * sum, k = 0; while (k < ws.length - 1 && x > ws[k]) { x -= ws[k]; k++; }
   const c = pool[k], gold = w.R() < w.gold * (w.goldMul || 1);
   const it = { id: w.nextId++, c, gold, x: (w.R() - 0.5) * 1.2, z, price: c.price * (gold ? GOLD.mul : 1), inc: c.inc * (gold ? GOLD.mul : 1), phase: w.R() * 10 };
@@ -166,7 +167,7 @@ export function step(w, dt, input = {}) {
     let ix = 0, iz = 0;
     if (o.bot) [ix, iz] = botThink(w, o, dt); else { ix = input.x || 0; iz = input.z || 0; }
     const m = Math.hypot(ix, iz); if (m > 1) { ix /= m; iz /= m; }
-    const sp = (o.bot ? 5.2 : 6 + (w.up.speed || 0) * 0.7) * (1 + Math.min(0.5, (o.r - K.START_R) * 0.08));
+    const sp = (o.bot ? 5.2 : 6 + fartPlus(w.up.speed || 0)) * (1 + Math.min(0.5, (o.r - K.START_R) * 0.08));
     const a = 1 - Math.exp(-dt * 12);
     o.vx += (ix * sp - o.vx) * a; o.vz += (iz * sp - o.vz) * a;
     o.x += o.vx * dt; o.z += o.vz * dt;
@@ -188,6 +189,12 @@ export function step(w, dt, input = {}) {
   // golv: tom bas och för lite pengar för den billigaste = man kan aldrig komma igång igen
   for (const o of w.owners) if (o.money < CREATURES[0].price && !o.slots.some(Boolean) && !w.walkers.some((k) => k.owner === o)) {
     w.events.push({ type: 'pity', owner: o, value: CREATURES[0].price - o.money }); o.money = CREATURES[0].price;
+  }
+
+  // tom bas: rivalerna hinner ofta före till det enda man har råd med, så då läggs en billig brainrot strax uppströms
+  if (!p.slots.some(Boolean) && w.t >= (w.tomT || 0) && !w.walkers.some((k) => k.owner === p)) {
+    w.tomT = w.t + 6;
+    if (!w.belt.some((it) => it.price <= p.money && it.z < p.z + 1 && it.z > p.z - 12)) spawnNear(w, p.z - K.BELT_SPEED * 2);
   }
 
   // inkomst

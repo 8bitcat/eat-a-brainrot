@@ -9,7 +9,7 @@ import { save, persist, dexAdd, dexCount, unseenDex, skinOpen, curSkin, PRODUCTS
   worldOpen, collHave, collDone, collReady, collBonus, claimColl, collValue, missionNow, missionDone, missionsReady, claimMission, missionValue, hatOpen, curHat,
   eventOn, eventGiftReady, claimEventGift, eventEaten, eventAte, eventGoalReady, claimEventGoal, goldChance, today,
   DM, dmDay, dmNeed, dmNow, dmDone, dmReady, dmValue, dmAdd, claimDm, PREST, prestReady, doPrest, offerWanted, offerLeft, offerStart, offerLive,
-  PASS, passStep, passValue, passReady, claimPass, dexSum } from './save.js';
+  PASS, passNeed, passStep, passValue, passReady, claimPass, dexSum, dubbelOk, dubbelVisad, bortaAndel } from './save.js';
 import { t, money, lang, setLang, LANGS, LANG_NAMES } from './i18n.js';
 import { sfx, unlock, playMusic, refreshMusic } from './audio.js';
 import { buy as iapBuy, restore, priceText, canBuy, startShop } from './shop.js';
@@ -284,8 +284,8 @@ function updateHud() {
   $('#tip').hidden = true;
   // 1.2: startpaketet som erbjudande (en gång, från dag 2 vid 1,5 m), med märke på Butik så länge det gäller
   $('#shopBadge').hidden = !offerLive();
-  if (offerWanted() && !save.offer.at && panelEl.hidden && $('#reward').hidden && !guideActive() && $('#boot').classList.contains('gone') && !Q.has('bot')) {
-    offerStart(); st8('erbjudande_visat');
+  if (offerWanted() && !save.offer.at && !erbjIPass && panelEl.hidden && $('#reward').hidden && !guideActive() && $('#boot').classList.contains('gone') && !Q.has('bot')) {
+    offerStart(); erbjIPass = true; st8('erbjudande_visat');
     ask(t('offerT'), t('offerB', { m: money(cashFor('starter', inc)) }), () => buyNow('starter', 'erbjudande'));
     $('#rwIcon').innerHTML = `<img class="offerSlime" src="${thumb('skin:gold')}" alt="">`; $('#rwOk').textContent = `${t('offerBtn')} · ${priceText('starter')}`; $('#rwNo').textContent = t('later');
   }
@@ -300,6 +300,7 @@ function updateHud() {
   updateRush();
 }
 let lastNudge = '';
+var erbjIPass = false;   // var: updateHud kan köras innan raden nås
 const told = new Set();
 function newsCheck(first) {
   for (const m of MISSIONS) if (missionDone(m) && !told.has('m' + m.id)) { told.add('m' + m.id); if (!first && !save.missions[m.id]) { sfx('star'); toast(t('missionDone')); } }
@@ -401,6 +402,7 @@ function handleEvents() {
     else if (ev.type === 'cant') {
       sfx('bump');
       if (ev.why === 'money') {
+        globalThis.balans8?.valutaSlut();
         // 1.2: tydligt när pengarna inte räcker – rutan skakar rött och det står hur mycket som fattas
         const it = world.target?.item, mb = $('.moneybox'); mb.classList.remove('broke'); void mb.offsetWidth; mb.classList.add('broke');
         act.animate([{ translate: '-9px 0' }, { translate: '9px 0' }, { translate: '-7px 0' }, { translate: '7px 0' }, { translate: '0 0' }], 450);
@@ -806,7 +808,7 @@ function openPanel(name, src) {
     {
       const n = passStep(), eaten = dexSum('eaten'), box = document.createElement('div'); box.className = 'pass';
       box.innerHTML = `<h4>${t('pass')} <small>${n}/${PASS.steps}</small></h4><p class="hint">${t('passB')}</p>` +
-        (n < PASS.steps ? `<small class="pprog">${t('passProg', { n: eaten % PASS.per, m: PASS.per })}</small><i class="bar"><i style="width:${Math.round((eaten % PASS.per) / PASS.per * 100)}%"></i></i>` : '');
+        (n < PASS.steps ? `<small class="pprog">${t('passProg', { n: eaten - passNeed(n), m: passNeed(n + 1) - passNeed(n) })}</small><i class="bar"><i style="width:${Math.round((eaten - passNeed(n)) / (passNeed(n + 1) - passNeed(n)) * 100)}%"></i></i>` : '');
       if (!save.kop.pass) {
         const b = document.createElement('button'); b.className = 'goo small gold'; b.style.margin = '8px auto'; b.style.display = 'flex'; b.textContent = `${t('passBuy')} · ${priceText('pass')}`;
         b.addEventListener('click', () => buyNow('pass', 'pass')); box.appendChild(b);
@@ -817,7 +819,7 @@ function openPanel(name, src) {
         const open = i < n, c = document.createElement('div'); c.className = 'pstep' + (open ? ' open' : '') + (i === n ? ' next' : '');
         c.innerHTML = `<b>${i + 1}</b>`;
         const mk = (prem) => {
-          const got = (prem ? save.pass.gotP : save.pass.got)[i], v = passValue(i, inc) * (prem ? 2 : 1), el = document.createElement('button');
+          const got = (prem ? save.pass.gotP : save.pass.got)[i], v = passValue(i, inc, prem), el = document.createElement('button');
           el.className = 'pr' + (prem ? ' prem' : '') + (got ? ' got' : open && (!prem || save.kop.pass) ? ' ready' : '');
           el.innerHTML = got ? ic('check') : prem && !save.kop.pass ? `${ic('lock')} ${money(v)}` : money(v);
           el.addEventListener('click', () => {
@@ -1110,6 +1112,7 @@ function updateGo() {
 
 // ================= loopen =================
 let last = performance.now(), hudT = 0, syncT = 0, speed = Q.has('fast') ? 4 : 1;
+let sistM = 0;   // balans8: storleken i hela meter är nivån
 function frame(now) {
   requestAnimationFrame(frame);
   const rdt = Math.min(0.05, (now - last) / 1000); last = now;
@@ -1124,7 +1127,8 @@ function frame(now) {
   for (let i = 0; i < speed; i++) { step(world, rdt, inp); handleEvents(); inp.act = false; }
   arrowTo = pickArrow();
   draw(rdt, now / 1000); updateCamera(rdt);
-  hudT -= rdt; if (hudT <= 0) { hudT = 0.1; updateHud(); }
+  globalThis.balans8?.tick(rdt);
+  hudT -= rdt; if (hudT <= 0) { hudT = 0.1; updateHud(); const m = Math.floor(sizeM(world.player.r)); if (m !== sistM) { sistM = m; globalThis.balans8?.niva(m); if (Object.keys(UPGRADES).every((k) => upLevel(k) >= UPGRADES[k].max)) globalThis.balans8?.ingetAttKopa(); } }
   updateMoney(rdt); guideTick();
   updateAction(); updateLabels(); updateGo();
   if (toastT > 0) { toastT -= rdt; if (toastT <= 0) { $('#toast').classList.remove('on'); if (toastQ.length) setTimeout(nextToast, 150); } }
@@ -1169,13 +1173,14 @@ lastEdible = CREATURES.filter((c) => canEat(world.player.r, c)).length;
 if (save.lastSeen > 0) {
   const away = (Date.now() - save.lastSeen) / 1000;
   if (away > 60) {
-    const earned = Math.round(incomeOf(world.player) * Math.min(away, K.OFFLINE_MAX) * K.OFFLINE_SHARE);
+    const earned = Math.round(incomeOf(world.player) * Math.min(away, K.OFFLINE_MAX) * bortaAndel());
     if (earned >= 1) {
       world.player.money += earned; sync();
       setTimeout(() => {
         sfx('win');
         // 1.2: utan Dubbel inkomst visas vad man hade fått med den, med en knapp direkt till köpet
-        if (!save.kop.double && save.days >= 2 && !Q.has('bot')) {
+        if (dubbelOk() && !Q.has('bot')) {
+          dubbelVisad(); erbjIPass = true;   // högst ett erbjudande per spelpass
           ask('+' + money(earned), t('away') + ' ' + t('awayT') + '\n' + t('awayDouble', { m: money(earned * 2) }), () => buyNow('double', 'borta'));
           $('#rwIcon').innerHTML = '<i class="coin" style="width:80px;height:80px"></i>'; $('#rwOk').textContent = `2× · ${priceText('double')}`; $('#rwNo').textContent = t('yay');
           st8('erbjudande_visat_dubbel');

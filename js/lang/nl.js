@@ -125,7 +125,7 @@ export default {
   "dayN": "Dag {n}",
   "claim": "Pak het!",
   "claimed": "Kom morgen terug!",
-  "streakInfo": "{n} dagen op rij: +{p}% geld",
+  "streakInfo": "{n} dagen gespeeld: +{p}% geld",
   "tabFriends": "Vrienden",
   "friends": "Ruilen met vrienden",
   "frIntro": "Ruil brainrots met je vrienden! Haal je vriendcode en geef hem aan een vriend.",
@@ -190,12 +190,10 @@ export default {
   "goEat": "🍴 GA ETEN!",
   "bite": "CHOMP!",
   "nStreakKeep": [
-    "🔥 Dag {n} wacht op je – houd je reeks vol!",
-    "Je slijm heeft weer honger. Dag {n} op rij?",
+    "🔥 Dag {n} wacht op je!",
+    "Je slijm heeft weer honger. Klaar voor dag {n}?",
     "Er kan nu een zeldzame brainrot op de band liggen 👀 Dag {n}!"
   ],
-  "nStreakLast": "Laatste kans vandaag voor je reeks van {n} dagen 🔥",
-  "nStreakRisk": "Je reeks van {n} dagen stopt vanavond! Kom even langs om hem te redden 🔥",
   "nDaily": [
     "🎁 Je dagelijkse cadeau staat klaar!",
     "Er wacht een cadeau in Eat a Brainrot 🎁",
@@ -208,7 +206,7 @@ export default {
     "Je slijm mist je… en het heeft vreselijke honger."
   ],
   "notifAskT": "Herinneringen?",
-  "notifAskB": "We laten je weten wanneer je dagelijkse cadeau klaarstaat en wanneer je reeks in gevaar is. Nooit 's nachts.",
+  "notifAskB": "We laten je weten wanneer je dagelijkse cadeau klaarstaat. Nooit 's nachts.",
   "notifYes": "Ja, graag",
   "notifNo": "Niet nu",
   "worlds": "Werelden",
@@ -340,7 +338,7 @@ export default {
   "offerLeft": "Dubbel geld eindigt over {t}",
   "awayDouble": "Met Dubbel inkomen had je {m} gekregen!",
   "pass": "Slijmpas",
-  "passB": "Elke 3 brainrots die je eet is een stap. Gratis beloning op elke stap – de pas verdubbelt ze en geeft het Neon-slijm.",
+  "passB": "Eet brainrots om de volgende stap te halen. Gratis beloning op elke stap – de pas verdubbelt ze en geeft het Neon-slijm.",
   "passProg": "Volgende stap: {n}/{m} gegeten",
   "passBuy": "Neem de pas",
   "raidComing": "{name} sluipt je basis binnen!",

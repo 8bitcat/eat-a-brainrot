@@ -126,7 +126,7 @@ export default {
   "dayN": "Ngày {n}",
   "claim": "Nhận!",
   "claimed": "Mai quay lại nhé!",
-  "streakInfo": "{n} ngày liên tiếp: +{p}% tiền",
+  "streakInfo": "Đã chơi {n} ngày: +{p}% tiền",
   "tabFriends": "Bạn bè",
   "friends": "Đổi với bạn bè",
   "frIntro": "Đổi brainrot với bạn bè! Lấy mã bạn bè rồi đưa cho một người bạn.",
@@ -191,12 +191,10 @@ export default {
   "goEat": "🍴 ĐI ĂN!",
   "bite": "NGOÀM!",
   "nStreakKeep": [
-    "🔥 Ngày {n} đang chờ – giữ chuỗi ngày nhé!",
-    "Slime của bạn lại đói rồi. Chuỗi ngày {n} nhé?",
+    "🔥 Ngày {n} đang chờ bạn!",
+    "Slime của bạn lại đói rồi. Sẵn sàng cho ngày {n} chưa?",
     "Có thể có brainrot hiếm trên băng chuyền ngay lúc này 👀 Ngày {n}!"
   ],
-  "nStreakLast": "Cơ hội cuối hôm nay cho chuỗi {n} ngày của bạn 🔥",
-  "nStreakRisk": "Chuỗi {n} ngày của bạn sẽ mất tối nay! Ghé vào cứu nó nhé 🔥",
   "nDaily": [
     "🎁 Quà hằng ngày đã sẵn sàng!",
     "Có quà đang chờ trong Eat a Brainrot 🎁",
@@ -209,7 +207,7 @@ export default {
     "Slime nhớ bạn lắm… và nó đang đói meo."
   ],
   "notifAskT": "Nhắc nhở?",
-  "notifAskB": "Chúng tôi có thể báo khi quà hằng ngày sẵn sàng và khi chuỗi ngày của bạn sắp mất. Không bao giờ báo vào ban đêm.",
+  "notifAskB": "Chúng tôi có thể báo khi quà hằng ngày sẵn sàng. Không bao giờ báo vào ban đêm.",
   "notifYes": "Có, nhé",
   "notifNo": "Để sau",
   "worlds": "Thế giới",
@@ -341,7 +339,7 @@ export default {
   "offerLeft": "Gấp đôi tiền kết thúc sau {t}",
   "awayDouble": "Với Thu nhập gấp đôi bạn đã nhận được {m}!",
   "pass": "Thẻ Slime",
-  "passB": "Cứ ăn 3 brainrot là lên một bậc. Mỗi bậc có quà miễn phí – thẻ nhân đôi quà và tặng slime Neon.",
+  "passB": "Ăn brainrot để lên bậc. Mỗi bậc có quà miễn phí – thẻ nhân đôi quà và tặng slime Neon.",
   "passProg": "Bậc tiếp theo: đã ăn {n}/{m}",
   "passBuy": "Mua thẻ",
   "raidComing": "{name} đang lẻn vào căn cứ của bạn!",

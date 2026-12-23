@@ -125,7 +125,7 @@ export default {
   "dayN": "Dzień {n}",
   "claim": "Bierz!",
   "claimed": "Wróć jutro!",
-  "streakInfo": "Dni z rzędu: {n} · +{p}% pieniędzy",
+  "streakInfo": "Dni gry: {n} · +{p}% pieniędzy",
   "tabFriends": "Znajomi",
   "friends": "Wymiana ze znajomymi",
   "frIntro": "Wymieniaj brainroty ze znajomymi! Zdobądź swój kod znajomego i daj go kumplowi.",
@@ -190,12 +190,10 @@ export default {
   "goEat": "🍴 IDŹ JEŚĆ!",
   "bite": "CHOMP!",
   "nStreakKeep": [
-    "🔥 Dzień {n} czeka – nie przerywaj serii!",
-    "Twój glut znowu jest głodny. Dzień {n} z rzędu?",
+    "🔥 Dzień {n} czeka na ciebie!",
+    "Twój glut znowu jest głodny. Czas na dzień {n}?",
     "Na taśmie może być teraz rzadki brainrot 👀 Dzień {n}!"
   ],
-  "nStreakLast": "Ostatnia szansa dziś, by utrzymać serię ({n} dni) 🔥",
-  "nStreakRisk": "Twoja seria ({n} dni) kończy się dziś wieczorem! Wpadnij i ją uratuj 🔥",
   "nDaily": [
     "🎁 Twój prezent dnia jest gotowy!",
     "W Eat a Brainrot czeka na ciebie prezent 🎁",
@@ -208,7 +206,7 @@ export default {
     "Twój glut tęskni… i umiera z głodu."
   ],
   "notifAskT": "Przypomnienia?",
-  "notifAskB": "Damy ci znać, gdy prezent dnia będzie gotowy i gdy twoja seria będzie zagrożona. Nigdy w nocy.",
+  "notifAskB": "Damy ci znać, gdy prezent dnia będzie gotowy. Nigdy w nocy.",
   "notifYes": "Tak, poproszę",
   "notifNo": "Nie teraz",
   "worlds": "Światy",
@@ -340,7 +338,7 @@ export default {
   "offerLeft": "Podwójne pieniądze kończą się za {t}",
   "awayDouble": "Z Podwójnym dochodem dostałbyś {m}!",
   "pass": "Przepustka Gluta",
-  "passB": "Co 3 zjedzone brainroty to jeden poziom. Darmowa nagroda na każdym poziomie – przepustka ją podwaja i daje glut Neon.",
+  "passB": "Jedz brainroty, aby wejść na kolejny poziom. Darmowa nagroda na każdym poziomie – przepustka ją podwaja i daje glut Neon.",
   "passProg": "Następny poziom: {n}/{m} zjedzonych",
   "passBuy": "Kup przepustkę",
   "raidComing": "{name} zakrada się do twojej bazy!",

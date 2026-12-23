@@ -125,7 +125,7 @@ export default {
   "dayN": "{n}. gün",
   "claim": "Al!",
   "claimed": "Yarın yine gel!",
-  "streakInfo": "Üst üste {n} gün: +%{p} para",
+  "streakInfo": "{n} gün oynadın: +%{p} para",
   "tabFriends": "Arkadaşlar",
   "friends": "Arkadaşlarla takas",
   "frIntro": "Arkadaşlarınla brainrot takas et! Arkadaş kodunu al ve bir arkadaşına ver.",
@@ -190,12 +190,10 @@ export default {
   "goEat": "🍴 HADİ YE!",
   "bite": "HAM!",
   "nStreakKeep": [
-    "🔥 {n}. gün seni bekliyor – serini sürdür!",
-    "Slime'ın yine acıktı. Üst üste {n}. gün?",
+    "🔥 {n}. gün seni bekliyor!",
+    "Slime'ın yine acıktı. {n}. güne hazır mısın?",
     "Şu an bantta nadir bir brainrot olabilir 👀 {n}. gün!"
   ],
-  "nStreakLast": "{n} günlük serin için bugün son şans 🔥",
-  "nStreakRisk": "{n} günlük serin bu gece bitiyor! Uğra ve kurtar 🔥",
   "nDaily": [
     "🎁 Günlük hediyen hazır!",
     "Eat a Brainrot'ta seni bir hediye bekliyor 🎁",
@@ -208,7 +206,7 @@ export default {
     "Slime'ın seni özledi… ve açlıktan ölüyor."
   ],
   "notifAskT": "Hatırlatıcılar?",
-  "notifAskB": "Günlük hediyen hazır olduğunda ve serin tehlikedeyken haber verebiliriz. Asla gece değil.",
+  "notifAskB": "Günlük hediyen hazır olduğunda haber verebiliriz. Asla gece değil.",
   "notifYes": "Evet, lütfen",
   "notifNo": "Şimdi değil",
   "worlds": "Dünyalar",
@@ -340,7 +338,7 @@ export default {
   "offerLeft": "İki kat para {t} sonra bitiyor",
   "awayDouble": "Çift gelir ile {m} kazanırdın!",
   "pass": "Balçık Pası",
-  "passB": "Yediğin her 3 brainrot bir basamak. Her basamakta ücretsiz ödül – pas onları ikiye katlar ve Neon balçığı verir.",
+  "passB": "Basamakları çıkmak için brainrot ye. Her basamakta ücretsiz ödül – pas onları ikiye katlar ve Neon balçığı verir.",
   "passProg": "Sonraki basamak: {n}/{m} yendi",
   "passBuy": "Pası al",
   "raidComing": "{name} üssüne gizlice giriyor!",

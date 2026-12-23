@@ -125,7 +125,7 @@ export default {
   "dayN": "Dag {n}",
   "claim": "Ta den!",
   "claimed": "Kom tilbake i morgen!",
-  "streakInfo": "{n} dager på rad: +{p} % penger",
+  "streakInfo": "{n} spilledager: +{p} % penger",
   "tabFriends": "Venner",
   "friends": "Bytt med venner",
   "frIntro": "Bytt brainrots med vennene dine! Skaff deg vennekoden din og gi den til en venn.",
@@ -190,12 +190,10 @@ export default {
   "goEat": "🍴 GÅ OG SPIS!",
   "bite": "CHOMP!",
   "nStreakKeep": [
-    "🔥 Dag {n} venter – hold rekka i live!",
-    "Slimet ditt er sultent igjen. Dag {n} på rad?",
+    "🔥 Dag {n} venter på deg!",
+    "Slimet ditt er sultent igjen. Klar for dag {n}?",
     "En sjelden brainrot kan være på båndet akkurat nå 👀 Dag {n}!"
   ],
-  "nStreakLast": "Siste sjanse i dag for rekka di på {n} dager 🔥",
-  "nStreakRisk": "Rekka di på {n} dager slutter i kveld! Stikk innom og redd den 🔥",
   "nDaily": [
     "🎁 Dagens gave er klar!",
     "En gave venter i Eat a Brainrot 🎁",
@@ -208,7 +206,7 @@ export default {
     "Slimet ditt savner deg… og det er skrubbsultent."
   ],
   "notifAskT": "Påminnelser?",
-  "notifAskB": "Vi kan si fra når dagens gave er klar og når rekka di er i fare. Aldri om natta.",
+  "notifAskB": "Vi kan si fra når dagens gave er klar. Aldri om natta.",
   "notifYes": "Ja takk",
   "notifNo": "Ikke nå",
   "worlds": "Verdener",
@@ -340,7 +338,7 @@ export default {
   "offerLeft": "Doble penger slutter om {t}",
   "awayDouble": "Med Dobbel inntekt hadde du fått {m}!",
   "pass": "Slimpasset",
-  "passB": "Hver tredje brainrot du spiser er et steg. Gratis belønning på hvert steg – passet dobler dem og gir Neon-slimet.",
+  "passB": "Spis brainrots for å nå neste steg. Gratis belønning på hvert steg – passet dobler dem og gir Neon-slimet.",
   "passProg": "Neste steg: {n}/{m} spist",
   "passBuy": "Skaff passet",
   "raidComing": "{name} sniker seg inn i basen din!",

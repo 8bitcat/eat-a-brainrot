@@ -22,7 +22,8 @@ const ok = (n, v) => console.log((v ? '✓ ' : '✗ ') + n);
 const shot = async (n) => { await p.waitForTimeout(350); await p.screenshot({ path: `${OUT}/${n}-${W}x${H}.png` }); };
 await p.goto(`http://localhost:${PORT}/index.html?seed=5&shot=1&rush=gold`); await p.waitForTimeout(3000);
 await shot('01-borta');
-ok('borta-rutan med Dubbel inkomst', await p.evaluate(() => /Dubbel inkomst/.test(document.querySelector('#rwText').textContent)));
+// balansen: ett erbjudande per start. Startpaketet visas nu, så bortarutan har inget erbjudande.
+ok('borta-rutan utan erbjudande', await p.evaluate(() => !/Dubbel inkomst/.test(document.querySelector('#rwText').textContent)));
 await p.click('#rwNo').catch(() => p.click('#rwOk')); await p.waitForTimeout(600);
 ok('erbjudandet visas (dag 2, 1,6 m)', await p.evaluate(() => !document.querySelector('#reward').hidden && !!window.__eab.save.offer.at));
 await shot('02-erbjudande'); await p.click('#rwNo'); await p.waitForTimeout(300);

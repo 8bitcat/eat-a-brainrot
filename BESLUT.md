@@ -2,6 +2,20 @@
 
 Rekommenderade val som tagits utan att fråga Carl (rules/appstore.md, autonom-korning.md). Nyast överst.
 
+## 2026-12-23 – Balansen (grenen balans, byggd på 1.3:s kod)
+
+- Priserna på figurerna stiger fortare från den tionde (`PRIS` i js/data.js). De första är oförändrade och inget är billigare än förut.
+- Belöningarna är andelar av de gamla minuterna (`BEL` i js/save.js): uppdrag 10 %, samlingar 15 %, dagens och gåvan 25 %, passets gratisrad 25 %.
+- Tiden borta: högst 2 h med en tiondel av takten (förut hälften), alltså 12 minuters inkomst.
+- Krafterna: bandtur 16 nivåer (10), fart 12 (8), mun 14 (8). Farten börjar på $200 (300).
+- Slempassets steg glesas ut (3, 17, 44 … 2 329 uppätna). Det köpta passet ger samma minuter som förut.
+- Gåvobonusen räknar speldagar och nollas aldrig. Notiserna om att något tar slut är borta. «Populär» är borta.
+- Högst ett erbjudande per start; Dubbel inkomst i bortarutan högst en gång i veckan.
+- Tom bas: en billig brainrot läggs strax uppströms, eftersom rivalerna hann före till det enda man hade råd med.
+- Äldre sparfiler räknas om en gång (`raknaOm`): pengarna höjs så att de räcker till samma figurer, och det som var klart betalas som förut.
+- Prov: `node tools/sparfil-balans.mjs <gammal js> <sparfiler.json>`, `node tools/balans-prov.mjs 5`.
+- **Släpps som självuppdatering 1.3.1 när 1.3 är ute.** 1.2 kan inte ta emot den.
+
 ## 2026-12-23 – 1.3 (bygge 11) inskickad till App Review
 - 07:01 · reviewSubmission `a19e19c0-eb05-4b06-b66f-f3629b8c7ea7`, WAITING_FOR_REVIEW, AFTER_APPROVAL. Kina avstängt, inga priser ändrade.
 - **Rättelse:** versionen väntar inte på PPO-testet. En ny version avbryter det inte (kollat hos Apple på två andra spel).

@@ -26,8 +26,7 @@ export function plan(now = Date.now()) {
   if (N.streak && save.streak.n >= 1) {
     if (playedToday) {
       out.push({ id: IDS.streak, prio: 0, t: at(1, 18, 0), body: rot('nStreakKeep', save.streak.n).replace('{n}', save.streak.n + 1), data: { open: 'play' } });
-      if (save.streak.n >= 3) out.push({ id: IDS.streak2, prio: 0, t: at(1, 20, 15), body: t('nStreakLast').replace('{n}', save.streak.n), data: { open: 'play' } });
-    } else if (new Date(now).getHours() < 20) out.push({ id: IDS.streak, prio: 0, t: Math.max(now + 45 * 60000, at(0, 18)), body: t('nStreakRisk').replace('{n}', save.streak.n), data: { open: 'play' } });
+    }   // ingen notis om att något går förlorat: en missad dag tar inte bort något (streak2 finns kvar i IDS så att gamla notiser avbokas)
   }
   if (N.daily) {
     out.push({ id: IDS.daily, prio: 1, t: dailyReady() ? now + 3 * H : at(1, 10), body: rot('nDaily', save.daily.step), data: { open: 'daily' } });

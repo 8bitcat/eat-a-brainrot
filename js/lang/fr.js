@@ -125,7 +125,7 @@ export default {
   "dayN": "Jour {n}",
   "claim": "Prends-le !",
   "claimed": "Reviens demain !",
-  "streakInfo": "{n} jours d’affilée : +{p} % d’argent",
+  "streakInfo": "{n} jours joués : +{p} % d’argent",
   "tabFriends": "Amis",
   "friends": "Échange avec tes amis",
   "frIntro": "Échange des brainrots avec tes amis ! Obtiens ton code ami et donne-le à un ami.",
@@ -190,12 +190,10 @@ export default {
   "goEat": "🍴 VA MANGER !",
   "bite": "CROC !",
   "nStreakKeep": [
-    "🔥 Le jour {n} t’attend – garde ta série en vie !",
-    "Ton slime a encore faim. Série de {n} jours ?",
+    "🔥 Le jour {n} t’attend !",
+    "Ton slime a encore faim. Prêt pour le jour {n} ?",
     "Un brainrot rare est peut-être sur le tapis en ce moment 👀 Jour {n} !"
   ],
-  "nStreakLast": "Dernière chance aujourd’hui pour ta série de {n} jours 🔥",
-  "nStreakRisk": "Ta série de {n} jours s’arrête ce soir ! Passe vite pour la sauver 🔥",
   "nDaily": [
     "🎁 Ton cadeau du jour est prêt !",
     "Un cadeau t’attend dans Eat a Brainrot 🎁",
@@ -208,7 +206,7 @@ export default {
     "Ton slime s’ennuie de toi… et il meurt de faim."
   ],
   "notifAskT": "Des rappels ?",
-  "notifAskB": "On peut te prévenir quand ton cadeau du jour est prêt et quand ta série est en danger. Jamais la nuit.",
+  "notifAskB": "On peut te prévenir quand ton cadeau du jour est prêt. Jamais la nuit.",
   "notifYes": "Oui, merci",
   "notifNo": "Pas maintenant",
   "worlds": "Mondes",
@@ -340,7 +338,7 @@ export default {
   "offerLeft": "L'argent doublé se termine dans {t}",
   "awayDouble": "Avec Revenus doublés, tu aurais eu {m} !",
   "pass": "Pass Slime",
-  "passB": "Tous les 3 brainrots mangés, tu montes d'un palier. Récompense gratuite à chaque palier – le pass la double et donne le slime Néon.",
+  "passB": "Mange des brainrots pour monter de palier. Récompense gratuite à chaque palier – le pass la double et donne le slime Néon.",
   "passProg": "Palier suivant : {n}/{m} mangés",
   "passBuy": "Prendre le pass",
   "raidComing": "{name} se faufile dans ta base !",
