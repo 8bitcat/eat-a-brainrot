@@ -94,7 +94,7 @@ export class B {
     for (const g of this.parts) {
       const ly = g.userData.lyser; if (ly >= 1) continue;
       const P = g.attributes.position.array, N = g.attributes.normal.array, C = g.attributes.color.array, bs = g.boundingSphere;
-      const nara = this.sdf.filter((f) => f.i !== g.userData.i && f.c.distanceTo(bs.center) < f.r + bs.radius + D);
+      const nara = bs.radius > 2.4 ? [] : this.sdf.filter((f) => f.i !== g.userData.i && f.c.distanceTo(bs.center) < f.r + bs.radius + D);
       for (let i = 0; i < P.length; i += 3) {
         const nx = N[i], ny = N[i + 1], nz = N[i + 2], x = P[i] + nx * D, y = P[i + 1] + ny * D, z = P[i + 2] + nz * D; let o = 0;
         for (const f of nara) {
@@ -104,7 +104,7 @@ export class B {
           else { const q = Math.hypot(a, c) - F[1], h = Math.abs(b) - F[2]; d = Math.hypot(Math.max(q, 0), Math.max(h, 0)) + Math.min(0, Math.max(q, h)); }
           const v = 1 - d * f.k / D; if (v > 0) o += Math.min(1, v) * 0.75;
         }
-        const mark = Math.max(0, 1 - (P[i + 1] - y0) / (H * 0.3)) * 0.22 * (0.6 - ny * 0.4);
+        const mark = bs.radius > 2.4 ? 0 : Math.max(0, 1 - (P[i + 1] - y0) / (H * 0.3)) * 0.22 * (0.6 - ny * 0.4);
         o = Math.min(0.85, o * 0.72 + mark) * (1 - ly);
         const topp = 0.97 + ny * 0.07 + ((P[i + 1] - y0) / H - 0.5) * 0.12, l = ly ? 1 + (topp - 1) * (1 - ly) : topp;
         C[i] *= l * (1 - o * 0.6); C[i + 1] *= l * (1 - o * 0.72); C[i + 2] *= l * (1 - o * 0.5);

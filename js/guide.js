@@ -25,7 +25,7 @@ export function startGuide(ctx) {
   C = ctx;
   if (C.save.guide == null) C.save.guide = C.isNew() ? 0 : -1;
   root = document.createElement('div'); root.id = 'guide'; root.hidden = true;
-  root.innerHTML = '<div class="gblock"></div><div class="gring"></div><div class="ghand">👆</div>'
+  root.innerHTML = '<div class="gblock"></div><div class="gring"></div><div class="ghand"><i class="ic ic-hand"></i></div>'
     + '<div class="gbub"><p></p><div class="gbtns"><button class="goo small" data-g="next"></button><button class="gskip" data-g="skip"></button></div></div>';
   document.body.appendChild(root);
   [block, ring, hand, bub] = ['.gblock', '.gring', '.ghand', '.gbub'].map((s) => root.querySelector(s));

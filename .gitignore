@@ -6,3 +6,6 @@ app/out/
 .DS_Store
 
 .vscode/
+
+# tillfälliga skärmbilder
+tools/out/

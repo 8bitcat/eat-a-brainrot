@@ -27,7 +27,7 @@ Styrning: dra var som helst (eller WASD/piltangenter), knappen nere till höger 
 ```
 node tools/economy.mjs [minuter] [ätkvot]          # ekonomin med en perfekt bot, utan grafik
 node tools/shot.mjs start|bot|base|belt|eat|panel:<namn> [bredd] [höjd]   # skärmbild (servern måste köra)
-node tools/shot-models.mjs cr|prop [vinkel] [id,id] [namn]   # modellerna (alla eller valda)
+node tools/omritning.mjs cr|prop [vinkel] [id,id] [namn]   # modellerna (alla eller valda)
 node tools/dbg.mjs "<uttryck>"                      # kör ett uttryck i sidan
 ```
 

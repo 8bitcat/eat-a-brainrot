@@ -1,9 +1,10 @@
-// Eat a Brainrot 0.2 – rullbandsvärlden: grafik (low poly), styrning, HUD och rutor. Logiken ligger i game.js.
+// Eat a Brainrot 0.2 – rullbandsvärlden: grafik (js/scenery.js, js/models.js), styrning, HUD och rutor. Logiken ligger i game.js.
 import * as THREE from 'three';
 import { CREATURES, CR, POOL, WORLDS, COLLECTIONS, MISSIONS, HATS, EVENT, RARITY, RAR_ORDER, K, MAP, HOUSE, HOUSES, SLOTS, SLOT_START, UPGRADES, upCost, SKINS, HOUSE_COLORS, visR, visPlayer, canEat } from './data.js';
 import { createWorld, step, slotPos, toWorld, inHouse, incomeOf, mulOf, nextGoal, sizeM, slotPrice, receive, giveAway, spawnNear, twinOf, RAID_CD } from './game.js';
 import * as FR from './friends.js';
-import { CREATURE_MODELS, PROP_MODELS, HAT_MODELS, makeChomp } from './models.js';
+import { CREATURE_MODELS, HAT_MODELS, makeChomp, goldMaterial, studio, LJUS } from './models.js';
+import { LAM, flat, mesh, buildWorld, initScenery, pedestals, sockelMat, beltTexture, tick } from './scenery.js';
 import { save, persist, dexAdd, dexCount, unseenDex, skinOpen, curSkin, PRODUCTS, cashFor, incomeBoost, luckBoost, setIncomeSource, dailyReady, claimDaily, dailyValue, DAILY, streakBonus, markStreak,
   worldOpen, collHave, collDone, collReady, collBonus, claimColl, collValue, missionNow, missionDone, missionsReady, claimMission, missionValue, hatOpen, curHat,
   eventOn, eventGiftReady, claimEventGift, eventEaten, eventAte, eventGoalReady, claimEventGoal, goldChance, today,
@@ -41,124 +42,14 @@ const sun = new THREE.DirectionalLight(0xfff4e0, 2.0); sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -34, right: 34, top: 34, bottom: -34, near: 1, far: 120 }); sun.shadow.bias = -0.0005;
 scene.add(sun, sun.target);
 
-const LAM = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });
-const GOLDM = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true, color: 0xffd24a, emissive: 0x5a3a00 });
-const matCache = {};
-const flat = (c) => matCache[c] || (matCache[c] = new THREE.MeshLambertMaterial({ color: c, flatShading: true }));
-const crGeo = {}; for (const c of CREATURES) crGeo[c.id] = (CREATURE_MODELS[c.id] || CREATURE_MODELS.toast)();
-const prGeo = {}; for (const k of Object.keys(PROP_MODELS)) prGeo[k] = PROP_MODELS[k]();
-const mesh = (geo, mat, cast = true) => { const m = new THREE.Mesh(geo, mat); m.castShadow = cast; m.receiveShadow = true; return m; };
-let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const shade = (c, k) => { const a = new THREE.Color(c); return (k > 0 ? a.lerp(new THREE.Color(0xffffff), k) : a.multiplyScalar(1 + k)).getHex(); };
-
-// ---------- den fasta världen ----------
-// 1.1: två världar med var sitt utseende. Allt fast ligger i worldG, så att en resa kan riva och bygga om världen.
-const THEMES = {
-  1: { sky: 0xbfe9ff, fog: [70, 150], hemi: [0xffffff, 0x88aa66, 1.6], sun: [0xfff4e0, 2.0], ground: [0x7fd45b, 0x74cc52, 0x88dc62], hill: 6, path: 0xf3d98b, belt: 0x3a3a4e, beltTop: ['#2e2e3e', '#55557a'], rail: 0xffcf3a, stud: 0x2b1240, portal: [0x9a6bff, 0xff7ab6], ped: 0xf3eee6 },
-  2: { sky: 0x1d1440, fog: [90, 190], hemi: [0xe0d6ff, 0x5a4a7a, 1.55], sun: [0xf0ecff, 2.2], ground: [0x9a96b8, 0x8f8bae, 0xa5a1c2], hill: 9, path: 0xd6cdf2, belt: 0x26264a, beltTop: ['#1c1c3a', '#3affd8'], rail: 0x3affd8, stud: 0xff5ad8, portal: [0x3affd8, 0xff5ad8], ped: 0xe4e0f6, stars: true },
-};
-let worldG = null, theme = THEMES[1];
-const wadd = (o) => { worldG.add(o); return o; };
-function buildWorld(n = 1) {
-  if (worldG) scene.remove(worldG);
-  worldG = new THREE.Group(); scene.add(worldG); theme = THEMES[n] || THEMES[1]; seed = n === 1 ? 11 : 2011;
-  scene.background = new THREE.Color(theme.sky); scene.fog = new THREE.Fog(theme.sky, theme.fog[0], theme.fog[1]);
-  hemi.color.setHex(theme.hemi[0]); hemi.groundColor.setHex(theme.hemi[1]); hemi.intensity = theme.hemi[2];
-  sun.color.setHex(theme.sun[0]); sun.intensity = theme.sun[1];
-  const W = MAP.halfX * 2 + 70, D = MAP.halfZ * 2 + 70;
-  const g = new THREE.PlaneGeometry(W, D, 50, 90).rotateX(-PI / 2).toNonIndexed();
-  const pos = g.attributes.position, cols = new Float32Array(pos.count * 3), c = new THREE.Color();
-  for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), z = pos.getZ(i), e = Math.max(0, Math.abs(x) - MAP.halfX - 2); pos.setY(i, e > 0 ? Math.min(theme.hill, e * 0.35) + (Math.sin(x * 0.7) + Math.cos(z * 0.5)) * 0.4 * Math.min(1, e / 4) : 0); }
-  for (let i = 0; i < pos.count; i += 3) { c.setHex(theme.ground[(rnd() * 3) | 0]); for (let k = 0; k < 3; k++) { cols[(i + k) * 3] = c.r; cols[(i + k) * 3 + 1] = c.g; cols[(i + k) * 3 + 2] = c.b; } }
-  g.setAttribute('color', new THREE.BufferAttribute(cols, 3)); g.computeVertexNormals();
-  const ground = new THREE.Mesh(g, LAM); ground.receiveShadow = true; wadd(ground);
-  // stigar från bandet till varje hus
-  for (const h of HOUSES) {
-    const x0 = MAP.beltHalfW + 0.5, x1 = Math.abs(h.x) - HOUSE.w / 2, len = x1 - x0;
-    const p = mesh(new THREE.BoxGeometry(len, 0.06, 5), flat(theme.path), false); p.position.set(Math.sign(h.x) * (x0 + len / 2), 0.03, h.z); wadd(p);
-  }
-  buildBelt(); buildHouses(); if (n === 2) buildMoonDecor(); else buildDecor();
-}
-let beltTex = null;
-function buildBelt() {
-  const L = MAP.beltZ1 - MAP.beltZ0, bw = MAP.beltHalfW * 2, zc = (MAP.beltZ0 + MAP.beltZ1) / 2;
-  const base = mesh(new THREE.BoxGeometry(bw + 1, 0.5, L), flat(theme.belt)); base.position.set(0, 0.25, zc); wadd(base);
-  const cv = document.createElement('canvas'); cv.width = 64; cv.height = 64; const x = cv.getContext('2d');
-  x.fillStyle = theme.beltTop[0]; x.fillRect(0, 0, 64, 64); x.fillStyle = theme.beltTop[1];
-  x.beginPath(); x.moveTo(8, 22); x.lineTo(32, 44); x.lineTo(56, 22); x.lineTo(56, 32); x.lineTo(32, 54); x.lineTo(8, 32); x.fill();
-  beltTex = new THREE.CanvasTexture(cv); beltTex.wrapS = beltTex.wrapT = THREE.RepeatWrapping; beltTex.repeat.set(1, L / bw); beltTex.colorSpace = THREE.SRGBColorSpace;
-  const top = new THREE.Mesh(new THREE.PlaneGeometry(bw, L).rotateX(-PI / 2), new THREE.MeshLambertMaterial({ map: beltTex })); top.position.set(0, 0.51, zc); top.receiveShadow = true; wadd(top);
-  for (const s of [-1, 1]) {
-    const r = mesh(new THREE.BoxGeometry(0.4, 0.45, L), flat(theme.rail)); r.position.set(s * (MAP.beltHalfW + 0.3), 0.6, zc); wadd(r);
-    for (let z = MAP.beltZ0 + 2; z < MAP.beltZ1; z += 4) { const b = mesh(new THREE.BoxGeometry(0.42, 0.47, 0.5), flat(theme.stud), false); b.position.set(s * (MAP.beltHalfW + 0.3), 0.6, z); wadd(b); }
-  }
-  // portaler i båda ändar
-  for (const z of [MAP.beltZ0, MAP.beltZ1]) {
-    const g = new THREE.Group(); g.position.set(0, 0, z);
-    for (const s of [-1, 1]) { const p = mesh(new THREE.BoxGeometry(1.2, 5, 1.6), flat(theme.portal[0])); p.position.set(s * (MAP.beltHalfW + 1.1), 2.5, 0); g.add(p); }
-    const top = mesh(new THREE.BoxGeometry(bw + 3.6, 1.3, 1.8), flat(theme.portal[1])); top.position.y = 5.4; g.add(top);
-    const hole = new THREE.Mesh(new THREE.PlaneGeometry(bw + 1, 4.8), new THREE.MeshBasicMaterial({ color: 0x2b1240, side: THREE.DoubleSide })); hole.position.set(0, 2.9, 0); g.add(hole);
-    wadd(g);
-  }
-}
-const pedestals = [];   // [hus][sockel] = { top, lock }
-function buildHouses() {
-  HOUSES.forEach((h, hi) => {
-    const col = HOUSE_COLORS[hi], g = new THREE.Group(); g.position.set(h.x, 0, h.z); wadd(g);
-    const fl = mesh(new THREE.BoxGeometry(HOUSE.w, 0.25, HOUSE.d), flat(shade(col, 0.65)), false); fl.position.y = 0.12; g.add(fl);
-    const wm = flat(col), dark = flat(shade(col, -0.25)), hw = HOUSE.w / 2, hd = HOUSE.d / 2;
-    const back = mesh(new THREE.BoxGeometry(0.5, HOUSE.wallH, HOUSE.d + 0.5), wm); back.position.set(h.side * hw, HOUSE.wallH / 2, 0); g.add(back);
-    for (const s of [-1, 1]) {
-      const side = mesh(new THREE.BoxGeometry(HOUSE.w, HOUSE.wallH, 0.5), wm); side.position.set(0, HOUSE.wallH / 2, s * hd); g.add(side);
-      const pil = mesh(new THREE.BoxGeometry(0.9, HOUSE.wallH + 1.6, 0.9), dark); pil.position.set(-h.side * hw, (HOUSE.wallH + 1.6) / 2, s * hd); g.add(pil);
-      const cap = mesh(new THREE.ConeGeometry(0.75, 0.9, 4), flat(0xffcf3a)); cap.position.set(-h.side * hw, HOUSE.wallH + 2.05, s * hd); cap.rotation.y = PI / 4; g.add(cap);
-    }
-    const beam = mesh(new THREE.BoxGeometry(0.6, 0.5, HOUSE.d), dark, false);beam.position.set(-h.side * hw, HOUSE.wallH + 1.4, 0); g.add(beam);
-    pedestals[hi] = SLOTS.map((s, i) => {
-      const [x, z] = slotPos(hi, i);
-      const ped = mesh(new THREE.CylinderGeometry(0.95, 1.1, 0.45, 6), flat(theme.ped)); ped.position.set(x, 0.35, z); wadd(ped);
-      const top = mesh(new THREE.CylinderGeometry(1.0, 1.0, 0.1, 6), flat(col), false); top.position.set(x, 0.6, z); wadd(top);
-      const lock = new THREE.Group(); lock.position.set(x, 0.95, z);
-      lock.add(mesh(new THREE.BoxGeometry(0.6, 0.5, 0.3), flat(0xffcf3a)));
-      const la = mesh(new THREE.TorusGeometry(0.2, 0.07, 4, 8, PI), flat(0x9aa3b0)); la.position.y = 0.25; lock.add(la);
-      wadd(lock); lock.visible = false;
-      return { top, lock };
-    });
-  });
-}
+scene.environment = studio(renderer);
+const GOLDM = goldMaterial();
+// modellerna byggs första gången de behövs (109 stycken på en gång gav lång starttid)
+const lat = (f) => new Proxy({}, { get: (o, k) => o[k] || (o[k] = f(k)) });
+const crGeo = lat((id) => (CREATURE_MODELS[id] || CREATURE_MODELS.toast)());
+initScenery({ scene, hemi, sun });
 function refreshPedestals() {
-  for (const o of world.owners) pedestals[o.house].forEach((p, i) => { const open = i < o.open; p.lock.visible = !open; p.top.material = flat(open ? HOUSE_COLORS[o.house] : 0x9a93a8); });
-}
-const putProp = (k, x, z, s = 1, ry = rnd() * PI * 2) => { const m = mesh(prGeo[k], LAM); m.position.set(x, 0, z); m.scale.setScalar(s); m.rotation.y = ry; wadd(m); return m; };
-const freeAt = (x, z, pad) => Math.abs(x) > MAP.beltHalfW + pad && !HOUSES.some((h) => Math.abs(h.x - x) < HOUSE.w / 2 + pad && Math.abs(h.z - z) < HOUSE.d / 2 + pad);
-function buildDecor() {
-  const put = putProp, free = freeAt;
-  // modellerna är normerade till radie 1: skalan = radien i meter
-  for (let i = 0; i < 80; i++) { const side = rnd() < 0.5 ? -1 : 1, x = side * (MAP.halfX + 1 + rnd() * 16), z = (rnd() - 0.5) * (MAP.halfZ * 2 + 40); put(rnd() < 0.7 ? 'tree' : 'bush', x, z, 1.8 + rnd() * 1.6); }
-  for (let i = 0; i < 26; i++) { const side = rnd() < 0.5 ? -1 : 1, x = side * (HOUSE.w / 2 + 14 + 3 + rnd() * 12), z = (rnd() - 0.5) * MAP.halfZ * 2; if (free(x, z, 2)) put(rnd() < 0.6 ? 'tree' : 'bush', x, z, 1.4 + rnd()); }
-  for (let i = 0; i < 110; i++) { const x = (rnd() - 0.5) * MAP.halfX * 2, z = (rnd() - 0.5) * MAP.halfZ * 2; if (free(x, z, 1.5)) put('flower', x, z, 0.3 + rnd() * 0.2); }
-  for (let z = MAP.beltZ0 + 6; z < MAP.beltZ1 - 4; z += 7) for (const s of [-1, 1]) if (!HOUSES.some((h) => Math.abs(h.z - z) < 4)) put('bush', s * (MAP.beltHalfW + 1.7), z, 0.8);
-  put('fountain', -27, -45, 2.4); put('fountain', 27, 45, 2.4); put('kiosk', 26, -15, 1.6, -PI / 2); put('kiosk', -26, 15, 1.6, PI / 2);
-  for (const [x, z] of [[-27, 15], [27, -15], [-8, -47], [8, 47]]) put('bench', x, z + 3, 1.1, x < 0 ? PI / 2 : -PI / 2);
-}
-// Månbasen: kratrar, kristaller, glaskupoler, antenner och lampor; stjärnhimmel och jorden på himlen
-function buildMoonDecor() {
-  const put = putProp, free = freeAt;
-  for (let i = 0; i < 70; i++) { const side = rnd() < 0.5 ? -1 : 1, x = side * (MAP.halfX + 1 + rnd() * 16), z = (rnd() - 0.5) * (MAP.halfZ * 2 + 40); const k = rnd(); put(k < 0.45 ? 'rock' : k < 0.75 ? 'crystal' : 'crater', x, z, k < 0.75 ? 1.6 + rnd() * 2.2 : 2.5 + rnd() * 2); }
-  for (let i = 0; i < 30; i++) { const side = rnd() < 0.5 ? -1 : 1, x = side * (HOUSE.w / 2 + 14 + 3 + rnd() * 12), z = (rnd() - 0.5) * MAP.halfZ * 2; if (free(x, z, 2)) put(rnd() < 0.5 ? 'crater' : 'rock', x, z, 1.2 + rnd() * 1.3); }
-  for (let i = 0; i < 70; i++) { const x = (rnd() - 0.5) * MAP.halfX * 2, z = (rnd() - 0.5) * MAP.halfZ * 2; if (free(x, z, 1.5)) put(rnd() < 0.5 ? 'crystal' : 'rock', x, z, 0.25 + rnd() * 0.25); }
-  for (let z = MAP.beltZ0 + 6; z < MAP.beltZ1 - 4; z += 9) for (const s of [-1, 1]) if (!HOUSES.some((h) => Math.abs(h.z - z) < 4)) put('lamp', s * (MAP.beltHalfW + 1.7), z, 1, s < 0 ? 0 : PI);
-  put('dome', -27, -45, 3.2); put('dome', 27, 45, 3.2); put('antenna', 26, -15, 2.2, -PI / 2); put('antenna', -26, 15, 2.2, PI / 2);
-  for (const [x, z] of [[-27, 15], [27, -15], [-8, -47], [8, 47]]) put('flag', x, z + 3, 1.3, x < 0 ? PI / 2 : -PI / 2);
-  // stjärnor på en stor kupol och jorden långt borta
-  const n = 900, sp = new Float32Array(n * 3);
-  for (let i = 0; i < n; i++) { const a = rnd() * PI * 2, h = 0.15 + rnd() * 0.85, R = 260; sp[i * 3] = Math.cos(a) * R * Math.sqrt(1 - h * h); sp[i * 3 + 1] = h * R; sp[i * 3 + 2] = Math.sin(a) * R * Math.sqrt(1 - h * h); }
-  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
-  const stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 1.6, sizeAttenuation: false, fog: false })); stars.userData.follow = true; wadd(stars);
-  const earth = new THREE.Group(); earth.userData.follow = true;
-  const em = new THREE.Mesh(new THREE.IcosahedronGeometry(22, 2), new THREE.MeshBasicMaterial({ color: 0x3a8adf, fog: false })); earth.add(em);
-  for (const [x, y, z, r] of [[8, 6, 18, 9], [-10, -4, 17, 8], [2, -12, 16, 7], [-4, 12, 16, 6]]) { const l = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), new THREE.MeshBasicMaterial({ color: 0x5fd060, fog: false })); l.position.set(x, y, z); l.scale.set(1, 1, 0.35); earth.add(l); }
-  earth.position.set(-60, 120, -190); earth.lookAt(0, 0, 0); wadd(earth);
+  for (const o of world.owners) pedestals[o.house].forEach((p, i) => { const open = i < o.open; p.lock.visible = !open; p.top.material = sockelMat(open ? HOUSE_COLORS[o.house] : 0xb4a8c4); });
 }
 
 // ---------- det som rör sig ----------
@@ -190,7 +81,7 @@ function setPlayerHat() {
 
 // smulor
 const PCAP = 240, parts = [];
-const pMesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.5, 0), new THREE.MeshLambertMaterial({ flatShading: true }), PCAP);
+const pMesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.5, 2), new THREE.MeshStandardMaterial({ roughness: 0.35, envMapIntensity: 0.5 }), PCAP);
 pMesh.setColorAt(0, new THREE.Color(1, 1, 1)); pMesh.frustumCulled = false; pMesh.count = 0; scene.add(pMesh);
 function burst(x, y, z, s, cols, n = 12) {
   for (let i = 0; i < n; i++) { if (parts.length >= PCAP) parts.shift(); const a = Math.random() * PI * 2, v = 2 + Math.random() * 3; parts.push({ x, y, z, vx: Math.cos(a) * v, vy: 3 + Math.random() * 4, vz: Math.sin(a) * v, life: 0.8, s: s * (0.12 + Math.random() * 0.12), c: new THREE.Color(cols[i % cols.length]) }); }
@@ -206,11 +97,9 @@ function drawParts(dt) {
   pMesh.count = n; pMesh.instanceMatrix.needsUpdate = true; if (pMesh.instanceColor) pMesh.instanceColor.needsUpdate = true;
 }
 const crumbCache = {};
-function crumbs(id) {   // smulor i brainrotens egna färger (de mest använda vertexfärgerna)
+function crumbs(id) {   // smulor i brainrotens egna färger (de största ytorna)
   if (crumbCache[id]) return crumbCache[id];
-  const a = crGeo[id].attributes.color.array, n = {};
-  for (let i = 0; i < a.length; i += 9) { const k = ((a[i] * 255) << 16) | ((a[i + 1] * 255) << 8) | (a[i + 2] * 255); n[k] = (n[k] || 0) + 1; }
-  const top = Object.entries(n).sort((x, y) => y[1] - x[1]).map(([k]) => +k).filter((k) => k !== 0xffffff && k !== 0x1a1020).slice(0, 4);
+  const top = crGeo[id].userData.farger.filter((k) => k !== 0xffffff && k !== 0x22142e).slice(0, 4);
   return (crumbCache[id] = top.length ? top : [0xffe14d, 0xff7ab6]);
 }
 const gulps = [];   // brainrots som just slukas
@@ -221,8 +110,8 @@ let world = null;
 const upNow = () => ({ luck: save.up.luck + luckBoost(), speed: save.up.speed, mouth: save.up.mouth });
 const rings = [];
 function buildRings() {   // gröna ringar under spelarens socklar: den här kan du äta
-  const geo = new THREE.TorusGeometry(1.15, 0.12, 4, 12).rotateX(PI / 2), mat = new THREE.MeshBasicMaterial({ color: 0x7dff6a });
-  SLOTS.forEach((_, i) => { const [x, z] = slotPos(0, i), r = new THREE.Mesh(geo, mat); r.position.set(x, 0.66, z); r.visible = false; scene.add(r); rings.push(r); });
+  const geo = new THREE.TorusGeometry(1.2, 0.09, 8, 40).rotateX(PI / 2), mat = new THREE.MeshBasicMaterial({ color: 0x8dff72 });
+  SLOTS.forEach((_, i) => { const [x, z] = slotPos(0, i), r = new THREE.Mesh(geo, mat); r.position.set(x, 0.62, z); r.visible = false; scene.add(r); rings.push(r); });
 }
 function startWorld() {
   if (!worldOpen(save.world)) save.world = 1;
@@ -260,7 +149,7 @@ function bigBang() {
   buildWorld(1); startWorld(); camX = world.player.x; camZ = world.player.z; lastEdible = CREATURES.filter((c) => canEat(world.player.r, c)).length;
   if (!panelEl.hidden) closePanel();
   sfx('win'); shake = 0.5; burst(world.player.x, 1.5, world.player.z, 2, [0xffcf3a, 0xff7ab6, 0x9be24f, 0xffffff], 40);
-  setTimeout(() => reward('<div class="boom big">💥</div>', t('prestT'), t('prestDone', { p: Math.round(PREST.bonus * 100 * save.prest) })), 600);
+  setTimeout(() => reward('<div class="boom big"><i class="ic ic-boom"></i></div>', t('prestT'), t('prestDone', { p: Math.round(PREST.bonus * 100 * save.prest) })), 600);
 }
 // 1.2: ny storlek firas ordentligt – en stor skylt med det man nu kan äta
 function celebrate(c) {
@@ -284,7 +173,7 @@ function updateRush() {
   world.goldMul = r?.kind === 'gold' ? 14 : 1; world.beltMul = r?.kind === 'big' ? 2 : 1;
   const luck = upNow().luck + (r?.kind === 'big' ? 6 : 0); if (world.up.luck !== luck) world.up = { ...upNow(), luck };
   el.hidden = !r;
-  if (r) { const txt = `${t(r.kind === 'gold' ? 'rushGold' : 'rushBig')} ${Math.floor(r.left / 60)}:${String(r.left % 60).padStart(2, '0')}`; if (el.textContent !== txt) el.textContent = txt; }
+  if (r) { const txt = `${t(r.kind === 'gold' ? 'rushGold' : 'rushBig')} ${Math.floor(r.left / 60)}:${String(r.left % 60).padStart(2, '0')}`; skriv(el, txt); }
   const k = r?.kind || null;
   if (k && k !== rushWas && !guideActive()) { toast(t(k === 'gold' ? 'rushGoldT' : 'rushBigT')); sfx('star'); st8('timme_' + k); }
   rushWas = k;
@@ -345,9 +234,17 @@ function keyInput() {
 
 // ================= HUD =================
 // 1.2: meddelandena står i kö (förr skrev nästa över det förra direkt) och får radbrytas på två rader
+// 1.3: spelets egna ikoner i stället för systemets emojis. Texterna i i18n behåller tecknet (notiserna visar det), men i spelet
+// byts det mot ikonen ur css/ikoner.css. skriv() är textContent med ikoner; texten själv sparas i el._t för jämförelser.
+const EMO = { '🚀': 'rocket', '🎁': 'gift', '🔥': 'fire', '💥': 'boom', '✨': 'star', '⏳': 'clock', '🔒': 'lock', '🏆': 'trophy', '📖': 'book', '🎮': 'pad', '🍴': 'fork', '🎢': 'belt', '🌙': 'moon', '✓': 'check', '⇄': 'swap' };
+const EMO_RE = new RegExp(Object.keys(EMO).join('|'), 'g');
+const emo = (html) => String(html).replace(EMO_RE, (e) => `<i class="ic em ic-${EMO[e]}"></i>`);
+const ic = (n) => `<i class="ic ic-${n}"></i>`;
+const skriv = (el, s) => { if (el._t === s) return; el._t = s; el.innerHTML = emo(String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')); };
+const MIS_IC = { eat: 'mouth', eaten: 'mouth', buy: 'star', bought: 'star', gold: 'star', coll: 'coin', size: 'up', book: 'book', moon: 'moon', streak: 'fire' };
 let toastT = 0; const toastQ = [];
-function toast(s) { if (toastQ.includes(s) || $('#toast').textContent === s && toastT > 0.6) return; if (toastQ.length >= 3) toastQ.shift(); toastQ.push(s); if (toastT <= 0) nextToast(); }
-function nextToast() { const s = toastQ.shift(); if (s === undefined) return; const el = $('#toast'); el.textContent = s; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); toastT = toastQ.length ? 1.1 : 1.8; }
+function toast(s) { if (toastQ.includes(s) || $('#toast')._t === s && toastT > 0.6) return; if (toastQ.length >= 3) toastQ.shift(); toastQ.push(s); if (toastT <= 0) nextToast(); }
+function nextToast() { const s = toastQ.shift(); if (s === undefined) return; const el = $('#toast'); skriv(el, s); el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); toastT = toastQ.length ? 1.1 : 1.8; }
 function screenOf(x, y, z) { P3.set(x, y, z).project(camera); return P3.z > 1 || Math.abs(P3.x) > 1.15 || Math.abs(P3.y) > 1.15 ? null : [(P3.x + 1) / 2 * innerWidth, (1 - P3.y) / 2 * innerHeight]; }
 function floater(x, y, z, text, cls = '') {
   const s = screenOf(x, y, z); if (!s) return;
@@ -366,9 +263,9 @@ function updateHud() {
   $('#mult').textContent = t('mult', { m: mulOf(p).toFixed(1) });
   const g = nextGoal(p.r, world.pool);
   let goal = g ? t('goalEat', { m: g.needM, name: g.c.name }) : world.world === 1 ? t('goalAllW1') : t('goalAll');
-  if (!worldOpen(2) && save.r * 2 >= 1.4) goal += `<br><small>🚀 ${t('goalMoon', { m: WORLDS[2].gate.toFixed(1) })}</small>`;
-  if (prestReady()) goal += `<br><small>${t('prestGoal')}</small>`;
-  if ($('#goal').innerHTML !== goal) $('#goal').innerHTML = goal;
+  if (!worldOpen(2) && save.r * 2 >= 1.4) goal += `<br><small>${ic('rocket')} ${t('goalMoon', { m: WORLDS[2].gate.toFixed(1) })}</small>`;
+  if (prestReady()) goal += `<br><small>${emo(t('prestGoal'))}</small>`;
+  if ($('#goal')._t !== goal) { $('#goal')._t = goal; $('#goal').innerHTML = goal; }
   $('#dailyBadge').hidden = !dailyReady();
   // 1.1: «Nytt» på de nya knapparna tills de öppnats, sedan siffror för det som går att hämta
   const wb = $('#worldBadge'), wTxt = save.nytt.worlds ? t('newTag') : (eventGiftReady() || eventGoalReady() || (worldOpen(2) && !save.visited[2])) ? '!' : '';
@@ -390,14 +287,14 @@ function updateHud() {
   if (offerWanted() && !save.offer.at && panelEl.hidden && $('#reward').hidden && !guideActive() && $('#boot').classList.contains('gone') && !Q.has('bot')) {
     offerStart(); st8('erbjudande_visat');
     ask(t('offerT'), t('offerB', { m: money(cashFor('starter', inc)) }), () => buyNow('starter', 'erbjudande'));
-    $('#rwIcon').innerHTML = `<div class="offerSlime"></div>`; $('#rwOk').textContent = `${t('offerBtn')} · ${priceText('starter')}`; $('#rwNo').textContent = t('later');
+    $('#rwIcon').innerHTML = `<img class="offerSlime" src="${thumb('skin:gold')}" alt="">`; $('#rwOk').textContent = `${t('offerBtn')} · ${priceText('starter')}`; $('#rwNo').textContent = t('later');
   }
-  if (curPanel === 'shop') { const cd = document.querySelector('#pbody [data-cd]'); if (cd) cd.textContent = '⏳ ' + t('offerLeft', { t: hms(offerLeft()) }); }
+  if (curPanel === 'shop') { const cd = document.querySelector('#pbody [data-cd]'); if (cd) skriv(cd, '⏳ ' + t('offerLeft', { t: hms(offerLeft()) })); }
   // 1.2 samlarkompisen vid 2,5 m
   world.pet = Math.max(save.r, save.rBest) * 2 >= 2.5;
   if (world.pet && !save.pet && panelEl.hidden && $('#reward').hidden && !guideActive()) {
     save.pet = true; persist(); st8('samlare');
-    setTimeout(() => { reward('<div class="offerSlime pet"></div>', t('petT'), t('petB')); }, 400);
+    setTimeout(() => { reward(`<img class="offerSlime" src="${thumb('skin:gold')}" alt="">`, t('petT'), t('petB')); }, 400);
   }
   if (world.target?.kind === 'raid' && !save.raidHint && !guideActive()) { save.raidHint = 1; toast(t('raidHint')); }
   updateRush();
@@ -484,7 +381,7 @@ function updateLabels() {
     const [x, z] = slotPos(0, i), el = label('s' + i, 'slab'), h = (crGeo[s.t].userData.height || 1.5) * visR(CR[s.t].r);
     el.textContent = money(s.acc); place(el, x, 0.65 + h + 0.3, z);
   });
-  for (const o of world.owners) { const [x, z] = toWorld(o.house, HOUSE.w / 2, 0), el = label('h' + o.id, 'hlab' + (o.bot ? '' : ' me')); el.textContent = o.bot ? o.name : t('yourBase'); place(el, x, HOUSE.wallH + 2.4, z); }
+  for (const o of world.owners) { const [x, z] = toWorld(o.house, HOUSE.w / 2, 0), el = label('h' + o.id, 'hlab' + (o.bot ? '' : ' me')); el.textContent = o.bot ? o.name : t('yourBase'); place(el, x, HOUSE.wallH + 2.4, z); if (!el.hidden) { const w = (el._w = el._w && el._wt === el.textContent ? el._w : el.offsetWidth) / 2 + 8; el._wt = el.textContent; el.style.left = Math.min(innerWidth - w, Math.max(w, parseFloat(el.style.left))) + 'px'; } }
   for (const [k, el] of labelPool) if (!el.dataset.used) { el.remove(); labelPool.delete(k); }
 }
 
@@ -620,11 +517,13 @@ function draw(dt, time) {
     const pop = v.pop > 0 ? Math.sin((1 - v.pop) * PI) * 0.35 : 0;
     g.position.set(o.x + ex, Math.abs(o.x) < MAP.beltHalfW + 0.3 ? 0.5 : 0, o.z + ez); g.rotation.y = v.rot;
     g.scale.set(s * (1 + w + pop + sq), s * (1 - w + pop * 1.2 - sq), s * (1 + w + pop + sq));
-    g.userData.mouth.scale.set(1, 0.35 + o.mouth * 1.1, 1);
+    g.userData.mouth.scale.set(1, 0.6 + o.mouth * 0.9, 1);
+    { const bl = (time + o.id * 1.37) % 3.7, k = bl < 0.16 ? Math.sin(bl / 0.16 * PI) : 0; for (const l of g.userData.lids) l.rotation.x = -1.75 + k * 2.3; }   // blinkar
     if (o.rainbow) g.userData.mat.color.setHSL((time * 0.2) % 1, 0.8, 0.6);
     else if (o.galaxy) g.userData.mat.color.setHSL(0.66 + Math.sin(time * 0.9) * 0.12, 0.85, 0.55 + Math.sin(time * 2.3) * 0.08);
   }
-  if (beltTex) beltTex.offset.y = (beltTex.offset.y + K.BELT_SPEED * dt / (MAP.beltHalfW * 2)) % 1;
+  const beltTex = beltTexture(); if (beltTex) beltTex.offset.y = (beltTex.offset.y + K.BELT_SPEED * dt / (MAP.beltHalfW * 2)) % 1;
+  tick(time);
   drawPet(dt, time); drawArrow(time);
   drawParts(dt);
 }
@@ -642,7 +541,8 @@ function drawPet(dt, time) {
 // 1.2: pil på marken som visar vart man ska gå (guiden, och de första dagarna när det finns något att köpa)
 let arrowM = null, arrowTo = null, petG = null;
 function drawArrow(time) {
-  if (!arrowM) { arrowM = mesh(new THREE.ConeGeometry(0.7, 1.6, 3).rotateX(PI / 2), flat(0xffcf3a), false); scene.add(arrowM); }
+  if (!arrowM) { const S = new THREE.Shape(); S.moveTo(0, 1); S.lineTo(0.85, -0.1); S.lineTo(0.36, -0.1); S.lineTo(0.36, -0.9); S.lineTo(-0.36, -0.9); S.lineTo(-0.36, -0.1); S.lineTo(-0.85, -0.1); S.closePath();
+    arrowM = mesh(new THREE.ExtrudeGeometry(S, { depth: 0.16, bevelEnabled: true, bevelSize: 0.1, bevelThickness: 0.08, bevelSegments: 4 }).rotateX(PI / 2), flat(0xffcf3a), false); scene.add(arrowM); }
   const p = world.player, a = arrowTo;
   if (!a || Math.hypot(a[0] - p.x, a[1] - p.z) < visPlayer(p.r) + 2.2) { arrowM.visible = false; return; }
   const d = Math.atan2(a[0] - p.x, a[1] - p.z), r = visPlayer(p.r) + 1.6 + Math.sin(time * 6) * 0.3;
@@ -674,16 +574,28 @@ addEventListener('resize', resize); resize();
 
 // ================= rutorna =================
 const thumbs = {}; let thumbR = null;
+// slemmen i menyn är samma 3D-slem som i spelet; regnbågen och galaxen får sina färger över kroppen
+function skinModel(s) {
+  const g = makeChomp(s.body), { mat, body, mouth } = g.userData; mouth.scale.set(0.85, 0.62, 1);
+  if (s.rainbow || s.galaxy) {
+    const geo = body.geometry.clone(), P = geo.attributes.position, col = new Float32Array(P.count * 3), k = new THREE.Color();
+    for (let i = 0; i < P.count; i++) { if (s.rainbow) k.setHSL(((P.getX(i) + 1.3) / 2.6 * 0.85 + 1) % 1, 0.9, 0.6); else k.setHSL(0.68 + 0.2 * (P.getY(i) / 1.7), 0.85, 0.5 + 0.12 * Math.sin(P.getX(i) * 3)); k.toArray(col, i * 3); }
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); body.geometry = geo; body.material = mat.clone(); body.material.onBeforeCompile = mat.onBeforeCompile; body.material.color.set(0xffffff); body.material.vertexColors = true;
+    mat.color.set(s.rainbow ? 0x9be24f : 0x8a5aff);
+  }
+  return g;
+}
 function thumb(id) {
   if (thumbs[id]) return thumbs[id];
   const hat = id.startsWith('hat:') ? id.slice(4) : null;
-  const S = 160;
+  const S = 192;
   if (!thumbR) {
     thumbR = { rt: new THREE.WebGLRenderTarget(S, S, { samples: 4 }), s: new THREE.Scene(), c: new THREE.PerspectiveCamera(30, 1, 0.1, 50), px: new Uint8Array(S * S * 4), cv: document.createElement('canvas') };
     thumbR.rt.texture.colorSpace = THREE.SRGBColorSpace; thumbR.cv.width = thumbR.cv.height = S;
-    thumbR.s.add(new THREE.HemisphereLight(0xffffff, 0x88aa66, 1.6)); const d = new THREE.DirectionalLight(0xffffff, 1.8); d.position.set(3, 6, 5); thumbR.s.add(d);
+    thumbR.s.environment = scene.environment; thumbR.s.add(new THREE.HemisphereLight(...LJUS.hemi)); const d = new THREE.DirectionalLight(...LJUS.sol); d.position.set(3, 6, 5); thumbR.s.add(d);
   }
-  const g = hat ? (hatGeo[hat] || (hatGeo[hat] = HAT_MODELS[hat]())) : crGeo[id], h = g.userData.height || 1.5, m = new THREE.Mesh(g, LAM); m.rotation.y = 0.55; thumbR.s.add(m);
+  const skin = id.startsWith('skin:') && SKINS.find((k) => k.id === id.slice(5));
+  const g = skin ? null : hat ? (hatGeo[hat] || (hatGeo[hat] = HAT_MODELS[hat]())) : crGeo[id], h = skin ? 1.75 : g.userData.height || 1.5, m = skin ? skinModel(skin) : new THREE.Mesh(g, LAM); m.rotation.y = skin ? 0.35 : 0.55; thumbR.s.add(m);
   // ramas in efter figurens storlek (höga figurer som trafikljuset (förr Tung Tung) blev pyttesmå med ett fast avstånd)
   const size = Math.max(1.3, Math.hypot(h * 0.5, 1)); thumbR.c.position.set(0, h * 0.5 + size * 0.55, size * 3.6); thumbR.c.lookAt(0, h * 0.5, 0);
   const bg = scene.background; renderer.setRenderTarget(thumbR.rt); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(thumbR.s, thumbR.c);
@@ -694,7 +606,7 @@ function thumb(id) {
 }
 function card(id) {
   const c = CR[id], d = save.dex[id], el = document.createElement('div');
-  el.className = 'card' + (d ? '' : ' unk') + (d && !save.seen[id] ? ' new' : '');
+  el.style.setProperty('--rc', RARITY[c.rar].col); el.className = 'card' + (d ? '' : ' unk') + (d && !save.seen[id] ? ' new' : '');
   el.innerHTML = `<img src="${thumb(id)}" alt=""><b>${d ? c.name : t('unknown')}</b><span class="rar" style="color:${RARITY[c.rar].col}">${t('rar')[c.rar]}</span><small>${d ? `${t('boughtN', { n: d.n })} · ${t('eatenN', { n: d.eaten })}` : money(c.price) + ' · ' + (c.r * 2).toFixed(1) + ' m'}</small>${d?.gold ? '<i class="gold"></i>' : ''}`;
   return el;
 }
@@ -747,12 +659,12 @@ function openPanel(name, src) {
         const have = collHave(c), done = collDone(c), got = !!save.colls[c.id], el = document.createElement('div');
         el.className = 'coll' + (got ? ' got' : done ? ' ready' : '');
         const nm = c.rar === 'all' ? t('collAll') : t('rar')[c.rar];
-        el.innerHTML = `<b style="color:${c.rar === 'all' ? 'var(--ink)' : RARITY[c.rar].col}">${nm}</b><small>${have}/${c.ids.length}</small>${c.hat ? hatIcon(c.hat) : ''}<i class="bar"><i style="width:${Math.round(have / c.ids.length * 100)}%"></i></i>`;
+        el.innerHTML = `<b style="color:${c.rar === 'all' ? 'var(--ink)' : RARITY[c.rar].col}">${nm}</b>${c.hat ? hatIcon(c.hat) : ''}<span class="cr"><i class="bar"><i style="width:${Math.round(have / c.ids.length * 100)}%"></i></i><small>${have}/${c.ids.length}</small></span>`;
         if (done && !got) {
           const b = document.createElement('button'); b.className = 'goo small gold'; b.textContent = `${t('claimShort')} ${money(collValue(c, inc))}`;
           b.addEventListener('click', () => { const v = claimColl(c, incomeOf(p)); if (!v) return; p.money += v; applyKop(); st8('samling_' + c.id); sfx('win'); sync(); reward(c.hat ? hatIcon(c.hat) : '<i class="coin" style="width:80px;height:80px"></i>', '+' + money(v), t('collGot', { name: nm, p: Math.round(c.bonus * 100) }) + (c.hat ? ' ' + t('hatGot') : '')); glad('samling'); openPanel('book'); });
           el.appendChild(b);
-        } else if (got) el.insertAdjacentHTML('beforeend', `<em>✓ +${Math.round(c.bonus * 100)} %</em>`);
+        } else if (got) el.insertAdjacentHTML('beforeend', `<em>${ic('check')} +${Math.round(c.bonus * 100)} %</em>`);
         cl.appendChild(el);
       }
       body.appendChild(cl);
@@ -769,7 +681,7 @@ function openPanel(name, src) {
     for (const k of ord) {
       const lv = upLevel(k), U = UPGRADES[k], cost = upCost(k, lv), maxed = lv >= U.max, poor = !maxed && p.money < cost;
       const row = document.createElement('div'); row.className = 'row';
-      row.innerHTML = `<div class="ri"><i class="ic ic-up"></i></div><div class="rt"><b>${t(names[k][0])}</b><small>${t(names[k][1])}</small><div class="lvdots">${Array.from({ length: U.max }, (_, i) => `<i class="${i < lv ? 'on' : ''}"></i>`).join('')}</div></div>`;
+      row.innerHTML = `<div class="ri k-${k}">${ic(k)}</div><div class="rt"><b>${t(names[k][0])}</b><small>${t(names[k][1])}</small><div class="lvdots">${Array.from({ length: U.max }, (_, i) => `<i class="${i < lv ? 'on' : ''}"></i>`).join('')}</div></div>`;
       if (poor) row.querySelector('.rt').insertAdjacentHTML('beforeend', `<small class="need">${t('upNeed', { m: money(Math.ceil(cost - p.money)) })}</small>`);
       const b = document.createElement('button'); b.className = 'goo small' + (maxed ? '' : poor ? ' poor' : ' gold'); b.textContent = maxed ? t('max') : money(cost); b.disabled = maxed;
       b.addEventListener('click', () => {
@@ -782,7 +694,7 @@ function openPanel(name, src) {
     // 1.2: Dubbel inkomst som en kraft för pengar (köp i appen)
     if (!save.kop.double) {
       const row = document.createElement('div'); row.className = 'row offer';
-      row.innerHTML = `<div class="ri"><b style="font:400 30px Modak">2×</b></div><div class="rt"><b>${t('prod').double[0]}</b><small>${t('prod').double[1]} · +${money(incomeOf(p))}${t('perSec')}</small></div>`;
+      row.innerHTML = `<div class="ri k-double">${ic('double')}</div><div class="rt"><b>${t('prod').double[0]}</b><small>${t('prod').double[1]} · +${money(incomeOf(p))}${t('perSec')}</small></div>`;
       const b = document.createElement('button'); b.className = 'goo small gold'; b.textContent = priceText('double'); b.addEventListener('click', () => buyNow('double', 'kraft'));
       row.appendChild(b); body.appendChild(row);
     }
@@ -792,8 +704,7 @@ function openPanel(name, src) {
     for (const s of SKINS) {
       const open = skinOpen(s), el = document.createElement('button');
       el.className = 'skin' + (save.skin === s.id ? ' sel' : '') + (open ? '' : ' locked');
-      const bg = s.rainbow ? 'linear-gradient(90deg,#ff5a6a,#ffcf3a,#9be24f,#4fc3ff,#9a6bff)' : '#' + s.body.toString(16).padStart(6, '0');
-      el.innerHTML = `<div class="sb" style="background:${bg}"></div>${t('skinNames')[s.id]}<br><small>${open ? '' : s.prest ? t('prestT') : s.pass ? t('pass') : s.pack ? t('prod')[s.pack][0] : s.kop ? t('skinShop') : t('skinSize', { m: s.size })}</small>${s.nytt && open ? '' : s.nytt ? ` <span class="ny">${t('newTag')}</span>` : ''}`;
+      el.innerHTML = `<img class="st3" src="${thumb('skin:' + s.id)}" alt="">${t('skinNames')[s.id]}<br><small>${open ? '' : s.prest ? t('prestT') : s.pass ? t('pass') : s.pack ? t('prod')[s.pack][0] : s.kop ? t('skinShop') : t('skinSize', { m: s.size })}</small>${s.nytt && open ? '' : s.nytt ? ` <span class="ny">${t('newTag')}</span>` : ''}`;
       el.addEventListener('click', () => { if (!open) { if (s.prest) openPanel('worlds'); else if (s.pass) openPanel('missions'); else if (s.kop) openPanel('shop', 'slem'); else sfx('bump'); return; } save.skin = s.id; persist(); setPlayerSkin(); sfx('click'); openPanel('skins'); });
       grid.appendChild(el);
     }
@@ -817,12 +728,12 @@ function openPanel(name, src) {
     const inc = incomeOf(p);
     if (eventOn()) {
       const ev = document.createElement('div'); ev.className = 'event';
-      ev.innerHTML = `<b>🚀 ${t('evName')}</b><small>${t('evDesc')}</small>`;
+      ev.innerHTML = `<b>${ic('rocket')} ${t('evName')}</b><small>${t('evDesc')}</small>`;
       const row = document.createElement('div'); row.className = 'frbtns';
-      const g = document.createElement('button'); g.className = 'goo small gold'; g.textContent = eventGiftReady() ? t('evGift') : t('evGiftDone'); g.disabled = !eventGiftReady();
+      const g = document.createElement('button'); g.className = 'goo small gold'; skriv(g, eventGiftReady() ? t('evGift') : t('evGiftDone')); g.disabled = !eventGiftReady();
       g.addEventListener('click', () => { const v = claimEventGift(incomeOf(p)); if (!v) return; p.money += v; sync(); sfx('win'); st8('event_gava'); reward('<i class="ic ic-gift"></i>', '+' + money(v), t('evName')); openPanel('worlds'); });
       const ne = Math.min(EVENT.eatGoal, eventEaten()), q = document.createElement('button'); q.className = 'goo small' + (eventGoalReady() ? ' gold' : ' alt');
-      q.textContent = save.ev.goal === today() ? t('evGoalDone') : eventGoalReady() ? t('evGoalClaim') : t('evGoal', { n: ne, m: EVENT.eatGoal }); q.disabled = !eventGoalReady();
+      skriv(q, save.ev.goal === today() ? t('evGoalDone') : eventGoalReady() ? t('evGoalClaim') : t('evGoal', { n: ne, m: EVENT.eatGoal })); q.disabled = !eventGoalReady();
       q.addEventListener('click', () => { const v = claimEventGoal(incomeOf(p)); if (!v) return; p.money += v; sync(); sfx('win'); st8('event_uppdrag'); glad('event'); reward('<i class="ic ic-trophy"></i>', '+' + money(v), t('evGoalClaim')); openPanel('worlds'); });
       row.append(g, q); ev.appendChild(row); body.appendChild(ev);
     }
@@ -846,17 +757,17 @@ function openPanel(name, src) {
       o.appendChild(b); body.appendChild(o);
       if (!save.st8space) { save.st8space = 1; st8('erbjudande_visat_space'); }
     } else if (!worldOpen(2)) {
-      const b = document.createElement('button'); b.className = 'goo small alt'; b.style.margin = '4px auto'; b.style.display = 'flex'; b.textContent = t('gateShop');
+      const b = document.createElement('button'); b.className = 'goo small alt'; b.style.margin = '4px auto'; b.style.display = 'flex'; skriv(b, t('gateShop'));
       b.addEventListener('click', () => openPanel('shop', 'varldar')); body.appendChild(b);
     }
     body.insertAdjacentHTML('beforeend', `<p class="hint">${t('worldHint')}</p>`);
     // 1.2 Stora smällen: börja om från 1 m med mer inkomst för alltid
     {
       const pb = Math.round(PREST.bonus * 100), el = document.createElement('div'); el.className = 'wcard prest' + (prestReady() ? ' ready' : ' locked');
-      el.innerHTML = `<div class="boom">💥</div><div class="rt"><b>${t('prestT')}</b><small>${t('prestB', { p: pb })}</small>${save.prest ? `<small>${t('prestNow', { n: save.prest, p: pb * save.prest })}</small>` : ''}</div>`;
+      el.innerHTML = `<div class="boom"><i class="ic ic-boom"></i></div><div class="rt"><b>${t('prestT')}</b><small>${t('prestB', { p: pb })}</small>${save.prest ? `<small>${t('prestNow', { n: save.prest, p: pb * save.prest })}</small>` : ''}</div>`;
       if (prestReady()) {
         const b = document.createElement('button'); b.className = 'goo small gold'; b.textContent = t('prestBtn');
-        b.addEventListener('click', () => { ask(t('prestT'), t('prestAsk', { p: pb }), () => bigBang()); $('#rwIcon').innerHTML = '<div class="boom big">💥</div>'; $('#rwOk').textContent = t('prestBtn'); $('#rwNo').textContent = t('later'); });
+        b.addEventListener('click', () => { ask(t('prestT'), t('prestAsk', { p: pb }), () => bigBang()); $('#rwIcon').innerHTML = '<div class="boom big"><i class="ic ic-boom"></i></div>'; $('#rwOk').textContent = t('prestBtn'); $('#rwNo').textContent = t('later'); });
         el.appendChild(b);
       } else {
         const k = Math.min(1, save.r * 2 / PREST.size);
@@ -875,8 +786,8 @@ function openPanel(name, src) {
       const now = dmNow(m), need = dmNeed(m), got = !!save.dm.got[m.k], done = dmDone(m), row = document.createElement('div');
       row.className = 'row mis dm' + (got ? ' got' : done ? ' ready' : '');
       const lbl = t('dm')[m.k].replace('{n}', m.k === 'coll' ? money(need) : need), shown = m.k === 'coll' ? `${money(Math.min(now, need))}/${money(need)}` : `${Math.min(now, need)}/${need}`;
-      row.innerHTML = `<div class="ri"><i class="ic ic-gift"></i></div><div class="rt"><b>${lbl}</b><small>${shown} · ${t('reward')} ${money(dmValue(m, inc))}</small><i class="bar"><i style="width:${Math.round(Math.min(1, now / need) * 100)}%"></i></i></div>`;
-      if (got) row.insertAdjacentHTML('beforeend', '<em class="ok">✓</em>');
+      row.innerHTML = `<div class="ri">${ic(MIS_IC[m.k] || 'gift')}</div><div class="rt"><b>${lbl}</b><small>${shown} · ${t('reward')} ${money(dmValue(m, inc))}</small><i class="bar"><i style="width:${Math.round(Math.min(1, now / need) * 100)}%"></i></i></div>`;
+      if (got) row.insertAdjacentHTML('beforeend', '<em class="ok">' + ic('check') + '</em>');
       else if (done) {
         const b = document.createElement('button'); b.className = 'goo small gold'; b.textContent = t('claimShort');
         b.addEventListener('click', () => { const v = claimDm(m, incomeOf(p)); if (!v) return; p.money += v; sync(); sfx('win'); st8('dagens_' + m.k); reward('<i class="ic ic-gift"></i>', '+' + money(v), lbl); openPanel('missions'); });
@@ -902,7 +813,7 @@ function openPanel(name, src) {
         const mk = (prem) => {
           const got = (prem ? save.pass.gotP : save.pass.got)[i], v = passValue(i, inc) * (prem ? 2 : 1), el = document.createElement('button');
           el.className = 'pr' + (prem ? ' prem' : '') + (got ? ' got' : open && (!prem || save.kop.pass) ? ' ready' : '');
-          el.innerHTML = got ? '✓' : prem && !save.kop.pass ? `🔒 ${money(v)}` : money(v);
+          el.innerHTML = got ? ic('check') : prem && !save.kop.pass ? `${ic('lock')} ${money(v)}` : money(v);
           el.addEventListener('click', () => {
             if (prem && !save.kop.pass) return buyNow('pass', 'pass_steg');
             const r = claimPass(i, prem, incomeOf(p)); if (!r) { sfx('bump'); return; }
@@ -920,8 +831,8 @@ function openPanel(name, src) {
       const now = missionNow(m), got = !!save.missions[m.id], done = missionDone(m), row = document.createElement('div');
       row.className = 'row mis' + (got ? ' got' : done ? ' ready' : '');
       const shown = m.k === 'size' ? `${Math.min(now, m.n).toFixed(1)}/${m.n} m` : `${Math.min(Math.floor(now), m.n)}/${m.n}`;
-      row.innerHTML = `<div class="ri"><i class="ic ic-trophy"></i></div><div class="rt"><b>${t('mis')[m.k].replace('{n}', m.n)}</b><small>${shown} · ${t('reward')} ${money(missionValue(m, inc))}</small><i class="bar"><i style="width:${Math.round(Math.min(1, now / m.n) * 100)}%"></i></i></div>`;
-      if (got) row.insertAdjacentHTML('beforeend', '<em class="ok">✓</em>');
+      row.innerHTML = `<div class="ri">${ic(MIS_IC[m.k] || 'trophy')}</div><div class="rt"><b>${t('mis')[m.k].replace('{n}', m.n)}</b><small>${shown} · ${t('reward')} ${money(missionValue(m, inc))}</small><i class="bar"><i style="width:${Math.round(Math.min(1, now / m.n) * 100)}%"></i></i></div>`;
+      if (got) row.insertAdjacentHTML('beforeend', '<em class="ok">' + ic('check') + '</em>');
       else if (done) {
         const b = document.createElement('button'); b.className = 'goo small gold'; b.textContent = t('claimShort');
         b.addEventListener('click', () => { const v = claimMission(m, incomeOf(p)); if (!v) return; p.money += v; sync(); sfx('win'); st8('uppdrag_' + m.id); reward('<i class="ic ic-trophy"></i>', '+' + money(v), t('mis')[m.k].replace('{n}', m.n)); glad('uppdrag'); openPanel('missions'); });
@@ -929,7 +840,7 @@ function openPanel(name, src) {
       }
       body.appendChild(row);
     }
-    if (window.Capacitor?.isNativePlatform?.()) { const b = document.createElement('button'); b.className = 'goo small alt'; b.style.margin = '6px auto'; b.style.display = 'flex'; b.textContent = '🏆 Game Center'; b.addEventListener('click', () => showGC()); body.appendChild(b); }
+    if (window.Capacitor?.isNativePlatform?.()) { const b = document.createElement('button'); b.className = 'goo small alt'; b.style.margin = '6px auto'; b.style.display = 'flex'; b.innerHTML = ic('trophy') + ' Game Center'; b.addEventListener('click', () => showGC()); body.appendChild(b); }
   } else if (name === 'shop') {
     title.textContent = t('shop');
     const inc = incomeOf(p);
@@ -938,11 +849,11 @@ function openPanel(name, src) {
     for (const k of Object.keys(PRODUCTS).sort((a, b) => first(a) - first(b))) {
       const pr = PRODUCTS[k], [nm, desc] = t('prod')[k], owned = pr.once && save.kop[k];
       const row = document.createElement('div'); row.className = 'row';
-      const icon = k === 'pass' ? '<i class="ic ic-trophy"></i>' : k === 'spacePack' ? '<i class="ic ic-rocket"></i>' : k === 'goldRush' ? '<i class="coin" style="width:40px;height:40px;filter:saturate(1.6)"></i>' : pr.hours ? '<i class="coin" style="width:36px;height:36px"></i>' : k === 'allSkins' ? '<i class="ic ic-skin"></i>' : k === 'double' ? '<b style="font:400 30px Modak">2×</b>' : k === 'luck' ? '<i class="ic ic-up"></i>' : '<i class="ic ic-gift"></i>';
-      const extra = (pr.hours || k === 'starter' ? ` · <b>${money(cashFor(k, inc))}</b>` : '') + (k === 'starter' && offerLive() ? `<br><b class="cd" data-cd="1">⏳ ${t('offerLeft', { t: hms(offerLeft()) })}</b>` : '');
+      const icon = k === 'pass' ? '<i class="ic ic-trophy"></i>' : k === 'spacePack' ? '<i class="ic ic-rocket"></i>' : k === 'goldRush' ? ic('star') : pr.hours ? '<i class="coin" style="width:36px;height:36px"></i>' : k === 'allSkins' ? '<i class="ic ic-skin"></i>' : k === 'double' ? ic('double') : k === 'luck' ? ic('luck') : '<i class="ic ic-gift"></i>';
+      const extra = (pr.hours || k === 'starter' ? ` · <b>${money(cashFor(k, inc))}</b>` : '') + (k === 'starter' && offerLive() ? `<br><b class="cd" data-cd="1">${ic('clock')} ${t('offerLeft', { t: hms(offerLeft()) })}</b>` : '');
       if (k === 'starter' && !owned) row.classList.add('offer');
       row.innerHTML = `<div class="ri">${icon}</div><div class="rt"><b>${nm}${pr.nytt && !owned ? ` <span class="ny">${t('newTag')}</span>` : ''}${pr.tag ? ` <small style="background:var(--brain);color:#fff;border-radius:8px;padding:0 6px">${t('tags')[pr.tag]}</small>` : ''}</b><small>${desc}${extra}</small></div>`;
-      const b = document.createElement('button'); b.className = 'goo small' + (owned ? '' : ' gold'); b.textContent = owned ? t('owned') : priceText(k); b.disabled = owned;
+      const b = document.createElement('button'); b.className = 'goo small' + (owned ? '' : ' gold'); skriv(b, owned ? t('owned') : priceText(k)); b.disabled = owned;
       b.addEventListener('click', async () => {
         if (!canBuy()) { toast('App Store'); return; }
         const r = await iapBuy(k);
@@ -982,14 +893,14 @@ function openPanel(name, src) {
     for (const l of LANGS) { const b = document.createElement('button'); b.className = 'goo small' + (l === lang ? '' : ' alt'); b.textContent = LANG_NAMES[l] || l.toUpperCase(); b.lang = l; b.addEventListener('click', () => { setLang(l); sfx('click'); texts(); clearLabels(); openPanel('settings'); }); lr.appendChild(b); }
     body.appendChild(lr);
     const ex = document.createElement('div'); ex.className = 'frbtns';
-    const mb = document.createElement('button'); mb.className = 'goo small'; mb.id = 'btnMore'; mb.textContent = '🎮 ' + t('more');
+    const mb = document.createElement('button'); mb.className = 'goo small'; mb.id = 'btnMore'; mb.innerHTML = ic('pad') + ' ' + t('more');
     mb.addEventListener('click', () => { sfx('open'); openPanel('more'); });
     const rb = document.createElement('button'); rb.className = 'goo small gold'; rb.id = 'btnRate'; rb.textContent = t('rate');
     rb.addEventListener('click', () => { sfx('click'); oppnaLank(BETYG_LANK); });   // aldrig Apples ruta från en knapp
-    const gd = document.createElement('button'); gd.className = 'goo small alt'; gd.id = 'btnGuide'; gd.textContent = '📖 ' + t('guideAgain');
+    const gd = document.createElement('button'); gd.className = 'goo small alt'; gd.id = 'btnGuide'; gd.innerHTML = ic('book') + ' ' + t('guideAgain');
     gd.addEventListener('click', () => { closePanel(); guideRestart(); });
     ex.append(mb, rb, gd); body.appendChild(ex);
-    if (window.Capacitor?.isNativePlatform?.()) { const gb = document.createElement('button'); gb.className = 'goo small alt'; gb.style.margin = '6px auto'; gb.style.display = 'flex'; gb.textContent = '🏆 Game Center'; gb.addEventListener('click', () => showGC()); body.appendChild(gb); }
+    if (window.Capacitor?.isNativePlatform?.()) { const gb = document.createElement('button'); gb.className = 'goo small alt'; gb.style.margin = '6px auto'; gb.style.display = 'flex'; gb.innerHTML = ic('trophy') + ' Game Center'; gb.addEventListener('click', () => showGC()); body.appendChild(gb); }
     body.insertAdjacentHTML('beforeend', `<p class="hint"><a href="privacy.html" target="_blank">${t('privacy')}</a> · ${t('version')} ${VERSION}</p>`);
   } else if (name === 'more') {
     // «Fler spel från 8bitcat» – i spelets egen stil (slemrader). Listan kommer från appar.8bitcat.io (js/flerspel8.js,
@@ -1029,7 +940,7 @@ function ask(title, text, yes) {
 }
 // 15 språk (1.1): en knapptext som inte får plats krymps tills den gör det (tyska «Schleime», polska «SPRZEDAJ» …)
 const fit = (el, min = 8) => { el.style.fontSize = ''; let fs = parseFloat(getComputedStyle(el).fontSize); const box = el.parentElement; while (fs > min && el.scrollWidth > box.clientWidth - 14) { fs -= 0.5; el.style.fontSize = fs + 'px'; } };
-const texts = () => { document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); }); requestAnimationFrame(() => document.querySelectorAll('.side-btn b').forEach((el) => fit(el))); };
+const texts = () => { document.querySelectorAll('[data-t]').forEach((el) => { skriv(el, t(el.dataset.t)); }); requestAnimationFrame(() => document.querySelectorAll('.side-btn b').forEach((el) => fit(el))); };
 
 // ================= VÄNNER OCH BYTEN (0.4) =================
 // Rutan «Vänner»: vänkoden, lägg till en kompis, bud till dig (BYT!/Nej), dina bud (Ångra) och vännerna. Ett tryck på
@@ -1064,7 +975,7 @@ function friendsTick(dt) {
 function friendsPanel(body, title) {
   const p = world.player;
   title.textContent = t('friends');
-  const btn = (txt, cls, fn) => { const b = document.createElement('button'); b.className = 'goo small ' + cls; b.textContent = txt; b.addEventListener('click', fn); return b; };
+  const btn = (txt, cls, fn) => { const b = document.createElement('button'); b.className = 'goo small ' + cls; skriv(b, txt); b.addEventListener('click', fn); return b; };
   if (!FR.registered()) {
     body.insertAdjacentHTML('beforeend', `<p class="hint big">${t('frIntro')}</p><div class="frme"><small>${t('frYouAre')}</small><b>${FR.myName()}</b></div>`);
     const row = document.createElement('div'); row.className = 'frbtns';
@@ -1136,7 +1047,7 @@ function friendsPanel(body, title) {
   for (const b of inc) {
     const row = document.createElement('div'); row.className = 'bid';
     const slot = p.slots.findIndex((s) => s && !s.walk && s.t === b.vill?.t && (s.g ? 1 : 0) === (b.vill?.g ? 1 : 0));
-    row.innerHTML = `<b>${t('frOffer', { name: b.franNamn })}</b><div class="swap">${frThumb(b.ge)}<span class="arr">⇄</span>${frThumb(b.vill)}</div><div class="lbls"><small>${t('frYouGet')}</small><small>${t('frYouGive')}</small></div>` +
+    row.innerHTML = `<b>${t('frOffer', { name: b.franNamn })}</b><div class="swap">${frThumb(b.ge)}<span class="arr">${ic('swap')}</span>${frThumb(b.vill)}</div><div class="lbls"><small>${t('frYouGet')}</small><small>${t('frYouGive')}</small></div>` +
       (slot < 0 ? `<p class="hint">${t('frMissing', { name: crName(b.vill) })}</p>` : '');
     const r2 = document.createElement('div'); r2.className = 'frbtns';
     r2.append(btn(t('frNo'), 'alt', async (e) => { e.target.disabled = true; try { await FR.answerBid(b.id, false); sfx('click'); frSync(true); } catch (err) { frError(err); } }));
@@ -1154,7 +1065,7 @@ function friendsPanel(body, title) {
   if (out.length) body.insertAdjacentHTML('beforeend', `<h4>${t('frOut')}</h4>`);
   for (const b of out) {
     const row = document.createElement('div'); row.className = 'bid mine';
-    row.innerHTML = `<b>${t('frWaiting', { name: b.tillNamn })}</b><div class="swap">${frThumb(b.ge)}<span class="arr">⇄</span>${frThumb(b.vill)}</div><div class="lbls"><small>${t('frYouGive')}</small><small>${t('frYouGet')}</small></div>`;
+    row.innerHTML = `<b>${t('frWaiting', { name: b.tillNamn })}</b><div class="swap">${frThumb(b.ge)}<span class="arr">${ic('swap')}</span>${frThumb(b.vill)}</div><div class="lbls"><small>${t('frYouGive')}</small><small>${t('frYouGet')}</small></div>`;
     const r2 = document.createElement('div'); r2.className = 'frbtns';
     r2.append(btn(t('frUndo'), 'alt', async (e) => { e.target.disabled = true; try { await FR.cancelBid(b.id); sfx('click'); frSync(true); } catch (err) { frError(err); } }));
     row.appendChild(r2); body.appendChild(row);
