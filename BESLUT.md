@@ -2,6 +2,18 @@
 
 Rekommenderade val som tagits utan att fråga Carl (rules/appstore.md, autonom-korning.md). Nyast överst.
 
+## 2026-12-23 – Omritningen (1.3, bygge 11), bara till TestFlight
+- All grafik omritad i kod med Opus 5.6: 109 brainrots, slemmen, hattarna, båda världarna, ikonerna och menyerna.
+  Samma figurer, färger och silhuetter. Spelregler, priser och sparfil är oförändrade.
+- **Inget inskick och ingen självuppdatering nu (rekommenderat val):** 1.2 i App Store kan inte uppdatera sig själv, och en
+  ny App Store-version avbryter PPO-testet «Månbasen först» (startat 21 dec 22:31 PT, slutar senast 21 mar 2027).
+- Appikonen, Game Center-bilderna, butiksbilderna (en/sv, iPhone/iPad) och «Nytt i 1.3» på 15 språk är klara i repot men
+  inte uppladdade. `app/store/ppo-manen` är testets bilder från 1.2 och är orörd.
+- Händelsebilderna till «Moon Base Launch» är kvar i gammal stil: händelsen slutar 4 jan, före 1.3.
+- Emojis i spelet är utbytta mot egna ikoner. Notiserna har kvar sina tecken, eftersom iOS ritar dem.
+- Prestanda: 60 bilder/s i testet, lika många ritanrop som förut, ungefär 0,8 miljoner trianglar per bild (förut 0,07).
+  Inte provat på en äldre iPhone.
+
 ## 2026-12-21 – 1.2 ute, PPO-testet «Månbasen först» inskickat
 - 1.2 (bygge 10) är READY_FOR_SALE. Ingen ny version skickas in, eftersom en ny version skulle avbryta testet.
 - **Varianten byggdes om från 1.2:s bilder (rekommenderat val):** ppo-manen var från 1.1, men originalet i butiken är nu
