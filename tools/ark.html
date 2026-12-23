@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#bfe9ff}canvas{display:block}div{position:absolute;font:11px sans-serif;transform:translateX(-50%);color:#2b1240}</style>
+<script type="importmap">{ "imports": { "three": "../vendor/three.module.js", "three/addons/": "../vendor/addons/" } }</script></head>
+<body><canvas id="c"></canvas><script type="module">
+// Ark med modellerna i spelets eget ljus: ?set=cr|prop|hat|chomp &fr=0&n=24 eller &only=id,id &rot=0.5
+import * as THREE from 'three';
+import * as MOD from '../js/models.js';
+import { CREATURES, SKINS } from '../js/data.js';
+const q = new URLSearchParams(location.search), set = q.get('set') || 'cr', W = innerWidth, H = innerHeight;
+const r = new THREE.WebGLRenderer({ canvas: c, antialias: true }); r.setSize(W, H);
+const s = new THREE.Scene(); s.background = new THREE.Color(0xbfe9ff);
+let mat = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });
+if (MOD.toyMaterial) { mat = MOD.toyMaterial(); s.environment = MOD.studio(r); }
+s.add(new THREE.HemisphereLight(...(MOD.LJUS?.hemi || [0xffffff, 0x88aa66, 1.6]))); const d = new THREE.DirectionalLight(...(MOD.LJUS?.sol || [0xfff4e0, 2])); d.position.set(4, 7, 5); s.add(d);
+let list;
+if (set === 'chomp') list = SKINS.map((k) => [k.id, () => MOD.makeChomp(k.body)]);
+else { const lib = { cr: MOD.CREATURE_MODELS, prop: MOD.PROP_MODELS, hat: MOD.HAT_MODELS }[set]; const ids = set === 'cr' ? CREATURES.map((x) => x.id) : Object.keys(lib); list = ids.map((k) => [k, () => new THREE.Mesh((lib[k] || lib.toast)(), mat)]); }
+if (q.get('only')) list = list.filter(([k]) => q.get('only').split(',').includes(k)); else if (q.get('n')) list = list.slice(+q.get('fr'), +q.get('fr') + +q.get('n'));
+const cols = +(q.get('cols') || Math.min(6, Math.ceil(Math.sqrt(list.length * 1.5)))), rows = Math.ceil(list.length / cols), cw = W / cols, ch = H / rows;
+const cam = new THREE.PerspectiveCamera(26, cw / ch, 0.1, 100); r.setScissorTest(true);
+list.forEach(([k, f], i) => {
+  const o = f(); s.add(o); o.rotation.y = +(q.get('rot') || 0.5); const bb = new THREE.Box3().setFromObject(o), h = bb.max.y, sz = Math.max(1.25, Math.hypot(h * 0.5, 1));
+  cam.position.set(0, h * 0.5 + sz * 1.6, sz * 4.4); cam.lookAt(0, h * 0.5, 0);
+  const x = (i % cols) * cw, y = Math.floor(i / cols) * ch; r.setViewport(x, H - y - ch, cw, ch); r.setScissor(x, H - y - ch, cw, ch); r.render(s, cam); s.remove(o);
+  const e = document.createElement('div'); e.textContent = k; e.style.left = x + cw / 2 + 'px'; e.style.top = y + ch - 15 + 'px'; document.body.append(e);
+}); window.__done = true;
+</script></body></html>

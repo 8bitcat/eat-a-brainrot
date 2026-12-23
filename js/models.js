@@ -1,7 +1,7 @@
-// Alla modeller byggs i kod av enkla former i low poly (få sidor, platt skuggning: MeshLambertMaterial flatShading). Varje brainrot/sak blir EN sammanslagen geometri med vertexfärger,
+// Alla modeller byggs i kod som polerade leksaker (builder.js: rundade former, inmålad skugga). Varje brainrot/sak blir EN sammanslagen geometri med vertexfärger,
 // normaliserad så att fotavtrycket har radie 1 och står på y = 0 med ansiktet mot +z. main.js ritar dem instansierat.
 import * as THREE from 'three';
-import { B, PI } from './builder.js';
+import { B, PI, roundBox } from './builder.js';
 import { MORE1 } from './models-more-1.js';
 import { MORE2 } from './models-more-2.js';
 import { MORE3 } from './models-more-3.js';
@@ -198,76 +198,156 @@ export const CREATURE_MODELS = {
 // de nya brainrotsen (0.3) ligger i egna filer
 Object.assign(CREATURE_MODELS, MORE1, MORE2, MORE3, MEME1, MEME2, MEME3, MEME4, MEME5, SPACE1, SPACE2, SPACE3);
 CREATURE_MODELS.cactus = MORE3.chameleon;   // Cactusso Camaleonte
-// ---------------- saker i världen ----------------
-export const PROP_MODELS = {
-  flower() { const b = new B(); b.cyl(0.03, 0.03, 0.42, 0x3fa34a, [0, 0.21, 0]); for (let i = 0; i < 5; i++) { const a = i / 5 * PI * 2; b.sph(0.09, 0xff7ab6, [Math.sin(a) * 0.1, 0.46, Math.cos(a) * 0.1]); } b.sph(0.07, 0xffe14d, [0, 0.48, 0]).box(0.12, 0.02, 0.06, 0x3fa34a, [0.07, 0.15, 0], [0, 0, 0.5]); return b.done(); },
-  cone() { const b = new B(); b.box(0.45, 0.05, 0.45, 0xff6a1a, [0, 0.025, 0]).cone(0.19, 0.6, 0xff7a2a, [0, 0.33, 0]).cyl(0.11, 0.135, 0.1, 0xffffff, [0, 0.38, 0]); return b.done(); },
-  trash() { const b = new B(); b.cyl(0.28, 0.24, 0.7, 0x4f8a6a, [0, 0.35, 0]).cyl(0.3, 0.3, 0.06, 0x3a6a52, [0, 0.72, 0]).box(0.2, 0.06, 0.06, 0x3a6a52, [0, 0.77, 0]); for (let i = 0; i < 5; i++) b.box(0.03, 0.5, 0.02, 0x3a6a52, [Math.sin(i * 1.26) * 0.27, 0.35, Math.cos(i * 1.26) * 0.27], [0, i * 1.26, 0]); return b.done(); },
-  bench() { const b = new B(), w = 0xc8843f; b.box(1.2, 0.08, 0.42, w, [0, 0.45, 0]).box(1.2, 0.12, 0.05, w, [0, 0.68, -0.2]).box(1.2, 0.12, 0.05, w, [0, 0.84, -0.2]); for (const s of [-1, 1]) b.box(0.06, 0.45, 0.4, 0x3a3a4a, [s * 0.5, 0.22, 0]).box(0.06, 0.5, 0.05, 0x3a3a4a, [s * 0.5, 0.65, -0.22]); return b.done(); },
-  bush() { const b = new B(); b.sph(0.45, 0x3faa4a, [0, 0.4, 0]).sph(0.35, 0x4cbf55, [0.35, 0.32, 0.1]).sph(0.33, 0x37964a, [-0.33, 0.3, -0.05]).sph(0.08, 0xff5a6a, [0.2, 0.7, 0.3]).sph(0.07, 0xff5a6a, [-0.25, 0.55, 0.3]); return b.done(); },
-  tree() { const b = new B(); b.cyl(0.13, 0.18, 1.1, 0x8a5a3a, [0, 0.55, 0]).sph(0.7, 0x4cbf4f, [0, 1.55, 0]).sph(0.5, 0x5fd060, [0.4, 1.3, 0.2]).sph(0.5, 0x40a845, [-0.35, 1.35, -0.2]).sph(0.42, 0x5fd060, [0, 2.0, 0.1]); for (const [x, y, z] of [[0.3, 1.7, 0.55], [-0.4, 1.5, 0.4], [0.1, 2.15, 0.4]]) b.sph(0.08, 0xff5a5a, [x, y, z]); return b.done(); },
-  kiosk() { const b = new B(); b.box(1.4, 1.1, 1.0, 0xff9ec8, [0, 0.55, 0]).box(1.1, 0.5, 0.04, 0x2b1240, [0, 0.75, 0.5]).box(1.4, 0.1, 0.4, 0xffffff, [0, 0.52, 0.65]); for (let i = 0; i < 7; i++) b.box(0.2, 0.14, 1.3, i % 2 ? 0xffffff : 0xff4a6a, [-0.6 + i * 0.2, 1.17, 0.1]); b.cone(0.22, 0.6, 0xd99a4a, [0, 1.55, 0], [PI, 0, 0]).sph(0.26, 0x9be24f, [0, 1.92, 0]).sph(0.2, 0xff8fb0, [0, 2.15, 0]); return b.done(); },
-  car() { const b = new B(), c = 0x3ac0c0; b.box(1.4, 0.5, 2.8, c, [0, 0.45, 0]).box(1.2, 0.45, 1.4, 0x5ad8d8, [0, 0.92, -0.15]); for (const s of [-1, 1]) { b.box(0.02, 0.3, 1.1, 0xcff4ff, [s * 0.61, 0.95, -0.15]); for (const z of [-0.9, 0.9]) b.cyl(0.3, 0.3, 0.2, 0x222230, [s * 0.65, 0.3, z], [0, 0, PI / 2]); b.sph(0.1, 0xfff1a0, [s * 0.5, 0.5, 1.4]); } b.box(1.1, 0.3, 0.02, 0xcff4ff, [0, 0.95, 0.56], [-0.4, 0, 0]); return b.done(); },
-  fountain() { const b = new B(); b.cyl(1.4, 1.5, 0.45, 0xc8c8d8, [0, 0.22, 0], [0, 0, 0], 18).cyl(1.25, 1.25, 0.05, 0x6ac8ff, [0, 0.44, 0], [0, 0, 0], 18).cyl(0.22, 0.3, 1.0, 0xb8b8c8, [0, 0.9, 0]).cyl(0.65, 0.4, 0.18, 0xc8c8d8, [0, 1.4, 0]).cyl(0.55, 0.55, 0.04, 0x6ac8ff, [0, 1.5, 0]).cone(0.12, 0.7, 0xaee6ff, [0, 1.85, 0]).sph(0.1, 0xaee6ff, [0, 2.25, 0]); return b.done(); },
-  house() { const b = new B(); b.box(3, 2.2, 2.6, 0xffe8c2, [0, 1.1, 0]).cyl(1.75, 1.75, 3.2, 0xd8534a, [0, 2.6, 0], [0, 0, PI / 2], 3, [1, 1, 0.85]).box(0.6, 1.1, 0.05, 0x8a5a3a, [0, 0.55, 1.31]); for (const x of [-0.95, 0.95]) b.box(0.6, 0.6, 0.05, 0x9fdcff, [x, 1.3, 1.31]).box(0.7, 0.08, 0.08, 0xffffff, [x, 0.98, 1.33]); b.box(0.35, 0.8, 0.35, 0xa8584a, [0.8, 3.2, -0.4]); return b.done(); },
-  tower() { const b = new B(); b.box(2, 6, 2, 0xb8a8d8, [0, 3, 0]).box(2.2, 0.3, 2.2, 0x9a8ac0, [0, 6.1, 0]).cone(1.3, 1.6, 0xff6a8a, [0, 7.0, 0], [0, PI / 4, 0], 4); for (let y = 0; y < 8; y++) for (const s of [-1, 1]) for (const k of [-0.5, 0, 0.5]) { b.box(0.3, 0.4, 0.04, 0xfff1a0, [k, 0.8 + y * 0.65, s * 1.01]); b.box(0.04, 0.4, 0.3, 0xfff1a0, [s * 1.01, 0.8 + y * 0.65, k]); } b.cyl(0.5, 0.5, 0.05, 0xffffff, [0, 5.3, 1.03], [PI / 2, 0, 0], 16); return b.done(); },
-  // 1.1 Månbasen
-  crater() { const b = new B(); b.cyl(1, 1.15, 0.22, 0xa8a4c8, [0, 0.11, 0], [0, 0, 0], 12).cyl(0.78, 0.78, 0.04, 0x6c6890, [0, 0.21, 0], [0, 0, 0], 12); for (let i = 0; i < 6; i++) { const a = i * 1.05; b.sph(0.13, 0x9894b8, [Math.sin(a) * 0.95, 0.2, Math.cos(a) * 0.95], [1.3, 0.6, 1]); } return b.done(); },
-  crystal() { const b = new B(); b.cone(0.22, 1.2, 0xff6ad8, [0, 0.6, 0], [0, 0, 0], 5).cone(0.16, 0.8, 0x3affd8, [0.25, 0.38, 0.05], [0, 0, -0.35], 5).cone(0.14, 0.7, 0xb07bff, [-0.22, 0.33, -0.05], [0.1, 0, 0.4], 5).cone(0.1, 0.45, 0xffffff, [0.05, 0.22, 0.24], [-0.4, 0, 0], 5).sph(0.28, 0x7d7a9c, [0, 0.05, 0], [1.4, 0.4, 1.2]); return b.done(); },
-  dome() { const b = new B(); b.cyl(1, 1, 0.3, 0xe8e6f8, [0, 0.15, 0], [0, 0, 0], 12).add(new THREE.SphereGeometry(0.92, 12, 6, 0, PI * 2, 0, PI / 2), 0x9fe8ff, [0, 0.3, 0]).box(0.5, 0.6, 0.3, 0xe8e6f8, [0, 0.3, 0.92]).box(0.3, 0.45, 0.05, 0x2b1240, [0, 0.28, 1.08]); for (let i = 0; i < 6; i++) { const a = i * 1.05; b.sph(0.06, i % 2 ? 0xff5ad8 : 0x3affd8, [Math.sin(a) * 1.0, 0.32, Math.cos(a) * 1.0]); } return b.done(); },
-  antenna() { const b = new B(); b.box(0.5, 0.2, 0.5, 0xc8c4e0, [0, 0.1, 0]).cyl(0.05, 0.07, 1.6, 0xd8d6ec, [0, 1.0, 0]).cyl(0.5, 0.08, 0.25, 0xf2f0ff, [0, 1.7, 0.1], [0.6, 0, 0], 10).cyl(0.02, 0.02, 0.45, 0x9a96b8, [0, 1.85, 0.25], [0.6, 0, 0], 5).sph(0.07, 0xff4a6a, [0, 2.05, 0.38]); return b.done(); },
-  rock() { const b = new B(); b.sph(0.5, 0x8c88ac, [0, 0.3, 0], [1.2, 0.7, 1]).sph(0.32, 0x9a96b8, [0.4, 0.22, 0.15], [1, 0.8, 1]).sph(0.25, 0x7d7a9c, [-0.35, 0.18, -0.1]); return b.done(); },
-  flag() { const b = new B(); b.cyl(0.03, 0.03, 1.6, 0xd8d6ec, [0, 0.8, 0]).box(0.7, 0.42, 0.02, 0x9be24f, [0.36, 1.35, 0]).sph(0.12, 0xff7ab6, [0.36, 1.35, 0.02], [1, 1, 0.2]).sph(0.06, 0xffcf3a, [0, 1.62, 0]); return b.done(); },
-  lamp() { const b = new B(); b.cyl(0.06, 0.09, 1.8, 0x5a5680, [0, 0.9, 0]).box(0.5, 0.08, 0.08, 0x5a5680, [0.2, 1.8, 0]).sph(0.14, 0x3affd8, [0.42, 1.72, 0]); return b.done(); },
-};
 
-// ---------------- hattar (1.1): sitter på Chomps huvud, normerade som allt annat ----------------
+// ---------------- material och ljus (1.3) ----------------
+// Leksaksplast: vertexfärger, mjuk glans ur en liten målad studio (studio()) och en ljus kant mot bakgrunden.
+const kant = (m, styrka = 0.22, farg = '1.0, 0.94, 0.86') => {
+  m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', `float kantV = pow(1.0 - clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0), 3.0);
+ outgoingLight += kantV * ${styrka.toFixed(2)} * (vec3(${farg}) * 0.45 + diffuseColor.rgb * 0.8);
+ #include <opaque_fragment>`); };
+  m.customProgramCacheKey = () => 'kant' + styrka + farg; return m;
+};
+export const toyMaterial = (o = {}) => kant(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.48, metalness: 0, envMapIntensity: 0.4, ...o }));
+export const goldMaterial = () => kant(new THREE.MeshStandardMaterial({ vertexColors: true, color: 0xffd45a, emissive: 0x6a3c00, emissiveIntensity: 0.55, roughness: 0.2, metalness: 0.45, envMapIntensity: 1.5 }), 0.5, '1.0, 0.85, 0.4');
+export const slimeMaterial = (color) => kant(new THREE.MeshStandardMaterial({ vertexColors: true, color, roughness: 0.17, metalness: 0, envMapIntensity: 0.6 }), 0.3);
+export const LJUS = { hemi: [0xf2ecff, 0xb08fc0, 1.05], sol: [0xfff0d6, 1.95] };
+// studion: himmel, varmt golv och tre mjuka lampor som speglas i allt blankt
+export function studio(renderer) {
+  const s = new THREE.Scene(), g = new THREE.SphereGeometry(10, 24, 12), c = new THREE.Color(), n = g.attributes.position.count, a = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { const y = g.attributes.position.getY(i) / 10; c.setHex(0x8a6fae).lerp(new THREE.Color(y > 0 ? 0xcfe6ff : 0x9a7a6a), Math.min(1, Math.abs(y) * 1.4)); a.set([c.r, c.g, c.b], i * 3); }
+  g.setAttribute('color', new THREE.BufferAttribute(a, 3)); s.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })));
+  for (const [x, y, z, w, h, k] of [[4, 7, 4, 4, 3, 7], [-6, 5, 2, 2, 4, 3], [0, 4, -7, 6, 1.5, 2.5]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k * 0.95), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); }
+  const p = new THREE.PMREMGenerator(renderer), t = p.fromScene(s, 0.03).texture; p.dispose(); g.dispose(); return t;
+}
+
+// ---------------- saker i världen ----------------
+const ring = (n, f, a0 = 0) => { for (let i = 0; i < n; i++) { const a = a0 + i / n * PI * 2; f(Math.sin(a), Math.cos(a), a, i); } };
+const blomma = (blad, mitt, n = 6, stor = 1) => () => {
+  const b = new B(0), grn = 0x4fae48; b.cyl(0.028, 0.035, 0.44, grn, [0, 0.22, 0]);
+  ring(n, (x, z, a) => b.sph(0.1 * stor, blad, [x * 0.13 * stor, 0.46, z * 0.13 * stor], [1.25, 0.42, 0.8], [0.35, a + PI / 2, 0]));
+  b.sph(0.085 * stor, mitt, [0, 0.49, 0], [1, 0.7, 1]);
+  for (const s of [-1, 1]) b.sph(0.09, 0x62c455, [s * 0.09, 0.14, 0], [1.3, 0.25, 0.6], [0, s * 0.4, s * 0.5]);
+  return b.done();
+};
+export const PROP_MODELS = {
+  flower: blomma(0xff7ab6, 0xffd84a), flower2: blomma(0xfff6ea, 0xffb82e, 8, 0.9), flower3: blomma(0xa884ff, 0xffe27a, 5, 1.1),
+  mushroom() { const b = new B(0), hatt = 0xff6a7a; b.cyl(0.11, 0.15, 0.3, 0xfff0da, [0, 0.15, 0]).halv(0.32, hatt, [0, 0.27, 0], [1, 0.85, 1]).cyl(0.3, 0.27, 0.04, 0xffd9c2, [0, 0.265, 0]); for (const [x, y, z, r] of [[0.02, 0.53, 0.06, 0.07], [0.19, 0.42, 0.1, 0.055], [-0.18, 0.43, 0.1, 0.06], [0.05, 0.4, 0.23, 0.05], [-0.08, 0.44, -0.18, 0.06]]) b.sph(r, 0xfff6ea, [x, y, z], [1, 0.5, 1]); b.cyl(0.06, 0.08, 0.17, 0xfff0da, [0.33, 0.085, 0.12]).halv(0.16, hatt, [0.33, 0.15, 0.12], [1, 0.85, 1]); return b.done(); },
+  stone() { const b = new B(0); b.sph(0.42, 0xc9c0cc, [0, 0.2, 0], [1.25, 0.72, 1]).sph(0.26, 0xb7adbd, [0.4, 0.13, 0.16], [1.1, 0.8, 1]).sph(0.18, 0xd8d0da, [-0.36, 0.09, 0.24]).sph(0.2, 0x7fce5c, [-0.08, 0.46, -0.04], [1.4, 0.35, 1.1]); return b.done(); },
+  bench() {
+    const b = new B(), w = 0xe09a50, w2 = 0xd0873f, j = 0x6b5a86;
+    for (let i = 0; i < 3; i++) b.box(1.3, 0.08, 0.13, i % 2 ? w2 : w, [0, 0.45, -0.14 + i * 0.15]);
+    for (let i = 0; i < 2; i++) b.box(1.3, 0.13, 0.06, i ? w : w2, [0, 0.68 + i * 0.17, -0.26 - i * 0.03], [-0.15, 0, 0]);
+    for (const s of [-1, 1]) b.box(0.08, 0.42, 0.09, j, [s * 0.52, 0.21, 0.14]).box(0.08, 0.95, 0.08, j, [s * 0.52, 0.47, -0.27], [-0.1, 0, 0]).box(0.09, 0.07, 0.5, j, [s * 0.52, 0.62, -0.04]).sph(0.07, 0xffcf3a, [s * 0.52, 0.99, -0.32]);
+    return b.done();
+  },
+  bush() { const b = new B(0); b.sph(0.46, 0x4fb84e, [0, 0.38, 0]).sph(0.36, 0x6bcf5a, [0.36, 0.3, 0.1]).sph(0.34, 0x3fa24a, [-0.36, 0.29, -0.03]).sph(0.26, 0x7fdc66, [0.1, 0.62, 0.12]).sph(0.24, 0x5cc454, [-0.2, 0.52, 0.22]); for (const [x, y, z, c] of [[0.24, 0.66, 0.31, 0xff7ab6], [-0.27, 0.62, 0.38, 0xffe14d], [0.5, 0.42, 0.36, 0xff7ab6], [-0.02, 0.36, 0.46, 0xfff6ea], [-0.52, 0.42, 0.22, 0xff7ab6]]) b.sph(0.07, c, [x, y, z]); return b.done(); },
+  tree() {
+    const b = new B(0), st = 0xa8714a; b.cyl(0.13, 0.22, 1.15, st, [0, 0.55, 0]); ring(4, (x, z, a) => b.sph(0.12, st, [x * 0.2, 0.05, z * 0.2], [0.8, 0.6, 1.5], [0, a, 0]), 0.4);
+    b.cyl(0.06, 0.08, 0.4, st, [0.2, 0.95, 0.05], [0, 0, -0.8]);
+    b.sph(0.68, 0x46ad4c, [0, 1.5, 0]); ring(5, (x, z, a, i) => b.sph(0.4, [0x58c152, 0x3f9f48, 0x67cd58, 0x4ab44e, 0x5cc454][i], [x * 0.46, 1.32 + (i % 2) * 0.1, z * 0.46])); ring(3, (x, z, a, i) => b.sph(0.36, [0x7fdc66, 0x6bd05c, 0x74d660][i], [x * 0.24, 1.92, z * 0.24]), 0.6); b.sph(0.26, 0x98ea7a, [0, 2.2, 0.02]);
+    for (const [x, y, z] of [[0.36, 1.66, 0.64], [-0.42, 1.52, 0.66], [0.1, 2.02, 0.56], [0.78, 1.46, 0.2], [-0.72, 1.62, 0.1], [0.05, 1.28, 0.84]]) b.sph(0.1, 0xff5a5f, [x, y, z]).sph(0.035, 0x7a4a30, [x, y + 0.09, z]);
+    return b.done();
+  },
+  pine() { const b = new B(0); b.cyl(0.12, 0.17, 0.6, 0x9a6844, [0, 0.3, 0]); for (let i = 0; i < 4; i++) b.cone(0.7 - i * 0.14, 0.78, [0x37944f, 0x43a655, 0x54b95c, 0x6dcc68][i], [0, 0.78 + i * 0.42, 0], [0, i * 0.4, 0], 8); return b.done(); },
+  kiosk() {
+    const b = new B(), rosa = 0xff9ec8, vit = 0xfff6ea, rod = 0xff5f7c;
+    b.box(1.5, 0.14, 1.1, 0xd8c8e0, [0, 0.07, 0]).box(1.4, 1.0, 1.0, rosa, [0, 0.62, 0]).box(1.12, 0.5, 0.06, 0x4a2a62, [0, 0.82, 0.49]);
+    for (let i = 0; i < 5; i++) b.box(0.2, 0.36, 0.05, i % 2 ? 0xff8fc0 : 0xffb4d4, [-0.5 + i * 0.25, 0.32, 0.5]);
+    b.box(1.5, 0.09, 0.42, vit, [0, 0.56, 0.62]);
+    for (const [x, c] of [[-0.42, 0xff8fb0], [-0.14, 0x9be24f], [0.14, 0xffd84a], [0.42, 0x8fd8ff]]) b.cone(0.07, 0.2, 0xe0a050, [x, 0.7, 0.62], [PI, 0, 0]).sph(0.09, c, [x, 0.84, 0.62]);
+    for (let i = 0; i < 7; i++) { const c = i % 2 ? vit : rod, x = -0.69 + i * 0.23; b.box(0.23, 0.07, 1.35, c, [x, 1.24, 0.14], [0.16, 0, 0]).sph(0.115, c, [x, 1.13, 0.8], [1, 0.8, 0.35]); }
+    b.cone(0.24, 0.62, 0xe0a050, [0, 1.62, -0.05], [PI, 0, 0], 12); for (let i = 0; i < 3; i++) b.tor(0.1 + i * 0.05, 0.012, 0xb8742e, [0, 1.52 + i * 0.13, -0.05], [PI / 2, 0, 0]);
+    b.sph(0.28, 0x9be24f, [0, 1.98, -0.05]).sph(0.23, 0xff8fb0, [0, 2.26, -0.05]).sph(0.08, 0xff4a5a, [0, 2.5, -0.05]); ring(6, (x, z) => b.sph(0.07, 0x9be24f, [x * 0.23, 1.86, z * 0.23 - 0.05]));
+    for (const [x, y, z, c] of [[0.1, 2.36, 0.12, 0xffe14d], [-0.13, 2.28, 0.13, 0x4fc3ff], [0.02, 2.22, 0.18, 0xffffff]]) b.box(0.07, 0.025, 0.025, c, [x, y, z], [0, 0, x * 6]);
+    return b.done();
+  },
+  fountain() {
+    const b = new B(), st = 0xe2dbe8, st2 = 0xc9bfd6, va = 0x66c8f4;
+    b.cyl(1.5, 1.55, 0.14, st2, [0, 0.07, 0], undefined, 24); ring(14, (x, z, a, i) => b.box(0.6, 0.36, 0.26, i % 2 ? st : 0xd5ccdf, [x * 1.32, 0.3, z * 1.32], [0, a, 0])); b.cyl(1.24, 1.24, 0.3, va, [0, 0.24, 0], undefined, 24);
+    for (const [r, k] of [[1.02, 0.5], [0.7, 0.42]]) b.tor(r, 0.022, 0xd8f4ff, [0, 0.395, 0], [PI / 2, 0, 0]);
+    b.cyl(0.36, 0.42, 0.14, st2, [0, 0.42, 0], undefined, 12).cyl(0.17, 0.26, 0.85, st, [0, 0.85, 0], undefined, 12).cyl(0.72, 0.3, 0.2, st, [0, 1.34, 0], undefined, 16).cyl(0.6, 0.6, 0.06, va, [0, 1.44, 0], undefined, 16);
+    b.sph(0.19, 0xff7ab6, [0, 1.56, 0], [1, 0.9, 1]).sph(0.05, 0x22142e, [-0.07, 1.62, 0.16]).sph(0.05, 0x22142e, [0.07, 1.62, 0.16]);
+    ring(6, (x, z, a) => { b.lys(0.06, 0xd8f4ff, [x * 0.68, 1.36, z * 0.68]).lys(0.05, 0xc2ecff, [x * 0.82, 1.1, z * 0.82], [1, 1.8, 1]).lys(0.045, 0xc2ecff, [x * 0.9, 0.76, z * 0.9], [1, 2, 1]).lys(0.09, 0xeafaff, [x * 0.94, 0.42, z * 0.94], [1, 0.4, 1]); });
+    for (let i = 0; i < 3; i++) b.lys(0.07 - i * 0.014, 0xd8f4ff, [0, 1.8 + i * 0.16, 0], [1, 1.5, 1]);
+    return b.done();
+  },
+  lantern() { const b = new B(0), j = 0x6b5a86; b.cyl(0.16, 0.2, 0.12, j, [0, 0.06, 0]).cyl(0.045, 0.06, 1.3, j, [0, 0.72, 0]).cyl(0.13, 0.07, 0.08, j, [0, 1.4, 0]).lys(0.17, 0xfff0b0, [0, 1.58, 0], [1, 1.1, 1]).cone(0.23, 0.17, 0xff7ab6, [0, 1.81, 0], undefined, 10).sph(0.04, 0xffcf3a, [0, 1.92, 0]); return b.done(); },
+  // Månbasen
+  crater() { const b = new B(); b.cyl(0.8, 0.8, 0.05, 0x7d76a4, [0, 0.03, 0], undefined, 24).cyl(0.5, 0.6, 0.02, 0x6c6596, [0.05, 0.06, 0.03], undefined, 24); ring(11, (x, z, a, i) => b.sph(0.24, i % 2 ? 0xb9b2d4 : 0xaaa3c8, [x * 0.92, 0.07, z * 0.92], [1.35, 0.55 + (i % 3) * 0.12, 0.85], [0, a, 0])); b.sph(0.1, 0xc6c0de, [0.2, 0.08, -0.2]).sph(0.07, 0xb9b2d4, [-0.28, 0.07, 0.15]); return b.done(); },
+  crystal() {
+    const b = new B(); const k = (r, h, c, l, p, v) => { b.add(kristall(r, h), c, p, v, undefined, undefined, null, 0.45).add(kristall(r * 0.5, h * 0.72), l, [p[0], p[1] + 0.02, p[2] + r * 0.55], v, undefined, undefined, null, 1); };
+    k(0.2, 1.25, 0xff6ad8, 0xffb4ee, [0, 0.06, 0], [0, 0, 0]); k(0.15, 0.85, 0x34e6c8, 0xa8fff0, [0.27, 0.04, 0.04], [0, 0.4, -0.35]); k(0.14, 0.75, 0xa574ff, 0xd8c2ff, [-0.25, 0.04, -0.02], [0.05, 0.8, 0.42]); k(0.09, 0.45, 0xfff0ff, 0xffffff, [0.06, 0.03, 0.27], [0.45, 0, 0]);
+    b.sph(0.3, 0x958dba, [0, 0.03, 0], [1.4, 0.4, 1.2]).sph(0.15, 0xa8a0ca, [0.34, 0.04, 0.2]).sph(0.12, 0x857da9, [-0.3, 0.04, 0.24]); return b.done();
+  },
+  dome() {
+    const b = new B(), v = 0xf0ecfa, v2 = 0xcfc7e6; b.cyl(1.06, 1.12, 0.12, v2, [0, 0.06, 0], undefined, 24).cyl(1, 1.02, 0.26, v, [0, 0.24, 0], undefined, 24).halv(0.92, 0x8fdcf4, [0, 0.36, 0]);
+    for (let i = 0; i < 3; i++) b.bage(0.925, 0.028, v, [0, 0.36, 0], [0, i * PI / 3, 0]); b.tor(0.925, 0.05, v2, [0, 0.38, 0], [PI / 2, 0, 0]).tor(0.62, 0.025, v, [0, 1.04, 0], [PI / 2, 0, 0]).sph(0.1, 0xff5ad8, [0, 1.3, 0]);
+    b.sph(0.2, 0xe4faff, [-0.42, 0.98, 0.52], [1.2, 0.7, 0.25], [-0.6, -0.65, 0.2]).sph(0.09, 0xe4faff, [-0.62, 0.76, 0.56], [1, 1, 0.25], [-0.4, -0.8, 0]);
+    b.box(0.56, 0.62, 0.34, v, [0, 0.33, 0.96]).box(0.36, 0.46, 0.06, 0x4a2a62, [0, 0.31, 1.13]).lys(0.045, 0x3affd8, [0.22, 0.44, 1.14]).box(0.66, 0.08, 0.3, 0xff7ab6, [0, 0.67, 1.02]);
+    ring(10, (x, z, a, i) => { if (z < 0.85) b.lys(0.055, i % 2 ? 0xff7ade : 0x5affe0, [x * 1.02, 0.26, z * 1.02]); }); return b.done();
+  },
+  antenna() { const b = new B(), v = 0xe8e2f6, m = 0xa79dc6; b.box(0.56, 0.2, 0.56, m, [0, 0.1, 0]).box(0.4, 0.14, 0.4, v, [0, 0.26, 0]).lys(0.04, 0x5affe0, [0.12, 0.27, 0.21]).lys(0.04, 0xff7ade, [-0.02, 0.27, 0.21]).cyl(0.06, 0.09, 1.3, v, [0, 0.95, 0]).tor(0.09, 0.025, 0xff7ab6, [0, 1.2, 0], [PI / 2, 0, 0]).sph(0.13, m, [0, 1.6, 0]); b.cyl(0.56, 0.14, 0.24, v, [0, 1.76, 0.14], [0.7, 0, 0], 16).cyl(0.46, 0.46, 0.03, 0xc4bade, [0, 1.855, 0.22], [0.7, 0, 0], 16).cyl(0.02, 0.025, 0.42, m, [0, 2.0, 0.34], [0.7, 0, 0]).lys(0.07, 0xff5a7a, [0, 2.17, 0.48]); return b.done(); },
+  rock() { const b = new B(0); b.sph(0.5, 0xa39bc4, [0, 0.27, 0], [1.2, 0.7, 1]).sph(0.33, 0xb4add0, [0.42, 0.2, 0.16], [1, 0.8, 1]).sph(0.26, 0x918ab4, [-0.42, 0.16, 0.12]).sph(0.3, 0xb9b2d6, [-0.08, 0.46, -0.05], [1.1, 0.6, 1]); for (const [x, y, z, r] of [[0.12, 0.5, 0.34, 0.09], [-0.3, 0.38, 0.36, 0.07], [0.5, 0.36, 0.36, 0.06]]) b.sph(r, 0x7a72a0, [x, y, z], [1, 0.6, 0.6]); return b.done(); },
+  flag() { const b = new B(); b.sph(0.22, 0xa39bc4, [0, 0.02, 0], [1.3, 0.5, 1.1]).cyl(0.035, 0.04, 1.6, 0xe8e2f6, [0, 0.8, 0]).sph(0.075, 0xffcf3a, [0, 1.64, 0]); for (let i = 0; i < 4; i++) b.box(0.21, 0.46, 0.05, i % 2 ? 0x8fd846 : 0x9be24f, [0.13 + i * 0.19, 1.34 - i * 0.01, Math.sin(i * 1.4) * 0.05], [0, Math.cos(i * 1.4) * -0.35, 0]); b.sph(0.13, 0xff7ab6, [0.4, 1.33, 0.07], [1.1, 0.9, 0.35]).sph(0.03, 0x22142e, [0.36, 1.36, 0.12]).sph(0.03, 0x22142e, [0.46, 1.36, 0.12]); return b.done(); },
+  lamp() { const b = new B(0), m = 0x7a6fa6; b.cyl(0.17, 0.22, 0.12, m, [0, 0.06, 0]).cyl(0.055, 0.08, 1.7, m, [0, 0.9, 0]).tor(0.09, 0.022, 0xff7ade, [0, 0.5, 0], [PI / 2, 0, 0]).sph(0.08, m, [0, 1.76, 0]).cyl(0.045, 0.045, 0.42, m, [0.2, 1.8, 0], [0, 0, PI / 2 - 0.15]).cone(0.2, 0.18, 0xe8e2f6, [0.42, 1.8, 0], undefined, 12).lys(0.14, 0x8affea, [0.42, 1.69, 0]); return b.done(); },
+};
+// kristall: sexkantig stav med spets, platta sidor
+function kristall(r, h) { const g = new THREE.CylinderGeometry(r, r * 0.8, h * 0.68, 6), t = new THREE.ConeGeometry(r, h * 0.32, 6); g.translate(0, h * 0.34, 0); t.translate(0, h * 0.84, 0); const a = g.toNonIndexed(), b = t.toNonIndexed(), o = new THREE.BufferGeometry(); o.setAttribute('position', new THREE.Float32BufferAttribute([...a.attributes.position.array, ...b.attributes.position.array], 3)); o.computeVertexNormals(); return o; }
+
+// ---------------- hattar: sitter på Chomps huvud, normerade som allt annat ----------------
 export const HAT_MODELS = {
-  antenna() { const b = new B(); b.tor(0.55, 0.06, 0x3a3a5a, [0, 0.05, 0], [PI / 2, 0, 0]); for (const s of [-1, 1]) b.cyl(0.03, 0.03, 0.7, 0x3a3a5a, [s * 0.3, 0.4, 0], [0, 0, -s * 0.35]).sph(0.12, 0x9be24f, [s * 0.42, 0.75, 0]); return b.done(); },
-  party() { const b = new B(); b.cone(0.45, 1.1, 0xff7ab6, [0, 0.55, 0], [0, 0, 0], 10); for (let i = 0; i < 4; i++) b.tor(0.38 - i * 0.09, 0.04, i % 2 ? 0xffcf3a : 0x4fc3ff, [0, 0.12 + i * 0.23, 0], [PI / 2, 0, 0]); b.sph(0.13, 0xffcf3a, [0, 1.12, 0]); return b.done(); },
-  propeller() { const b = new B(); b.add(new THREE.SphereGeometry(0.55, 10, 5, 0, PI * 2, 0, PI / 2), 0x4fc3ff, [0, 0, 0]).box(0.2, 0.06, 0.4, 0xff5a6a, [0, 0.02, 0.5]).cyl(0.03, 0.03, 0.25, 0x3a3a5a, [0, 0.66, 0]).box(1.1, 0.04, 0.16, 0xffcf3a, [0, 0.8, 0], [0, 0.4, 0.1]).sph(0.07, 0xff5a6a, [0, 0.82, 0]); return b.done(); },
-  chef() { const b = new B(); b.cyl(0.42, 0.45, 0.4, 0xffffff, [0, 0.2, 0], [0, 0, 0], 10); for (const [x, z] of [[0, 0], [0.25, 0.1], [-0.25, 0.1], [0.12, -0.2], [-0.15, -0.18]]) b.sph(0.3, 0xffffff, [x, 0.62, z]); return b.done(); },
-  ufo() { const b = new B(); b.cyl(0.25, 0.6, 0.18, 0xc9c4e8, [0, 0.12, 0], [0, 0, 0], 12).add(new THREE.SphereGeometry(0.3, 10, 5, 0, PI * 2, 0, PI / 2), 0x9fe8ff, [0, 0.2, 0]); for (let i = 0; i < 6; i++) { const a = i * 1.05; b.sph(0.06, i % 2 ? 0xff5ad8 : 0xffcf3a, [Math.sin(a) * 0.52, 0.1, Math.cos(a) * 0.52]); } return b.done(); },
-  crown() { const b = new B(), g = 0xffcf3a; b.cyl(0.48, 0.48, 0.32, g, [0, 0.16, 0], [0, 0, 0], 10); for (let i = 0; i < 5; i++) { const a = i / 5 * PI * 2; b.cone(0.13, 0.35, g, [Math.sin(a) * 0.43, 0.48, Math.cos(a) * 0.43], [0, 0, 0], 4).sph(0.06, [0xff4a5a, 0x4fc3ff, 0x9be24f, 0xff7ab6, 0xb06bff][i], [Math.sin(a) * 0.49, 0.18, Math.cos(a) * 0.49]); } return b.done(); },
-  halo() { const b = new B(); b.tor(0.6, 0.07, 0xfff6a8, [0, 0.55, 0], [PI / 2, 0, 0]).sph(0.22, 0x6a4aff, [0, 0.55, 0]).tor(0.36, 0.04, 0xff5ad8, [0, 0.55, 0], [1.2, 0, 0.3]).cyl(0.02, 0.02, 0.5, 0xfff6a8, [0, 0.25, 0]); return b.done(); },
-  rocket() { const b = new B(); b.cyl(0.22, 0.26, 0.7, 0xf2f0ff, [0, 0.5, 0], [0, 0, 0], 10).cone(0.22, 0.35, 0xff4a5a, [0, 1.02, 0], [0, 0, 0], 10).sph(0.1, 0x4fc3ff, [0, 0.6, 0.22], [1, 1, 0.4]); for (let i = 0; i < 3; i++) { const a = i / 3 * PI * 2; b.box(0.04, 0.3, 0.22, 0xff4a5a, [Math.sin(a) * 0.28, 0.22, Math.cos(a) * 0.28], [0, a, 0]); } b.cone(0.16, 0.3, 0xffcf3a, [0, 0.0, 0], [PI, 0, 0], 8); return b.done(); },
+  antenna() { const b = new B(), m = 0x5a4a7a; b.tor(0.55, 0.075, m, [0, 0.07, 0], [PI / 2, 0, 0]); for (const s of [-1, 1]) b.sph(0.09, m, [s * 0.24, 0.13, 0]).cyl(0.028, 0.035, 0.66, m, [s * 0.32, 0.42, 0], [0, 0, -s * 0.35]).sph(0.15, 0x9be24f, [s * 0.44, 0.78, 0]).lys(0.045, 0xf2ffd8, [s * 0.44 - 0.05, 0.84, 0.11]); return b.done(); },
+  party() { const b = new B(); b.cone(0.46, 1.1, 0xff7ab6, [0, 0.58, 0], [0, 0, 0], 10); for (let i = 0; i < 3; i++) b.tor(0.375 - i * 0.105, 0.04, [0xffcf3a, 0x4fc3ff, 0x9be24f][i], [0, 0.2 + i * 0.25, 0], [PI / 2, 0, 0]); ring(12, (x, z, a, i) => b.sph(0.1, i % 2 ? 0xfff6ea : 0xffcf3a, [x * 0.44, 0.06, z * 0.44])); ring(8, (x, z, a, i) => b.sph(0.085, i % 2 ? 0xffcf3a : 0xffe58a, [x * 0.07, 1.16 + (i % 3) * 0.05, z * 0.07])); return b.done(); },
+  propeller() { const b = new B(); b.halv(0.55, 0x4fc3ff, [0, 0.02, 0]); for (let i = 0; i < 3; i++) b.bage(0.55, 0.022, 0xfff6ea, [0, 0.02, 0], [0, i * PI / 3, 0]); b.sph(0.36, 0xff5f7c, [0, 0.04, 0.5], [1, 0.16, 0.8], [0.12, 0, 0]).tor(0.55, 0.045, 0xff5f7c, [0, 0.03, 0], [PI / 2, 0, 0]).cyl(0.035, 0.045, 0.22, 0x5a4a7a, [0, 0.66, 0]); for (const s of [-1, 1]) b.sph(0.3, 0xffcf3a, [s * 0.32, 0.79, 0], [1, 0.12, 0.38], [s * 0.3, 0.4, 0]); b.sph(0.09, 0xff5f7c, [0, 0.81, 0]); return b.done(); },
+  chef() { const b = new B(), v = 0xfffaf2; b.cyl(0.43, 0.43, 0.4, v, [0, 0.2, 0], [0, 0, 0], 10).tor(0.43, 0.035, 0xff9ec8, [0, 0.12, 0], [PI / 2, 0, 0]); ring(6, (x, z) => b.sph(0.27, v, [x * 0.3, 0.62, z * 0.3])); b.sph(0.36, 0xffffff, [0, 0.75, 0]); return b.done(); },
+  ufo() { const b = new B(); b.cyl(0.28, 0.62, 0.16, 0xd8d0ee, [0, 0.16, 0], [0, 0, 0], 12).cyl(0.62, 0.34, 0.1, 0xa79dc6, [0, 0.05, 0], [0, 0, 0], 12).tor(0.6, 0.035, 0xff7ab6, [0, 0.09, 0], [PI / 2, 0, 0]).halv(0.3, 0x9fe8ff, [0, 0.22, 0]).sph(0.11, 0xe8fbff, [-0.12, 0.42, 0.15], [1, 0.7, 0.3], [-0.6, -0.6, 0]); ring(8, (x, z, a, i) => b.lys(0.05, i % 2 ? 0xff7ade : 0xffe27a, [x * 0.46, 0.2, z * 0.46])); return b.done(); },
+  crown() { const b = new B(), g = 0xffcf3a, d = 0xf0b020; b.cyl(0.48, 0.48, 0.3, g, [0, 0.17, 0], [0, 0, 0], 10).cyl(0.4, 0.4, 0.05, 0xb83a6a, [0, 0.31, 0], undefined, 10).tor(0.49, 0.045, d, [0, 0.05, 0], [PI / 2, 0, 0]).tor(0.48, 0.03, d, [0, 0.31, 0], [PI / 2, 0, 0]); ring(6, (x, z, a, i) => b.cone(0.15, 0.36, g, [x * 0.45, 0.46, z * 0.45], [0, 0, 0], 8).sph(0.065, 0xffe58a, [x * 0.45, 0.66, z * 0.45]).sph(0.07, [0xff4a6a, 0x4fc3ff, 0x9be24f, 0xff7ab6, 0xb06bff, 0x3affd8][i], [x * 0.49, 0.18, z * 0.49], [1, 1.2, 0.8])); return b.done(); },
+  halo() { const b = new B(); b.lys(0.24, 0x7a5aff, [0, 0.55, 0]).tor(0.6, 0.075, 0xfff0a0, [0, 0.55, 0], [PI / 2, 0, 0]).tor(0.38, 0.04, 0xff7ade, [0, 0.55, 0], [1.2, 0, 0.3]).cyl(0.02, 0.03, 0.5, 0xe8d8ff, [0, 0.22, 0]); ring(3, (x, z, a, i) => b.lys(0.07, [0x5affe0, 0xffb4ee, 0xffe27a][i], [x * 0.6, 0.57, z * 0.6]), 0.4); return b.done(); },
+  rocket() { const b = new B(), r = 0xff5f7c; b.cyl(0.21, 0.27, 0.5, 0xfaf6ff, [0, 0.42, 0], [0, 0, 0], 10).cyl(0.13, 0.215, 0.24, 0xfaf6ff, [0, 0.77, 0], undefined, 10).cone(0.15, 0.26, r, [0, 0.99, 0], [0, 0, 0], 10).tor(0.215, 0.025, r, [0, 0.66, 0], [PI / 2, 0, 0]).tor(0.1, 0.03, 0xc9bfd6, [0, 0.5, 0.235], [-0.1, 0, 0]).sph(0.09, 0x4fc3ff, [0, 0.5, 0.235], [1, 1, 0.4]); ring(3, (x, z, a) => b.box(0.06, 0.32, 0.24, r, [x * 0.31, 0.22, z * 0.31], [-0.25, a, 0], undefined)); b.lys(0.14, 0xffcf3a, [0, 0.1, 0], [1, 1.3, 1]).lys(0.08, 0xfff6c8, [0, 0.03, 0.05], [1, 1.3, 1]); return b.done(); },
 };
 
 // ---------------- Chomp (spelaren och rivalerna) ----------------
-// En grupp (inte sammanslagen) så att munnen kan öppnas och kroppen kan dallra. Radie 1, står på y = 0.
-export function makeChomp(color, gradient) {
-  const g = new THREE.Group();
-  const mat = new THREE.MeshLambertMaterial({ color, flatShading: true });
-  const body = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 2), mat); body.scale.set(1, 0.86, 1); body.position.y = 0.86; g.add(body);
-  const puddle = new THREE.Mesh(new THREE.CylinderGeometry(1.08, 1.12, 0.12, 9), mat); puddle.position.y = 0.06; g.add(puddle);
-  for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 + 0.4, d = new THREE.Mesh(new THREE.IcosahedronGeometry(0.16, 0), mat); d.position.set(Math.sin(a) * 1.08, 0.12, Math.cos(a) * 1.08); g.add(d); }
-  const mouth = new THREE.Group(); mouth.position.set(0, 0.78, 0.74); g.add(mouth);
-  const dark = new THREE.MeshLambertMaterial({ color: 0x2b1240, flatShading: true });
-  const hole = new THREE.Mesh(new THREE.IcosahedronGeometry(0.56, 1), dark); hole.scale.set(1, 0.62, 0.42); mouth.add(hole);
-  const tongue = new THREE.Mesh(new THREE.IcosahedronGeometry(0.3, 1), new THREE.MeshLambertMaterial({ color: 0xff6a9a, flatShading: true })); tongue.scale.set(1, 0.4, 0.8); tongue.position.set(0, -0.18, 0.1); mouth.add(tongue);
-  const toothM = new THREE.MeshLambertMaterial({ color: 0xffffff, flatShading: true });
-  for (const x of [-0.18, 0.18]) { const t = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.16, 0.08), toothM); t.position.set(x, 0.27, 0.18); mouth.add(t); }
-  const eyes = new THREE.Group(); g.add(eyes);
-  const white = new THREE.MeshLambertMaterial({ color: 0xffffff, flatShading: true }), pupilM = new THREE.MeshBasicMaterial({ color: 0x1a1020 });
-  const pupils = [];
-  for (const x of [-0.34, 0.34]) {
-    const e = new THREE.Mesh(new THREE.IcosahedronGeometry(0.3, 1), white); e.position.set(x, 1.55, 0.38); eyes.add(e);
-    const p = new THREE.Mesh(new THREE.IcosahedronGeometry(0.15, 1), pupilM); p.position.set(x, 1.6, 0.64); eyes.add(p); pupils.push(p);
-    const s = new THREE.Mesh(new THREE.IcosahedronGeometry(0.05, 0), new THREE.MeshBasicMaterial({ color: 0xffffff })); s.position.set(x + 0.06, 1.68, 0.76); eyes.add(s);
+// En grupp (inte sammanslagen) så att munnen kan öppnas, ögonen blinka och kroppen dallra. Radie 1, står på y = 0.
+let CG = null;
+function chompGeo() {
+  if (CG) return CG;
+  // kroppen: en droppe som flyter ut i en pöl med rundade flikar
+  const R = 34, S = 56, pos = [], cols = [], ix = [];
+  for (let i = 0; i <= R; i++) for (let j = 0; j <= S; j++) {
+    const t = i / R, th = j / S * PI * 2; let x, y;
+    if (t < 0.72) { const a = t / 0.72 * PI * 0.7; x = Math.sin(a) ** 0.94; y = 0.86 + Math.cos(a) * 0.87; }
+    else { const k = (t - 0.72) / 0.28, x0 = Math.sin(PI * 0.7) ** 0.94, flik = 1.17 + Math.sin(th * 5 + 0.7) * 0.07 + Math.sin(th * 3 + 2) * 0.05; if (k < 0.75) { const q = k / 0.75; x = x0 + (flik - x0) * q ** 1.5; y = 0.349 * (1 - q) ** 1.4 + 0.1 * q; } else { const q = (k - 0.75) / 0.25; x = flik + Math.sin(q * PI) * 0.045; y = 0.1 * (1 - q); } }
+    pos.push(Math.sin(th) * x, y, Math.cos(th) * x);
+    const l = y < 0.36 ? 0.76 + y * 0.5 : 0.94 + Math.min(1, (y - 0.36) / 1.3) * 0.18; cols.push(l, l * (1 + (1 - l) * 0.06), l * 0.98);
+    if (i < R && j < S) { const a = i * (S + 1) + j, b = a + S + 1; ix.push(a, b, b + 1, a, b + 1, a + 1); }
   }
-  g.userData = { body, mouth, eyes, pupils, mat };
+  const kropp = new THREE.BufferGeometry(); kropp.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); kropp.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3)); kropp.setIndex(ix); kropp.computeVertexNormals();
+  const n = kropp.attributes.normal; for (let i = 0; i <= R; i++) { const a = i * (S + 1), b = a + S, v = new THREE.Vector3(n.getX(a) + n.getX(b), n.getY(a) + n.getY(b), n.getZ(a) + n.getZ(b)).normalize(); n.setXYZ(a, v.x, v.y, v.z); n.setXYZ(b, v.x, v.y, v.z); }
+  const vit = (g, l = 1) => { g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count * 3).fill(l), 3)); return g; };
+  CG = { kropp, klot: vit(new THREE.IcosahedronGeometry(1, 6)), lock: vit(new THREE.SphereGeometry(1, 24, 10, 0, PI * 2, 0, PI / 2), 1.02), lapp: vit(new THREE.TorusGeometry(0.54, 0.07, 10, 36), 0.86), tand: roundBox(0.19, 0.2, 0.1, 0.045),
+    morkt: new THREE.MeshStandardMaterial({ color: 0x4a1540, roughness: 0.6 }), tunga: new THREE.MeshStandardMaterial({ color: 0xff7aa6, roughness: 0.3 }), vit: kant(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.18 }), 0.1),
+    svart: new THREE.MeshStandardMaterial({ color: 0x22142e, roughness: 0.12 }), glans: new THREE.MeshBasicMaterial({ color: 0xffffff }), skimmer: new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.5, depthWrite: false }), kind: new THREE.MeshBasicMaterial({ color: 0xff7ab6, transparent: true, opacity: 0.5, depthWrite: false }) };
+  return CG;
+}
+export function makeChomp(color) {
+  const G = chompGeo(), g = new THREE.Group(), mat = slimeMaterial(color);
+  const till = (geo, m, x, y, z, sx, sy = sx, sz = sx, f = g) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); f.add(o); return o; };
+  const body = till(G.kropp, mat, 0, 0, 0, 1);
+  for (const [a, d, r] of [[2.3, 1.34, 0.12], [2.75, 1.3, 0.07], [-2.1, 1.33, 0.09], [0.95, 1.31, 0.06]]) till(G.klot, mat, Math.sin(a) * d, r * 0.55, Math.cos(a) * d, r, r * 0.8, r);
+  // blanka fläckar och kinder
+  const flack = (x, y, z, w, h, m) => { const o = till(G.klot, m, x, y, z, w, h, 0.02); o.lookAt(x * 2, 0.86 + (y - 0.86) * 2.2, z * 2); return o; };
+  flack(-0.56, 1.44, 0.5, 0.15, 0.08, G.skimmer); flack(-0.77, 1.17, 0.47, 0.055, 0.075, G.skimmer); flack(0.5, 1.5, -0.45, 0.17, 0.08, G.skimmer);
+  for (const s of [-1, 1]) flack(s * 0.7, 0.93, 0.725, 0.13, 0.085, G.kind);
+  const mouth = new THREE.Group(); mouth.position.set(0, 0.76, 0.8); g.add(mouth);
+  till(G.klot, G.morkt, 0, 0, 0, 0.55, 0.36, 0.25, mouth); till(G.lapp, mat, 0, 0, 0.13, 1.02, 0.7, 1, mouth);
+  till(G.klot, G.tunga, 0, -0.17, 0.13, 0.31, 0.13, 0.2, mouth); for (const x of [-0.13, 0.13]) till(G.tand, G.vit, x, 0.23, 0.21, 1, 1, 1, mouth);
+  const eyes = new THREE.Group(); g.add(eyes); const pupils = [], lids = [];
+  for (const x of [-0.35, 0.35]) {
+    till(G.klot, mat, x, 1.5, 0.3, 0.37, 0.36, 0.36, eyes); till(G.klot, G.vit, x, 1.56, 0.42, 0.315, 0.315, 0.315, eyes);
+    const p = till(G.klot, G.svart, x * 0.94, 1.59, 0.625, 0.185, 0.195, 0.125, eyes); pupils.push(p);
+    till(G.klot, G.glans, x * 0.94 + 0.065, 1.68, 0.735, 0.062, 0.062, 0.03, eyes); till(G.klot, G.glans, x * 0.94 - 0.06, 1.52, 0.745, 0.03, 0.03, 0.02, eyes);
+    const l = till(G.lock, mat, x, 1.56, 0.42, 0.345, 0.345, 0.345, eyes); l.rotation.x = -1.15; lids.push(l);
+  }
+  g.userData = { body, mouth, eyes, pupils, lids, mat };
   return g;
-}
-
-// Toon-gradient: tre tydliga ljusnivåer
-export function toonGradient() {
-  const d = new Uint8Array([90, 90, 90, 255, 180, 180, 180, 255, 255, 255, 255, 255]);
-  const t = new THREE.DataTexture(d, 3, 1, THREE.RGBAFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t;
-}
-
-// Kontur: inverterat skal som skjuts ut längs normalen i vertexshadern (funkar med instansiering)
-export function outlineMaterial(width = 0.035, color = 0x2b1240) {
-  const m = new THREE.MeshBasicMaterial({ color, side: THREE.BackSide });
-  m.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n transformed += normal * ${width.toFixed(3)};`); };
-  return m;
 }
