@@ -45,14 +45,11 @@ Daha çok kaidenin ve daha iyi bant şansının kilidini aç, Chomp'u on iki sli
 
 **What's New**
 ```
-1.2'de YENİ:
-• Günlük görevler ve Balçık Pası: yediğin her 3 brainrot için bir ödül
-• Büyük Patlama: 5 m'de yeniden başla, sonsuza dek +%25 gelir ve yeni bir balçık
-• Rakip üslere baskın yap – ve rakipleri kendi üssünden kov
-• Her saat 2 dakika Altın yağmuru ve Dev bant
-• İki aynı brainrot'u altın birine dönüştür, 2,5 m'de bir Toplayıcı arkadaş
-• Ay Üssü'ne roket yolculuğu, uçan paralar ve daha net bir rehber
-• Mağazayı açmak için paraya dokun ve bir satışı geri al
+1.3 YENİ: her şey yeniden çizildi!
+• 109 brainrot, slime’lar ve şapkalar yeni, yumuşak modellere kavuştu
+• Yeni evler, yollar, bahçeler ve yeni Ay Üssü
+• Yeni simgeler ve menüler – her gücün kendi resmi var
+• Seçmeden önce slime’larını 3D gör
 ```
 
 **Keywords**

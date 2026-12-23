@@ -45,14 +45,11 @@ In 15 talen. Gemaakt door 8bitcat Productions. Geen advertenties. Muziek en gelu
 
 **What's New**
 ```
-NIEUW in 1.2:
-• Dagmissies en de Slijmpas: een beloning voor elke 3 brainrots die je eet
-• Oerknal: begin opnieuw bij 5 m met voor altijd +25% inkomen en een nieuw slijm
-• Plunder rivaliserende bases – en jaag rivalen uit de jouwe
-• Goudregen en Megaband elk uur 2 minuten lang
-• Voeg twee dezelfde samen tot een gouden brainrot, plus een Verzamelaar-maatje bij 2,5 m
-• Raketreis naar de Maanbasis, vliegende munten en een duidelijkere uitleg
-• Tik op je geld om de winkel te openen, en maak een verkoop ongedaan
+NIEUW in 1.3: alles is opnieuw getekend!
+• Alle 109 brainrots, de slijmen en de hoeden hebben nieuwe, zachte modellen
+• Nieuwe huizen, paden, tuinen en een nieuwe Maanbasis
+• Nieuwe pictogrammen en menu’s – elke kracht heeft een eigen plaatje
+• Bekijk je slijmen in 3D voordat je kiest
 ```
 
 **Keywords**

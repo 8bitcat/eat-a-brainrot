@@ -48,14 +48,11 @@ På 15 språk. Gjort av 8bitcat Productions. Ingen reklam. Musik och ljud gjorda
 
 **What's New**
 ```
-NYTT i 1.2:
-• Dagens uppdrag och Slempasset: en belöning för var tredje brainrot du äter
-• Stora smällen: börja om vid 5 m med +25 % inkomst för alltid och ett nytt slem
-• Plundra rivalernas baser – och jaga bort dem från din
-• Guldregn och Jätteband i 2 minuter varje timme
-• Slå ihop två likadana till en gyllene, och en samlarkompis vid 2,5 m
-• Raketfärd till Månbasen, flygande mynt och en tydligare guide
-• Tryck på pengarna för att öppna butiken, och ångra en försäljning
+NYTT i 1.3: allt är omritat!
+• Alla 109 brainrots, slemmen och hattarna har nya, mjuka modeller
+• Nya hus, stigar, trädgårdar och en ny Månbas
+• Nya ikoner och menyer – varje kraft har sin egen bild
+• Se dina slem i 3D innan du väljer
 ```
 
 **Keywords**

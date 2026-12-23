@@ -45,14 +45,11 @@ Em 15 idiomas. Feito pela 8bitcat Productions. Sem anúncios. Música e efeitos 
 
 **What's New**
 ```
-NOVIDADES na 1.2:
-• Missões diárias e o Passe Gosma: um prêmio a cada 3 brainrots que você come
-• Big Bang: recomece com 5 m, +25% de renda para sempre e uma gosma nova
-• Invada as bases rivais – e expulse os rivais da sua
-• Chuva de ouro e Megaesteira por 2 minutos a cada hora
-• Junte dois iguais num brainrot dourado, e ganhe um amigo Coletor com 2,5 m
-• Viagem de foguete à Base Lunar, moedas voando e um guia mais claro
-• Toque no seu dinheiro para abrir a loja e desfaça uma venda
+NOVIDADES 1.3: tudo foi redesenhado!
+• Os 109 brainrots, os slimes e os chapéus têm modelos novos e macios
+• Novas casas, caminhos, jardins e Base Lunar
+• Novos ícones e menus: cada poder tem sua própria imagem
+• Veja seus slimes em 3D antes de escolher
 ```
 
 **Keywords**

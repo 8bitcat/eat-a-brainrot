@@ -45,14 +45,11 @@ In 15 Sprachen. Von 8bitcat Productions. Keine Werbung. Musik und Soundeffekte e
 
 **What's New**
 ```
-NEU in 1.2:
-• Tagesmissionen und der Schleimpass: eine Belohnung für alle 3 gegessenen Brainrots
-• Urknall: Fang bei 5 m neu an, mit +25 % Einkommen für immer und einem neuen Schleim
-• Plündere Rivalenbasen – und verjage Rivalen aus deiner
-• Goldregen und Megaband jede Stunde für 2 Minuten
-• Vereine zwei gleiche zu einem goldenen Brainrot, dazu ein Sammler-Kumpel ab 2,5 m
-• Raketenflug zur Mondbasis, fliegende Münzen und eine klarere Anleitung
-• Tippe auf dein Geld, um den Shop zu öffnen, und mach einen Verkauf rückgängig
+NEU in 1.3: Alles ist neu gezeichnet!
+• Alle 109 Brainrots, die Schleime und die Hüte haben neue, weiche Modelle
+• Neue Häuser, Wege, Gärten und eine neue Mondbasis
+• Neue Symbole und Menüs – jede Kraft hat ihr eigenes Bild
+• Sieh dir deine Schleime in 3D an, bevor du wählst
 ```
 
 **Keywords**

@@ -9,7 +9,7 @@ import { execFileSync } from 'child_process';
 const require = createRequire('D:/GamesProjects/sifferkriget/tools/_npm/');
 const { chromium } = require('playwright');
 const ROOT = 'D:/GamesProjects/eat-a-brainrot/';
-const base = process.env.BASE || 'http://localhost:8971/';
+const base = process.env.BASE || `http://localhost:${process.env.PORT || 8971}/`;
 const SPRAK = process.argv[2] ? [process.argv[2]] : ['en', 'sv'];
 const ENHETER = process.argv[3] ? [process.argv[3]] : ['iphone', 'ipad'];
 const BARA = process.env.BARA ? process.env.BARA.split(',').map(Number) : null;
@@ -61,8 +61,8 @@ async function rubrik(p, text) {
     if (!el) {
       el = document.createElement('div'); el.id = '__rubrik';
       el.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:50;padding:calc(env(safe-area-inset-top) + 4vh) 6vw 6vh;text-align:center;font-family:Modak,Fredoka,sans-serif;font-size:min(12vw,96px);line-height:.95;color:#fff7d6;pointer-events:none;' +
-        '-webkit-text-stroke:min(1.6vw,9px) #2b1d3a;paint-order:stroke fill;' +
-        'background:linear-gradient(rgba(155,226,79,.96) 0%,rgba(155,226,79,.88) 72%,rgba(155,226,79,0) 100%);text-shadow:0 .08em 0 #2b1d3a';
+        '-webkit-text-stroke:min(1.6vw,9px) #3b1a56;paint-order:stroke fill;' +
+        'background:linear-gradient(rgba(196,245,124,.98) 0%,rgba(140,212,70,.92) 70%,rgba(121,196,58,0) 100%);text-shadow:0 .08em 0 #3b1a56';
       document.body.appendChild(el);
     }
     el.textContent = text;
@@ -137,5 +137,5 @@ for (const lang of SPRAK) for (const enhet of ENHETER) {
     await p.context().close();
   }
 }
-await browser.close();
+await Promise.race([browser.close(), new Promise((r) => setTimeout(r, 2500))]);
 console.log(fel.length ? 'FEL:\n' + fel.join('\n') : 'inga fel');

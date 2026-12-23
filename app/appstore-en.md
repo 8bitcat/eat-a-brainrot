@@ -48,14 +48,11 @@ In 15 languages. Made by 8bitcat Productions. No ads. Music and sound effects ma
 
 **What's New**
 ```
-NEW in 1.2:
-• Daily missions and the Slime Pass: a reward for every 3 brainrots you eat
-• Big Bang: start over at 5 m with +25% income forever and a new slime
-• Raid rival bases – and chase rivals out of yours
-• Golden rain and Mega belt for 2 minutes every hour
-• Merge two twins into a golden brainrot, plus a Collector buddy at 2.5 m
-• Rocket ride to the Moon Base, flying coins and a clearer guide
-• Tap your money to open the shop, and undo a sale
+NEW in 1.3: everything is redrawn!
+• All 109 brainrots, the slimes and the hats have smooth new models
+• New houses, paths, gardens and Moon Base
+• New icons and menus – every power has its own picture
+• See your slimes in 3D before you pick one
 ```
 
 **Keywords**

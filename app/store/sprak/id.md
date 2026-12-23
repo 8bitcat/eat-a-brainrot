@@ -45,14 +45,11 @@ Dalam 15 bahasa. Dibuat oleh 8bitcat Productions. Tanpa iklan. Musik dan efek su
 
 **What's New**
 ```
-BARU di 1.2:
-• Misi harian dan Pass Slime: hadiah setiap 3 brainrot yang kamu makan
-• Ledakan Besar: mulai lagi di 5 m dengan +25% penghasilan selamanya dan slime baru
-• Serbu markas saingan – dan usir mereka dari markasmu
-• Hujan emas dan Sabuk raksasa selama 2 menit setiap jam
-• Gabungkan dua yang sama jadi brainrot emas, plus teman Pengumpul di 2,5 m
-• Naik roket ke Markas Bulan, koin terbang, dan panduan yang lebih jelas
-• Ketuk uangmu untuk membuka toko, dan batalkan penjualan
+BARU di 1.3: semuanya digambar ulang!
+• Semua 109 brainrot, slime, dan topi punya model baru yang halus
+• Rumah, jalan, taman, dan Pangkalan Bulan baru
+• Ikon dan menu baru – tiap kekuatan punya gambar sendiri
+• Lihat slime-mu dalam 3D sebelum memilih
 ```
 
 **Keywords**

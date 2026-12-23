@@ -2,13 +2,13 @@
   "appId": "io.eightbitcat.eatabrainrot",
   "appName": "Eat a Brainrot",
   "webDir": "www",
-  "backgroundColor": "#bfe9ff",
+  "backgroundColor": "#55307f",
   "ios": {
     "contentInset": "never",
     "scrollEnabled": false,
     "allowsLinkPreview": false,
     "preferredContentMode": "mobile",
-    "backgroundColor": "#bfe9ff"
+    "backgroundColor": "#55307f"
   },
   "plugins": {
     "LocalNotifications": {

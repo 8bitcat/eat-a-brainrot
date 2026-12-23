@@ -45,14 +45,11 @@ På 15 sprog. Lavet af 8bitcat Productions. Ingen reklamer. Musik og lydeffekter
 
 **What's New**
 ```
-NYT i 1.2:
-• Dagens opgaver og Slimpasset: en belønning for hver tredje brainrot, du spiser
-• Det store brag: start forfra ved 5 m med +25 % indtægt for altid og et nyt slim
-• Plyndr rivalernes baser – og jag dem ud af din
-• Guldregn og Kæmpebånd i 2 minutter hver time
-• Slå to ens sammen til en gylden brainrot, og få en samlerven ved 2,5 m
-• Raketfart til Månebasen, flyvende mønter og en tydeligere guide
-• Tryk på pengene for at åbne butikken, og fortryd et salg
+NYT i 1.3: alt er tegnet om!
+• Alle 109 brainrots, slimene og hattene har nye, bløde modeller
+• Nye huse, stier, haver og en ny Månebase
+• Nye ikoner og menuer – hver kraft har sit eget billede
+• Se dine slim i 3D, før du vælger
 ```
 
 **Keywords**

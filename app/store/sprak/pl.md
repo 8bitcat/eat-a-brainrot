@@ -45,14 +45,11 @@ W 15 językach. Stworzone przez 8bitcat Productions. Bez reklam. Muzyka i efekty
 
 **What's New**
 ```
-NOWOŚCI w 1.2:
-• Dzienne misje i Przepustka Gluta: nagroda za każde 3 zjedzone brainroty
-• Wielki Wybuch: zacznij od nowa przy 5 m z +25% dochodu na zawsze i nowym glutem
-• Napadaj na bazy rywali – i przeganiaj ich ze swojej
-• Złoty deszcz i Megataśma przez 2 minuty co godzinę
-• Połącz dwa takie same w złotego brainrota, a przy 2,5 m dostaniesz Zbieracza
-• Lot rakietą do Bazy Księżycowej, latające monety i jaśniejszy samouczek
-• Dotknij pieniędzy, by otworzyć sklep, i cofnij sprzedaż
+NOWOŚĆ w 1.3: wszystko narysowane od nowa!
+• Wszystkie 109 brainrotów, szlamy i czapki mają nowe, gładkie modele
+• Nowe domy, ścieżki, ogrody i Baza Księżycowa
+• Nowe ikony i menu – każda moc ma własny obrazek
+• Obejrzyj szlamy w 3D, zanim wybierzesz
 ```
 
 **Keywords**

@@ -45,14 +45,11 @@ Có 15 ngôn ngữ. Do 8bitcat Productions làm. Không quảng cáo. Nhạc và
 
 **What's New**
 ```
-MỚI trong 1.2:
-• Nhiệm vụ hằng ngày và Thẻ Slime: một phần quà cho mỗi 3 brainrot bạn ăn
-• Vụ Nổ Lớn: bắt đầu lại ở 5 m với +25% thu nhập mãi mãi và một slime mới
-• Đột kích căn cứ đối thủ – và đuổi họ khỏi căn cứ của bạn
-• Mưa vàng và Băng chuyền khủng trong 2 phút mỗi giờ
-• Ghép hai con giống nhau thành brainrot vàng, thêm bạn Thu Gom ở 2,5 m
-• Bay tên lửa đến Căn cứ Mặt Trăng, đồng xu bay và hướng dẫn rõ hơn
-• Chạm vào tiền để mở cửa hàng, và hoàn tác một lần bán
+MỚI ở 1.3: mọi thứ được vẽ lại!
+• Cả 109 brainrot, slime và mũ đều có mô hình mới mềm mại
+• Nhà, lối đi, khu vườn và Căn cứ Mặt Trăng mới
+• Biểu tượng và menu mới – mỗi sức mạnh có hình riêng
+• Xem slime ở dạng 3D trước khi chọn
 ```
 
 **Keywords**
