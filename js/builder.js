@@ -2,7 +2,7 @@
 // med vertexfärger. Ljus och skugga målas in i färgerna: springor mellan delarna blir mörkare och lila (aldrig svarta), ovansidor varma,
 // undersidor svala. Allt normaliseras så att fotavtrycket har radie 1 och står på y = 0 med ansiktet mot +z.
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
 export const PI = Math.PI;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -10,9 +10,13 @@ const col = new THREE.Color();
 const cache = new Map();
 const spara = (k, f) => { let g = cache.get(k); if (!g) { g = f(); cache.set(k, g); } return g; };
 
+// varje punkt lagras en gång (index): skuggan räknas en femtedel så ofta och telefonen ritar färre hörn
+const svetsad = new WeakMap();
+const svetsa = (g) => { let s = svetsad.get(g); if (!s) { s = g.clone(); for (const k of Object.keys(s.attributes)) if (k !== 'position' && k !== 'normal') s.deleteAttribute(k); s = mergeVertices(s, 1e-4); svetsad.set(g, s); } return s; };
+
 // ---------- grundformerna ----------
 // kloss med fasade kanter: varje sida är ett rutnät 3×3 där yttersta raden rundas av
-export function roundBox(w, h, d, r = Math.min(0.09, Math.min(w, h, d) * 0.3), n = 2) {
+export function roundBox(w, h, d, r = Math.min(0.09, Math.min(w, h, d) * 0.3), n = Math.max(w, h, d) > 0.75 ? 2 : 1) {   // n = steg i rundningen; normalerna rundar resten
   return spara(`b${w},${h},${d},${r},${n}`, () => {
     if (Math.max(w, h, d) < 0.1) { const g = new THREE.BoxGeometry(w, h, d).toNonIndexed(); g.deleteAttribute('uv'); return g; }
     const P = [], N = [], half = [w / 2, h / 2, d / 2], steg = [];
@@ -50,33 +54,36 @@ export function lathe(rt, rb, h, seg = 16) {
 }
 const kantig = (geo) => { const g = geo.index ? geo.toNonIndexed() : geo.clone(); g.computeVertexNormals(); return g; };   // platta sidor (kristaller, pyramider)
 // stora klot görs 3 % mindre: de gamla kantiga låg innanför radien, och fläckar och munnar sitter på den ytan
-const klot = (r, fin = 1) => spara(`s${r},${fin}`, () => new THREE.IcosahedronGeometry(r * (r > 0.3 ? 0.97 : 1), fin ? (r > 0.4 ? 6 : r > 0.2 ? 4 : r > 0.09 ? 3 : r > 0.04 ? 2 : 1) : (r > 0.4 ? 3 : r > 0.12 ? 2 : 1)));
+const enhet = (n) => spara('e' + n, () => svetsa(new THREE.IcosahedronGeometry(1, n)));
+const klot = (r, fin = 1) => spara(`s${r},${fin}`, () => {
+  const g = enhet(fin ? (r > 0.55 ? 5 : r > 0.3 ? 4 : r > 0.16 ? 3 : r > 0.07 ? 2 : r > 0.025 ? 1 : 0) : (r > 0.4 ? 3 : r > 0.12 ? 2 : r > 0.04 ? 1 : 0)).clone(), k = r * (r > 0.3 ? 0.97 : 1), a = g.attributes.position.array;
+  for (let q = 0; q < a.length; q++) a[q] *= k; svetsad.set(g, g); return g;
+});
 
 export class B {
   constructor(fin = 1) { this.parts = []; this.sdf = []; this.fin = fin; }   // fin 0 = färre trianglar (träd, buskar: det finns många)
   // form = [typ, mått…] används för att räkna ut springorna i done(); lyser = färgen lämnas orörd (lampor, ögon)
   add(geo, c, p = [0, 0, 0], r = [0, 0, 0], s = [1, 1, 1], order = 'XYZ', form = null, lyser = 0) {
     const m = new THREE.Matrix4().compose(V(...p), new THREE.Quaternion().setFromEuler(new THREE.Euler(r[0], r[1], r[2], order)), V(...s));
-    const g = (geo.index ? geo.toNonIndexed() : geo.clone()).applyMatrix4(m);
-    for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k);
+    const g = svetsa(geo).clone().applyMatrix4(m);
     col.setHex(c); const n = g.attributes.position.count, a = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) { a[i * 3] = col.r; a[i * 3 + 1] = col.g; a[i * 3 + 2] = col.b; }
     g.setAttribute('color', new THREE.BufferAttribute(a, 3)); g.computeBoundingSphere(); g.userData = { lyser, i: this.parts.length, hex: c, yta: g.boundingSphere.radius ** 2 };
     if (form && g.boundingSphere.radius > 0.09) this.sdf.push({ i: this.parts.length, form, inv: m.clone().invert().elements, k: Math.min(...s.map(Math.abs)), c: g.boundingSphere.center, r: g.boundingSphere.radius });
     this.parts.push(g); return this;
   }
-  box(w, h, d, c, p, r) { return this.add(roundBox(w, h, d), c, p, r, undefined, undefined, ['b', w / 2, h / 2, d / 2]); }
+  box(w, h, d, c, p, r) { return this.add(this.fin ? roundBox(w, h, d) : roundBox(w, h, d, undefined, 1), c, p, r, undefined, undefined, ['b', w / 2, h / 2, d / 2]); }
   sph(rad, c, p, s, r) { return this.add(klot(rad, this.fin), c, p, r, s, undefined, ['s', rad]); }
   cyl(rt, rb, h, c, p, r, seg = 7, s, order) {   // 3–5 sidor är menade som kantiga former, allt annat är runt
-    const R = Math.max(rt, rb), geo = seg <= 5 ? spara(`k${rt},${rb},${h},${seg}`, () => kantig(new THREE.CylinderGeometry(rt, rb, h, seg))) : lathe(rt, rb, h, R > 0.5 ? 28 : R > 0.2 ? 20 : R > 0.07 ? 12 : 8);
+    const R = Math.max(rt, rb), geo = seg <= 5 ? spara(`k${rt},${rb},${h},${seg}`, () => kantig(new THREE.CylinderGeometry(rt, rb, h, seg))) : lathe(rt, rb, h, R > 0.5 ? 24 : R > 0.2 ? 16 : R > 0.07 ? 10 : 6);
     return this.add(geo, c, p, r, s, order, ['c', R, h / 2]);
   }
   cone(rad, h, c, p, r, seg = 6, s) {
-    const geo = seg <= 5 ? spara(`p${rad},${h},${seg}`, () => kantig(new THREE.ConeGeometry(rad, h, seg))) : lathe(0, rad, h, rad > 0.3 ? 24 : rad > 0.08 ? 14 : 8);
+    const geo = seg <= 5 ? spara(`p${rad},${h},${seg}`, () => kantig(new THREE.ConeGeometry(rad, h, seg))) : lathe(0, rad, h, rad > 0.3 ? 20 : rad > 0.08 ? 12 : 6);
     return this.add(geo, c, p, r, s, undefined, ['c', rad * 0.6, h / 2]);
   }
-  tor(rad, tube, c, p, r, s) { return this.add(spara(`t${rad},${tube}`, () => new THREE.TorusGeometry(rad, tube, 10, rad > 0.3 ? 30 : 18)), c, p, r, s); }
-  bage(rad, tube, c, p, r) { return this.add(spara(`a${rad},${tube}`, () => new THREE.TorusGeometry(rad, tube, 8, 24, PI)), c, p, r); }   // halv ring (över kupoler)
+  tor(rad, tube, c, p, r, s) { return this.add(spara(`t${rad},${tube}`, () => new THREE.TorusGeometry(rad, tube, tube > 0.05 ? 8 : 5, rad > 0.6 ? 28 : rad > 0.25 ? 22 : 14)), c, p, r, s); }
+  bage(rad, tube, c, p, r) { return this.add(spara(`a${rad},${tube}`, () => new THREE.TorusGeometry(rad, tube, tube > 0.05 ? 7 : 5, 16, PI)), c, p, r); }   // halv ring (över kupoler)
   halv(rad, c, p, s, r) { return this.add(spara('h' + rad, () => new THREE.SphereGeometry(rad, 24, 10, 0, PI * 2, 0, PI / 2)), c, p, r, s, undefined, ['s', rad]); }
   lys(rad, c, p, s, r) { return this.add(klot(rad), c, p, r, s, undefined, null, 1); }   // något som lyser: ingen inmålad skugga
   // öga som tittar framåt (+z): vitt klot, en välvd pupill, en stor glans och en liten

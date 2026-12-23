@@ -325,10 +325,11 @@ export const HAT_MODELS = {
 // ---------------- Chomp (spelaren och rivalerna) ----------------
 // En grupp (inte sammanslagen) så att munnen kan öppnas, ögonen blinka och kroppen dallra. Radie 1, står på y = 0.
 let CG = null;
+const leende = (g) => { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i); p.setY(i, p.getY(i) + x * x * 0.95 - 0.08); } g.computeVertexNormals(); return g; };   // mungiporna uppåt
 function chompGeo() {
   if (CG) return CG;
   // kroppen: en droppe som flyter ut i en pöl med rundade flikar
-  const R = 34, S = 56, pos = [], cols = [], ix = [];
+  const R = 28, S = 46, pos = [], cols = [], ix = [];
   for (let i = 0; i <= R; i++) for (let j = 0; j <= S; j++) {
     const t = i / R, th = j / S * PI * 2; let x, y;
     if (t < 0.72) { const a = t / 0.72 * PI * 0.7; x = Math.sin(a) ** 0.94; y = 0.86 + Math.cos(a) * 0.87; }
@@ -340,7 +341,7 @@ function chompGeo() {
   const kropp = new THREE.BufferGeometry(); kropp.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); kropp.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3)); kropp.setIndex(ix); kropp.computeVertexNormals();
   const n = kropp.attributes.normal; for (let i = 0; i <= R; i++) { const a = i * (S + 1), b = a + S, v = new THREE.Vector3(n.getX(a) + n.getX(b), n.getY(a) + n.getY(b), n.getZ(a) + n.getZ(b)).normalize(); n.setXYZ(a, v.x, v.y, v.z); n.setXYZ(b, v.x, v.y, v.z); }
   const vit = (g, l = 1) => { g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count * 3).fill(l * 0.92), 3)); return g; };
-  CG = { kropp, klot: vit(new THREE.IcosahedronGeometry(1, 6)), lock: vit(new THREE.SphereGeometry(1, 24, 10, 0, PI * 2, 0, PI / 2), 1.02), lapp: vit(new THREE.TorusGeometry(0.54, 0.07, 10, 36), 0.86), tand: roundBox(0.19, 0.2, 0.1, 0.045),
+  CG = { kropp, klot: vit(new THREE.IcosahedronGeometry(1, 4)), prick: vit(new THREE.IcosahedronGeometry(1, 2)), gap: vit(leende(new THREE.SphereGeometry(1, 24, 14).scale(0.55, 0.36, 0.25))), lock: vit(new THREE.SphereGeometry(1, 22, 9, 0, PI * 2, 0, PI / 2), 1.02), lapp: vit(leende(new THREE.TorusGeometry(0.54, 0.07, 8, 32).scale(1.02, 0.7, 1)), 0.86), tand: roundBox(0.19, 0.2, 0.1, 0.045),
     morkt: new THREE.MeshStandardMaterial({ color: 0x4a1540, roughness: 0.6 }), tunga: new THREE.MeshStandardMaterial({ color: 0xff7aa6, roughness: 0.3 }), vit: kant(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.18 }), 0.1),
     svart: new THREE.MeshStandardMaterial({ color: 0x22142e, roughness: 0.12 }), glans: new THREE.MeshBasicMaterial({ color: 0xffffff }), skimmer: new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.5, depthWrite: false }), kind: new THREE.MeshBasicMaterial({ color: 0xff7ab6, transparent: true, opacity: 0.5, depthWrite: false }) };
   return CG;
@@ -349,19 +350,19 @@ export function makeChomp(color) {
   const G = chompGeo(), g = new THREE.Group(), mat = slimeMaterial(color);
   const till = (geo, m, x, y, z, sx, sy = sx, sz = sx, f = g) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); f.add(o); return o; };
   const body = till(G.kropp, mat, 0, 0, 0, 1);
-  for (const [a, d, r] of [[2.3, 1.34, 0.12], [2.75, 1.3, 0.07], [-2.1, 1.33, 0.09], [0.95, 1.31, 0.06]]) till(G.klot, mat, Math.sin(a) * d, r * 0.55, Math.cos(a) * d, r, r * 0.8, r);
+  for (const [a, d, r] of [[2.3, 1.34, 0.12], [2.75, 1.3, 0.07], [-2.1, 1.33, 0.09], [0.95, 1.31, 0.06]]) till(G.prick, mat, Math.sin(a) * d, r * 0.55, Math.cos(a) * d, r, r * 0.8, r);
   // blanka fläckar och kinder
-  const flack = (x, y, z, w, h, m) => { const o = till(G.klot, m, x, y, z, w, h, 0.02); o.lookAt(x * 2, 0.86 + (y - 0.86) * 2.2, z * 2); return o; };
+  const flack = (x, y, z, w, h, m) => { const o = till(G.prick, m, x, y, z, w, h, 0.02); o.lookAt(x * 2, 0.86 + (y - 0.86) * 2.2, z * 2); return o; };
   flack(-0.56, 1.44, 0.5, 0.15, 0.08, G.skimmer); flack(-0.77, 1.17, 0.47, 0.055, 0.075, G.skimmer); flack(0.5, 1.5, -0.45, 0.17, 0.08, G.skimmer);
   for (const s of [-1, 1]) flack(s * 0.7, 0.93, 0.725, 0.13, 0.085, G.kind);
   const mouth = new THREE.Group(); mouth.position.set(0, 0.76, 0.8); g.add(mouth);
-  till(G.klot, G.morkt, 0, 0, 0, 0.55, 0.36, 0.25, mouth); till(G.lapp, mat, 0, 0, 0.13, 1.02, 0.7, 1, mouth);
-  till(G.klot, G.tunga, 0, -0.17, 0.13, 0.31, 0.13, 0.2, mouth); for (const x of [-0.13, 0.13]) till(G.tand, G.vit, x, 0.23, 0.21, 1, 1, 1, mouth);
+  till(G.gap, G.morkt, 0, 0, 0, 1, 1, 1, mouth); till(G.lapp, mat, 0, 0, 0.13, 1, 1, 1, mouth);
+  till(G.klot, G.tunga, 0, -0.2, 0.13, 0.31, 0.13, 0.2, mouth); for (const x of [-0.13, 0.13]) till(G.tand, G.vit, x, 0.19, 0.21, 1, 1, 1, mouth);
   const eyes = new THREE.Group(); g.add(eyes); const pupils = [], lids = [];
   for (const x of [-0.35, 0.35]) {
     till(G.klot, mat, x, 1.5, 0.3, 0.37, 0.36, 0.36, eyes); till(G.klot, G.vit, x, 1.56, 0.42, 0.315, 0.315, 0.315, eyes);
     const p = till(G.klot, G.svart, x * 0.92, 1.62, 0.61, 0.2, 0.21, 0.14, eyes); pupils.push(p);
-    till(G.klot, G.glans, x * 0.92 + 0.07, 1.72, 0.715, 0.062, 0.062, 0.03, eyes); till(G.klot, G.glans, x * 0.92 - 0.065, 1.55, 0.74, 0.03, 0.03, 0.02, eyes);
+    till(G.prick, G.glans, x * 0.92 + 0.07, 1.72, 0.715, 0.062, 0.062, 0.03, eyes); till(G.prick, G.glans, x * 0.92 - 0.065, 1.55, 0.74, 0.03, 0.03, 0.02, eyes);
     const l = till(G.lock, mat, x, 1.56, 0.42, 0.345, 0.345, 0.345, eyes); l.rotation.x = -1.75; lids.push(l);
   }
   g.userData = { body, mouth, eyes, pupils, lids, mat };

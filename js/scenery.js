@@ -126,10 +126,10 @@ function buildBelt() {
   const top = new THREE.Mesh(new THREE.PlaneGeometry(hw * 2, L).rotateX(-PI / 2), new THREE.MeshStandardMaterial({ map: beltTex, roughness: 0.6, envMapIntensity: 0.3 })); top.position.set(0, 0.51, zc); top.receiveShadow = true; wadd(top);
   const base = mesh(new THREE.BoxGeometry(hw * 2 + 0.9, 0.5, L), flat(T.stomme)); base.position.set(0, 0.25, zc); wadd(base);
   // räcket i bitar om 4: rundad list, skarvknopp och en lampa på varannan
-  const b = new B(); b.box(0.42, 0.4, 3.86, T.rail, [0, 0.66, 0]).box(0.16, 0.08, 3.5, ljus(T.rail, 0.5), [0, 0.85, 0]).box(0.5, 0.5, 0.36, mork(T.stomme, 0.15), [0, 0.64, 2]).sph(0.17, T.knopp, [0, 0.93, 2], [1, 0.8, 1]);
+  const b = new B(0); b.box(0.42, 0.4, 3.86, T.rail, [0, 0.66, 0]).box(0.16, 0.08, 3.5, ljus(T.rail, 0.5), [0, 0.85, 0]).box(0.5, 0.5, 0.36, mork(T.stomme, 0.15), [0, 0.64, 2]).sph(0.17, T.knopp, [0, 0.93, 2], [1, 0.8, 1]);
   for (const z of [-1.2, 0, 1.2]) b.box(0.08, 0.3, 0.7, mork(T.stomme, 0.25), [0.24, 0.22, z]).sph(0.05, T.rail, [0.27, 0.22, z]);
   const geo = b.done(false); const rad = []; for (const s of [-1, 1]) for (let z = MAP.beltZ0 + 2; z < MAP.beltZ1; z += 4) rad.push([s * (hw + 0.28), 0, z, 1, 1, 1, s > 0 ? 0 : PI, 0xffffff]);
-  instans(geo, LAM, rad, true);
+  instans(geo, LAM, rad);
   // portalerna: en båge av godisfärgade stenar med slem som rinner, och en virvel i mitten
   const R = hw + 1.35, p = new B(), N = 13;
   for (const s of [-1, 1]) p.box(1.5, 0.5, 1.9, T.stomme, [s * R, 0.25, 0]).box(1.24, 1.3, 1.5, T.portal[0], [s * R, 1.1, 0]).box(1.38, 0.24, 1.64, T.rail, [s * R, 1.82, 0]);
@@ -144,7 +144,7 @@ function buildBelt() {
 // ett hus: golv, väggar med sockel, list och rinnande slem, runda fönster, stolpar med lyktor och en vimpelrad över dörren
 const husGeo = {};
 function husB(hi, side) {
-  const col = HOUSE_COLORS[hi], b = new B(), hw = HOUSE.w / 2, hd = HOUSE.d / 2, H = HOUSE.wallH, list = ljus(col, 0.26), fot = mork(col, 0.24), sl = ljus(col, 0.12), vit = 0xfff8ec;
+  const col = HOUSE_COLORS[hi], b = new B(0), hw = HOUSE.w / 2, hd = HOUSE.d / 2, H = HOUSE.wallH, list = ljus(col, 0.26), fot = mork(col, 0.24), sl = ljus(col, 0.12), vit = 0xfff8ec;
   b.box(HOUSE.w + 0.5, 0.2, HOUSE.d + 0.9, fot, [0, 0.08, 0]);
   const vagg = (w, d, x, z) => { b.box(w, H, d, col, [x, H / 2, z]).box(w + 0.14, 0.42, d + 0.14, fot, [x, 0.25, z]).box(w + 0.24, 0.26, d + 0.24, list, [x, H + 0.05, z]); };
   vagg(0.5, HOUSE.d + 0.5, side * hw, 0); for (const s of [-1, 1]) vagg(HOUSE.w - 0.4, 0.5, 0, s * hd);
@@ -166,7 +166,7 @@ function husB(hi, side) {
 let pedGeo = null;
 function buildHouses() {
   if (!pedGeo) {
-    const p = new B(); p.cyl(1.12, 1.22, 0.16, 0xe2d6e8, [0, 0.08, 0], undefined, 24).cyl(0.98, 1.06, 0.3, 0xffffff, [0, 0.28, 0], undefined, 24).tor(1.03, 0.055, 0xffc93a, [0, 0.4, 0], [PI / 2, 0, 0]); for (let i = 0; i < 8; i++) { const a = i / 8 * PI * 2; p.sph(0.065, 0xffe48a, [Math.sin(a) * 1.05, 0.24, Math.cos(a) * 1.05]); }
+    const p = new B(0); p.cyl(1.12, 1.22, 0.16, 0xe2d6e8, [0, 0.08, 0], undefined, 24).cyl(0.98, 1.06, 0.3, 0xffffff, [0, 0.28, 0], undefined, 24).tor(1.03, 0.055, 0xffc93a, [0, 0.4, 0], [PI / 2, 0, 0]); for (let i = 0; i < 8; i++) { const a = i / 8 * PI * 2; p.sph(0.065, 0xffe48a, [Math.sin(a) * 1.05, 0.24, Math.cos(a) * 1.05]); }
     const t = new B(); t.cyl(0.98, 1.0, 0.14, 0xffffff, [0, 0, 0], undefined, 24).tor(0.74, 0.03, 0xe8def0, [0, 0.072, 0], [PI / 2, 0, 0], [1, 1, 0.4]);
     const l = new B(); l.tor(0.2, 0.065, 0xc4bcd6, [0, 0.33, 0]).box(0.09, 0.2, 0.13, 0xc4bcd6, [-0.2, 0.24, 0]).box(0.09, 0.2, 0.13, 0xc4bcd6, [0.2, 0.24, 0]).box(0.66, 0.52, 0.34, 0xffc93a, [0, 0, 0]).box(0.56, 0.1, 0.36, 0xffe48a, [0, 0.13, 0]).cyl(0.085, 0.085, 0.05, 0x6a4a2a, [0, -0.02, 0.17], [PI / 2, 0, 0]).box(0.06, 0.15, 0.05, 0x6a4a2a, [0, -0.1, 0.17]);
     pedGeo = { p: p.done(false), t: t.done(false), l: l.done(false) };
@@ -216,7 +216,7 @@ function buildMoonDecor() {
   for (let i = 0; i < 90; i++) { const x = (rnd() - 0.5) * MAP.halfX * 2, z = (rnd() - 0.5) * MAP.halfZ * 2; if (free(x, z, 1.5) && Math.abs(x) > MAP.beltHalfW + 2 && !paStig(x, z, 1) && plats(x, z, 0.7)) put(rnd() < 0.55 ? 'crystal' : 'rock', x, z, 0.35 + rnd() * 0.35); }
   for (let z = MAP.beltZ0 + 6; z < MAP.beltZ1 - 4; z += 9) for (const s of [-1, 1]) { const x = s * (MAP.beltHalfW + 2.4); if (!paStig(x, z, 1.2)) put('lamp', x, z, 0.62, s < 0 ? 0 : PI); }
   const r = []; while (r.length < 700) { const x = (rnd() - 0.5) * (MAP.halfX * 2 + 10), z = (rnd() - 0.5) * (MAP.halfZ * 2 + 10); if (freeAt(x, z, 0.9) && Math.abs(x) > MAP.beltHalfW + 1.7 && !paStig(x, z, 0.4)) { const s = 0.09 + rnd() * rnd() * 0.24; r.push([x, s * 0.2, z, s * 1.3, s * 0.75, s, rnd() * 6.3, [0xbdb5dc, 0x958dbc, 0xd2cbea][(rnd() * 3) | 0]]); } }
-  instans(new THREE.IcosahedronGeometry(1, 2), flat(0xffffff), r);
+  instans(new THREE.IcosahedronGeometry(1, 1), flat(0xffffff), r);
   const n = 900, sp = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) { const a = rnd() * PI * 2, h = 0.15 + rnd() * 0.85, R = 260; sp.set([Math.cos(a) * R * Math.sqrt(1 - h * h), h * R, Math.sin(a) * R * Math.sqrt(1 - h * h)], i * 3); }
   const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3)); wadd(new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xfff6e0, size: 1.8, sizeAttenuation: false, fog: false }))).userData.follow = true;

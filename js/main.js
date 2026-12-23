@@ -604,10 +604,16 @@ function thumb(id) {
   for (let y = 0; y < S; y++) img.data.set(thumbR.px.subarray((S - 1 - y) * S * 4, (S - y) * S * 4), y * S * 4);
   x.putImageData(img, 0, 0); thumbs[id] = thumbR.cv.toDataURL(); return thumbs[id];
 }
+// bilderna i boken görs några i taget, så att rutan öppnas direkt; figurerna på bandet byggs i förväg, en i taget
+const TOM = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', bildKo = [];
+function bildSnart(img, id) { if (thumbs[id]) img.src = thumbs[id]; else { img.src = TOM; bildKo.push([img, id]); if (bildKo.length === 1) requestAnimationFrame(bildNu); } }
+function bildNu() { const t0 = performance.now(); while (bildKo.length && performance.now() - t0 < 14) { const [img, id] = bildKo.shift(); if (img.isConnected) img.src = thumb(id); } if (bildKo.length) requestAnimationFrame(bildNu); }
+let forI = 0; setInterval(() => { const ids = world.pool.length ? [...world.pool, ...CREATURES] : CREATURES; while (forI < ids.length && (ids[forI].id in crGeo)) forI++; if (forI < ids.length && !document.hidden) void crGeo[ids[forI++].id]; }, 450);
 function card(id) {
   const c = CR[id], d = save.dex[id], el = document.createElement('div');
   el.style.setProperty('--rc', RARITY[c.rar].col); el.className = 'card' + (d ? '' : ' unk') + (d && !save.seen[id] ? ' new' : '');
-  el.innerHTML = `<img src="${thumb(id)}" alt=""><b>${d ? c.name : t('unknown')}</b><span class="rar" style="color:${RARITY[c.rar].col}">${t('rar')[c.rar]}</span><small>${d ? `${t('boughtN', { n: d.n })} · ${t('eatenN', { n: d.eaten })}` : money(c.price) + ' · ' + (c.r * 2).toFixed(1) + ' m'}</small>${d?.gold ? '<i class="gold"></i>' : ''}`;
+  el.innerHTML = `<img alt=""><b>${d ? c.name : t('unknown')}</b><span class="rar" style="color:${RARITY[c.rar].col}">${t('rar')[c.rar]}</span><small>${d ? `${t('boughtN', { n: d.n })} · ${t('eatenN', { n: d.eaten })}` : money(c.price) + ' · ' + (c.r * 2).toFixed(1) + ' m'}</small>${d?.gold ? '<i class="gold"></i>' : ''}`;
+  bildSnart(el.firstChild, id);
   return el;
 }
 const hatIcon = (id) => `<img src="${thumb('hat:' + id)}" alt="">`;

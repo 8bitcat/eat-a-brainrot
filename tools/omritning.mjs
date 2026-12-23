@@ -38,7 +38,7 @@ async function scen(n) {
   await p.route(/8bitcat\.io/, (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true,"kod":"CHOMP7","namn":"Hungry Chomp 77","lada":[],"vanner":[{"kod":"MEGA42","namn":"Mega Muncher 42","inne":true,"bas":[]}],"bud":[]}' }));
   await p.addInitScript((s) => { localStorage.setItem('eatabrainrot.lang', 'sv'); if (s) { s.lastSeen = Date.now(); localStorage.setItem('eatabrainrot.save2', JSON.stringify(s)); } }, save);
   await p.goto(`http://localhost:${PORT}/index.html?seed=7&shot=1`, { waitUntil: o.boot ? 'commit' : 'load' });
-  if (o.boot) { await p.waitForSelector('#boot .logo'); await p.evaluate(() => document.fonts.ready); await p.addStyleTag({ content: '#boot{opacity:1!important;transition:none!important}' }); await p.waitForTimeout(700); }
+  if (o.boot) { await p.waitForSelector('#boot .logo'); await p.evaluate(() => document.fonts.ready); await p.addStyleTag({ content: '#guide{display:none!important}#boot{opacity:1!important;transition:none!important}' }); await p.waitForTimeout(700); }
   else {
     await p.waitForFunction(() => window.__eab?.world, null, { timeout: 20000 }); await p.waitForTimeout(1500);
     await p.evaluate(() => { const r = document.querySelector('#reward'); if (!r.hidden) (document.querySelector('#rwNo') || document.querySelector('#rwOk')).click(); });
@@ -55,4 +55,4 @@ async function ark(set, only, namn) {
 const jobb = ko.map((n) => () => scen(n));
 if (!BARA || BARA.includes('ark')) { for (let i = 0; i < 5; i++) jobb.push(() => ark('cr', `fr=${i * 24}&n=24`, 'figurer' + (i + 1))); jobb.push(() => ark('prop', '', 'saker'), () => ark('hat', '', 'hattar'), () => ark('chomp', '', 'slem')); }
 await Promise.all([0, 1, 2, 3].map(async () => { while (jobb.length) await jobb.shift()().catch((e) => fel.push(e.message.slice(0, 300))); }));
-await b.close(); console.log(fel.length ? [...new Set(fel)].join('\n') : 'inga fel'); process.exit(fel.length ? 1 : 0);
+await Promise.race([b.close(), new Promise((r) => setTimeout(r, 2500))]); console.log(fel.length ? [...new Set(fel)].join('\n') : 'inga fel'); process.exit(fel.length ? 1 : 0);
