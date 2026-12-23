@@ -1,3 +1,4 @@
+try { await import('file:///C:/GamesProjects/_lock/asc-vakt.mjs'); } catch { /* gemensam spärr för Apples timkvot, se APPSTORE-AUTOMATION.md */ }
 // Eat a Brainrots köp i App Store Connect via App Store Connect API (nyckeln "Codemagic", App Manager) – kopierad från
 // jupiter-incident/app/tools/asc-iap.mjs och mobilfabriken/app/tools/asc-iap.mjs, men tar en lista med köp.
 // Priser i USD med USA som basland (Apple räknar om övriga länder). Alla länder utom Kina. Spelets sida: js/shop.js + js/save.js (PRODUCTS).

@@ -1,29 +1,18 @@
 # HANDOVER – Eat a Brainrot: Idle Tycoon (uppdaterad 2026-12-23)
 
 ## Läge nu
-- **1.3 (bygge 11) med omritningen är inskickad 2026-12-23 07:01 och står WAITING_FOR_REVIEW**, AFTER_APPROVAL.
-  reviewSubmission `a19e19c0-eb05-4b06-b66f-f3629b8c7ea7`, bara versionen i inskicket. Kina avstängt, inga priser ändrade.
-  Rör inte versionen medan den granskas. Nya ändringar byggs till TestFlight.
-- 1.2 (bygge 10) är READY_FOR_SALE tills dess. Den kan inte uppdatera sig själv.
+- **1.3 (bygge 11) med omritningen är ute i App Store** sedan 23 dec 2026 (reviewSubmission `a19e19c0`, COMPLETE).
+- **Game Center-bilderna är inskickade i ett eget inskick** 23 dec 19:55: `94bf833a-03ce-452a-9a99-a7ab77bb0f4b`, 21 prestationer
+  (version 2, 15 språk, alla bilder bekräftade), WAITING_FOR_REVIEW. Version 1 är LIVE tills Apple har godkänt.
+- 1.3.1 (balansen) är committad på `main` av balanssessionen, se BESLUT.md. Självuppdateringar går med `node tools/slapp.mjs`.
 - **PPO-testet «Månbasen först» pågår** (experiment `92c3595b-484e-4a95-9005-8812a50317f8`): APPROVED, 50 % av trafiken,
-  startade 2026-12-21 22:31 PT, slutar senast 2027-03-21. Samma läge före och efter inskicket 23 dec.
-  En ny version avbryter inte testet. Stoppa eller ändra det inte.
-- **Bildbytet:** de nya butiksbilderna (en/sv, iPhone + iPad) laddades upp 23 dec och syns först när 1.3 är ute.
-  Skriv in det datumet här: ______. Siffror före och efter går inte att jämföra rakt av. Originalet får då den nya
-  grafiken medan varianten har kvar 1.2:s bilder (`ppo-manen`), så testet jämför inte längre bara bildernas ordning.
+  21 dec 2026–21 mar 2027. Kollat igen när 1.3 var ute 23 dec 19:40: samma läge. Stoppa eller ändra det inte.
+- **Bildbytet: 2026-12-23.** Siffror före och efter går inte att jämföra rakt av. Originalet har den nya grafiken och
+  varianten har kvar 1.2:s bilder (`ppo-manen`), så testet jämför inte längre bara bildernas ordning.
 
 ## Nästa steg
-1. När 1.3 är ute: kör `node app/tools/asc-ppo.mjs lage` igen, jämför med läget ovan och skriv in datumet för bildbytet.
-2. **Game Center-bilderna efter godkännandet, i ett eget inskick.** De nya bilderna ligger i utkast (version 2). Version 1 är
-   LIVE och orörd, så spelarna ser de gamla bilderna så länge.
-   - Uppladdade: eat10 (15/15 bekräftade), eat50, eat250, eat1000, buy25, buy150, buy600, book25, book60, book83, book109, coll1,
-     coll6, coll14 (bekräfta med en körning till).
-   - Kvar: size5, size10, size20, size40, moon, gold10, streak7.
-   - `node app/tools/asc-gamecenter.mjs nybilder eatabrainrot.ach.<id>`, en i taget och aldrig två samtidigt. Läs
-     `user-hour-rem` först: under 1 500 väntar du till nästa timme (OMRITNING.md punkt 6). Kör om tills varje visar 15/15.
-   - Sedan `koll` och `skicka <reviewSubmissionId>` i ett nytt inskick.
-3. Nästa ändringar går som självuppdatering när 1.3 är ute: `node tools/slapp.mjs 1.3.1 "Vad som är nytt"`.
-4. Utvärdera PPO tidigast 4 jan 2027, helst 18 jan–1 feb. Byt bara vid «performing better» med ~90 %. Vinner Månbasen: lägg
+1. När inskicket `94bf833a` är godkänt: `node app/tools/asc-gamecenter.mjs lista` ska visa version 2 LIVE på alla 21.
+2. Utvärdera PPO tidigast 4 jan 2027, helst 18 jan–1 feb. Byt bara vid «performing better» med ~90 %. Vinner Månbasen: lägg
    bild 6 först i `app/store/skarmbilder/<en|sv>/`, inte `ppo-manen` (gammal grafik).
 
 ## Öppna frågor

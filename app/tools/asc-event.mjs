@@ -1,3 +1,4 @@
+try { await import('file:///C:/GamesProjects/_lock/asc-vakt.mjs'); } catch { /* gemensam spärr för Apples timkvot, se APPSTORE-AUTOMATION.md */ }
 // Händelser i App Store (In-App Events) för Eat a Brainrot via API (bonus 11 / E5). Kopierad från imperium/app/tools/asc-event.mjs.
 // Händelsen syns på produktsidan och i sökningen, på alla språk som har en text: app/store/handelse/en-US.json, sv.json och
 // tools/i18n/ut/<kod>.json (event). Nyckeln läses bara för att signera anropen – skrivs aldrig ut.

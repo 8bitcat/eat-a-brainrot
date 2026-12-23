@@ -2,6 +2,11 @@
 
 Rekommenderade val som tagits utan att fråga Carl (rules/appstore.md, autonom-korning.md). Nyast överst.
 
+## 2026-12-23 – 1.3 ute, Game Center-bilderna inskickade
+- 19:55 · Eget inskick utan appversion: `94bf833a-03ce-452a-9a99-a7ab77bb0f4b`, 21 prestationer med nya bilder på 15 språk, WAITING_FOR_REVIEW.
+  Kommandot är `asc-gamecenter.mjs inskick`. Texter och poäng är oförändrade.
+- PPO-testet är oförändrat efter att 1.3 gick ut. Butiksbilderna byttes 23 dec.
+
 ## 2026-12-23 – Balansen (grenen balans, byggd på 1.3:s kod)
 
 - Priserna på figurerna stiger fortare från den tionde (`PRIS` i js/data.js). De första är oförändrade och inget är billigare än förut.

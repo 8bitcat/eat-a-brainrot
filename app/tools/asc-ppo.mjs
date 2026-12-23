@@ -1,3 +1,4 @@
+try { await import('file:///C:/GamesProjects/_lock/asc-vakt.mjs'); } catch { /* gemensam spärr för Apples timkvot, se APPSTORE-AUTOMATION.md */ }
 // Product Page Optimization (grundregel 13, Carl 12-14): A/B-test av skärmbilderna på produktsidan via ASC API v2.
 // Apple visar originalet och upp till tre varianter för olika besökare och räknar nedladdningar per variant.
 // Skärmbilder kräver inget nytt bygge; en ikonvariant kräver att ikonen ligger i bygget som alternativ ikon

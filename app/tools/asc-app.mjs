@@ -1,3 +1,4 @@
+try { await import('file:///C:/GamesProjects/_lock/asc-vakt.mjs'); } catch { /* gemensam spärr för Apples timkvot, se APPSTORE-AUTOMATION.md */ }
 // Eat a Brainrot i App Store Connect via App Store Connect API (nyckeln "Codemagic", App Manager) – kopierad från santa-surfer, som i sin tur är kopierad från
 // jupiter-incident/app/tools/asc-app.mjs. Appen själv skapas av app/tools/ny-app.mjs (Apple ID-sessionen), App Privacy
 // av app/tools/apple-privacy.rb. Texterna läses ur app/appstore-en.md (en-US, huvudspråk) och app/appstore.md (sv).

@@ -1,3 +1,4 @@
+try { await import('file:///C:/GamesProjects/_lock/asc-vakt.mjs'); } catch { /* gemensam spärr för Apples timkvot, se APPSTORE-AUTOMATION.md */ }
 // Game Center i App Store Connect via API (1.1, bonus 12 / E5): 21 prestationer (= uppdragen i js/data.js MISSIONS) och
 // två topplistor. Kopierad från jupiter-incident/app/tools/asc-gc.mjs. Id:n måste stämma med js/gamecenter.js
 // (eatabrainrot.ach.<id>, eatabrainrot.lb.size|book). Texterna: app/store/gc/<locale>.json, bilderna:
@@ -7,6 +8,7 @@
 //   node app/tools/asc-gamecenter.mjs allt                       skapa det som saknas
 //   node app/tools/asc-gamecenter.mjs koll                       före inskick: varje språkversion av en prestation har bild
 //   node app/tools/asc-gamecenter.mjs nybilder [vendorId]       ny version + nya bilder på prestationer som redan är ute (kör om tills ALLA BILDER KLARA)
+//   node app/tools/asc-gamecenter.mjs inskick                    eget inskick med prestationerna som väntar, utan appversion
 //   node app/tools/asc-gamecenter.mjs koppla <appversion>        slå på Game Center för appversionen (t.ex. 1.1)
 //   node app/tools/asc-gamecenter.mjs skicka <reviewSubmissionId>  lägg alla versioner som väntar i inskicket
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url';
@@ -198,6 +200,31 @@ async function nybilder(bara) {
   console.log(kvar ? `${kvar} prestationer inte bekräftade än, kör igen` : 'ALLA BILDER KLARA');
 }
 
+// Eget inskick för prestationerna, utan appversion (t.ex. nya bilder). Skickar bara om varje väntande version kom med.
+async function egetInskick() {
+  const did = await detalj(false), oppna = (await alla(`/v1/reviewSubmissions?filter[app]=${APP}&filter[platform]=IOS&limit=50`)).filter((r) => r.attributes.state !== 'COMPLETE');
+  if (oppna.some((r) => r.attributes.state !== 'READY_FOR_REVIEW')) throw new Error('ett inskick granskas redan: ' + oppna.map((r) => r.id + ' ' + r.attributes.state).join(', '));
+  const vantar = [];
+  for (const a of await alla(`/v1/gameCenterDetails/${did}/gameCenterAchievementsV2?limit=200`)) {
+    const v = senaste(await alla(`/v2/gameCenterAchievements/${a.id}/versions?limit=50`));
+    if (['PREPARE_FOR_SUBMISSION', 'READY_FOR_REVIEW', 'DEVELOPER_REJECTED', 'REJECTED'].includes(v.attributes.state)) vantar.push([a.attributes.vendorIdentifier, v.id]);
+  }
+  if (!vantar.length) { console.log('inget att skicka'); return; }
+  const rs = oppna[0] || (await call('POST', '/v1/reviewSubmissions', { data: { type: 'reviewSubmissions', attributes: { platform: 'IOS' }, relationships: { app: rel('apps', APP) } } })).data;
+  console.log(`inskick ${rs.id}, ${vantar.length} prestationer`);
+  const med = async () => (await alla(`/v1/reviewSubmissions/${rs.id}/items?limit=200&include=gameCenterAchievementVersion,appStoreVersion`));
+  const har = new Set((await med()).map((i) => i.relationships?.gameCenterAchievementVersion?.data?.id).filter(Boolean));
+  for (const [vid, id] of vantar) {
+    if (har.has(id)) continue;
+    await call('POST', '/v1/reviewSubmissionItems', { data: { type: 'reviewSubmissionItems', relationships: { reviewSubmission: rel('reviewSubmissions', rs.id), gameCenterAchievementVersion: rel('gameCenterAchievementVersions', id) } } });
+    console.log(`+ ${vid}`);
+  }
+  const poster = await med();
+  if (poster.length !== vantar.length) throw new Error(`${poster.length} poster i inskicket men ${vantar.length} väntade, skickar INTE`);
+  const r = await call('PATCH', `/v1/reviewSubmissions/${rs.id}`, { data: { type: 'reviewSubmissions', id: rs.id, attributes: { submitted: true } } });
+  console.log(`✓ inskickat ${rs.id}: ${poster.length} prestationer, ${r.data.attributes.state}`);
+}
+
 const [cmd, arg] = process.argv.slice(2);
 console.log(`Eat a Brainrot (${APP})`);
 if (cmd === 'lista' || cmd === 'allt') {
@@ -237,6 +264,7 @@ if (cmd === 'lista' || cmd === 'allt') {
     console.log(`  bild ${nid}: ${st}`); if (st === 'COMPLETE' || st === 'FAILED') break;
   }
 } else if (cmd === 'koppla' && arg) await koppla(arg);
+else if (cmd === 'inskick') await egetInskick();
 else if (cmd === 'nybilder') await nybilder(arg);
 else if (cmd === 'skicka' && arg) await skicka(arg);
 else { console.log('kommandon: lista | allt | koll | koppla <appversion> | skicka <reviewSubmissionId>'); process.exit(1); }
