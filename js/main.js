@@ -689,7 +689,7 @@ function openPanel(name, src) {
     for (const k of ord) {
       const lv = upLevel(k), U = UPGRADES[k], cost = upCost(k, lv), maxed = lv >= U.max, poor = !maxed && p.money < cost;
       const row = document.createElement('div'); row.className = 'row';
-      row.innerHTML = `<div class="ri k-${k}">${ic(k)}</div><div class="rt"><b>${t(names[k][0])}</b><small>${t(names[k][1])}</small><div class="lvdots">${Array.from({ length: U.max }, (_, i) => `<i class="${i < lv ? 'on' : ''}"></i>`).join('')}</div></div>`;
+      row.innerHTML = `<div class="ri k-${k}">${ic(k)}</div><div class="rt"><b>${t(names[k][0])}</b><small>${t(names[k][1])}</small>${U.max > 12 ? `<div class="lvbar"><i><b style="width:${Math.round(100 * Math.min(1, lv / U.max))}%"></b></i>${lv}/${U.max}</div>` : `<div class="lvdots">${Array.from({ length: U.max }, (_, i) => `<i class="${i < lv ? 'on' : ''}"></i>`).join('')}</div>`}</div>`;
       if (poor) row.querySelector('.rt').insertAdjacentHTML('beforeend', `<small class="need">${t('upNeed', { m: money(Math.ceil(cost - p.money)) })}</small>`);
       const b = document.createElement('button'); b.className = 'goo small' + (maxed ? '' : poor ? ' poor' : ' gold'); b.textContent = maxed ? t('max') : money(cost); b.disabled = maxed;
       b.addEventListener('click', () => {
@@ -1204,7 +1204,7 @@ if (!save.news11) {
   };
   if (old && !Q.has('bot')) setTimeout(showNews, 1500);
 }
-startGC(() => ({ r: save.r, book: dexCount(), done: MISSIONS.filter(missionDone).map((m) => m.id) }));
+startGC(() => ({ r: save.r, book: dexCount(), done: MISSIONS.filter((m) => m.gc && missionDone(m)).map((m) => m.id) }));
 if (markStreak() && save.streak.n > 1) setTimeout(() => toast(t('streakInfo', { n: save.streak.n, p: Math.round(streakBonus() * 100) })), 2200);
 try { globalThis.stats8?.start('eatabrainrot', { version: VERSION, befintlig: save.firstDay !== '' && (save.days > 1 || save.tut > 0 || dexCount() > 0) && !localStorage.getItem('stats8:eatabrainrot:id'), forsta: save.firstDay || undefined }); } catch { /* ok */ }
 startNotify((d) => { st8('notis_oppnad'); if (d?.open && d.open !== 'play') openPanel(d.open); });

@@ -12,14 +12,16 @@ export const canBuy = () => !!plug() || TEST;
 const prices = {};
 export const priceText = (k) => prices[k] || (plug() ? '...' : PRODUCTS[k].usd);   // kopkollen: inget pris förrän App Store har svarat
 
-function book(tx) {
+// Dubbel inkomst som köptes före den här dagen behåller sina gamla belöningar när köpet återställs (save.js belInk)
+const NYA_REGLER = Date.parse('2026-12-28T00:00:00Z');
+function book(tx, ater = false) {
   const id = String(tx?.productIdentifier || '');
   if (!id.startsWith(PFX)) return null;
   const k = id.slice(PFX.length);
   if (!PRODUCTS[k] || tx.revocationDate) return null;
   const tid = String(tx.transactionId || tx.id || '');
   if (tid && save.tx.includes(tid)) return null;
-  const ok = grantProduct(k);
+  const ok = grantProduct(k, ater && !(Date.parse(tx.purchaseDate) >= NYA_REGLER));
   if (tid) { save.tx.push(tid); if (save.tx.length > 400) save.tx.splice(0, save.tx.length - 400); }
   persist();
   return ok ? k : null;
@@ -49,7 +51,7 @@ export async function restore(quiet = false) {
     if (!quiet) await NP.restorePurchases();
     const r = await NP.getPurchases({ productType: 'inapp', onlyCurrentEntitlements: true });
     let n = 0;
-    for (const tx of r?.purchases || []) if (!consumable(String(tx.productIdentifier || '').slice(PFX.length)) && book(tx)) n++;
+    for (const tx of r?.purchases || []) if (!consumable(String(tx.productIdentifier || '').slice(PFX.length)) && book(tx, true)) n++;
     return n;
   } catch { return 'error'; }
 }
@@ -57,7 +59,7 @@ export async function restore(quiet = false) {
 export function startShop(onBought) {
   const NP = plug();
   if (!NP) return;
-  try { NP.addListener?.('transactionUpdated', (tx) => { const k = book(tx); if (k) onBought?.(k); }); } catch { /* ok */ }
+  try { NP.addListener?.('transactionUpdated', (tx) => { const k = book(tx, true); if (k) onBought?.(k); }); } catch { /* ok */ }
   NP.getProducts({ productIdentifiers: Object.keys(PRODUCTS).map((k) => PFX + k), productType: 'inapp', vantaTills: true })
     .then((r) => { for (const pr of r?.products || []) { const k = String(pr.identifier || pr.productIdentifier || '').slice(PFX.length); if (PRODUCTS[k] && pr.priceString) prices[k] = pr.priceString; } onBought?.(null); })
     .catch(() => {});

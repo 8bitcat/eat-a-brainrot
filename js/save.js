@@ -58,7 +58,10 @@ export const curSkin = () => SKINS.find((s) => s.id === save.skin && skinOpen(s)
 
 // ---------- balansen 2026-12-23: belöningarna är minuter av inkomsten gånger de här andelarna ----------
 // Det en äldre spelare redan hade gjort klart men inte hämtat betalas som förut (save.fore).
-export const BEL = { uppdrag: 0.1, samling: 0.15, dagens: 0.25, gava: 0.25, pass: 0.25 };
+export const BEL = { uppdrag: 0.21, samling: 0.315, dagens: 0.525, gava: 0.525, pass: 0.25 };
+// Dubbel inkomst (2026-12-24) dubblar det som brainrotsen tjänar. Belöningarna räknas på inkomsten utan dubblingen för den som köper den nu.
+// Den som köpte före ändringen saknar märket och behåller belöningarna på hela inkomsten.
+const belInk = (inc) => (save.dubbelNy && save.kop.double ? inc / 2 : inc);
 const andel = (typ, id, ny) => (save.fore?.[typ]?.includes(id) ? 1 : ny);
 
 // ---------- 1.1: världar, samlingar, uppdrag, hattar, händelsen ----------
@@ -67,7 +70,7 @@ export const collHave = (c) => c.ids.filter((id) => save.dex[id]).length;
 export const collDone = (c) => collHave(c) >= c.ids.length;
 export const collReady = () => COLLECTIONS.filter((c) => collDone(c) && !save.colls[c.id]);
 export const collBonus = () => COLLECTIONS.reduce((a, c) => a + (save.colls[c.id] ? c.bonus : 0), 0);
-export const collValue = (c, inc) => Math.round(Math.max(inc * 60 * c.min * andel('c', c.id, BEL.samling), 100 * c.min));
+export const collValue = (c, inc) => Math.round(Math.max(belInk(inc) * 60 * c.min * andel('c', c.id, BEL.samling), 100 * c.min));
 export function claimColl(c, inc) {
   if (!collDone(c) || save.colls[c.id]) return 0;
   const v = collValue(c, inc); save.colls[c.id] = today(); save.money += v; persist(); return v;
@@ -88,7 +91,7 @@ export function missionNow(m) {
 }
 export const missionDone = (m) => missionNow(m) >= m.n;
 export const missionsReady = () => MISSIONS.filter((m) => missionDone(m) && !save.missions[m.id]);
-export const missionValue = (m, inc) => Math.round(Math.max(inc * 60 * m.min * andel('m', m.id, BEL.uppdrag), 100 * m.min));
+export const missionValue = (m, inc) => Math.round(Math.max(belInk(inc) * 60 * m.min * andel('m', m.id, BEL.uppdrag), 100 * m.min));
 export function claimMission(m, inc) {
   if (!missionDone(m) || save.missions[m.id]) return 0;
   const v = missionValue(m, inc); save.missions[m.id] = today(); save.money += v; persist(); return v;
@@ -100,14 +103,14 @@ export const eventOn = (d = today()) => (typeof location !== 'undefined' && /[?&
 export const eventGiftReady = () => eventOn() && save.ev.gift !== today();
 export function claimEventGift(inc) {
   if (!eventGiftReady()) return 0;
-  const v = Math.round(Math.max(inc * 60 * EVENT.giftMin * BEL.gava, 2000)); save.ev.gift = today(); save.money += v; persist(); return v;
+  const v = Math.round(Math.max(belInk(inc) * 60 * EVENT.giftMin * BEL.gava, 2000)); save.ev.gift = today(); save.money += v; persist(); return v;
 }
 export const eventEaten = () => save.ev.day === today() ? save.ev.eaten : 0;
 export function eventAte() { if (!eventOn()) return; if (save.ev.day !== today()) { save.ev.day = today(); save.ev.eaten = 0; } save.ev.eaten++; }
 export const eventGoalReady = () => eventOn() && eventEaten() >= EVENT.eatGoal && save.ev.goal !== today();
 export function claimEventGoal(inc) {
   if (!eventGoalReady()) return 0;
-  const v = Math.round(Math.max(inc * 60 * EVENT.goalMin * BEL.dagens, 1500)); save.ev.goal = today(); save.money += v; persist(); return v;
+  const v = Math.round(Math.max(belInk(inc) * 60 * EVENT.goalMin * BEL.dagens, 1500)); save.ev.goal = today(); save.money += v; persist(); return v;
 }
 export const goldChance = () => (save.kop.goldRush ? 0.1 : 0.05) * (eventOn() && save.world === 2 ? 2 : 1);
 
@@ -133,11 +136,12 @@ export const incomeBoost = () => (save.kop.double ? 2 : 1) * (1 + collBonus()) *
 export const luckBoost = () => save.kop.luck ? 3 : 0;
 let incNow = () => 0;
 export const setIncomeSource = (f) => { incNow = f; };
-export function grantProduct(k) {
+export function grantProduct(k, gammalt = false) {   // gammalt = köpet gjordes före 2026-12-24 (återställt på en ny telefon)
   const p = PRODUCTS[k]; if (!p) return false;
   if (p.once) { if (save.kop[k]) return false; save.kop[k] = true; }
   const cash = (p.hours || k === 'starter') ? cashFor(k, incNow()) : 0;
   if (cash) { save.money += cash; window.__eabGrant?.(cash); }
+  if (k === 'double' && !gammalt) save.dubbelNy = 1;
   if (k === 'starter') save.skin = 'gold';
   if (k === 'spacePack') { save.moonOpen = true; save.skin = 'comet'; save.hat = 'rocket'; }
   if (k === 'pass') save.skin = 'neon';
@@ -148,7 +152,7 @@ export function grantProduct(k) {
 export const DAILY = [{ min: 5 }, { min: 8 }, { min: 10 }, { min: 15 }, { min: 20, box: true }, { min: 25 }, { min: 60, big: true }];   // minuter av inkomsten (× BEL.gava)
 export const dailyReady = () => save.daily.last !== today();
 export const streakBonus = () => Math.min(1, save.streak.n * 0.1);   // +10 % per speldag, högst +100 %
-export const dailyValue = (step, inc) => Math.round(Math.max(100 * (step + 1), inc * 60 * DAILY[step].min * BEL.gava) * (1 + streakBonus()));
+export const dailyValue = (step, inc) => Math.round(Math.max(100 * (step + 1), belInk(inc) * 60 * DAILY[step].min * BEL.gava) * (1 + streakBonus()));
 export function claimDaily(inc) {
   if (!dailyReady()) return null;
   const step = save.daily.step % 7, money = dailyValue(step, inc);
@@ -172,7 +176,7 @@ export const dmNeed = (m) => m.k === 'coll' ? save.dm.cT : m.n;
 export const dmNow = (m) => save.dm.day === today() ? save.dm[m.k] : 0;
 export const dmDone = (m) => save.dm.day === today() && dmNow(m) >= dmNeed(m);
 export const dmReady = () => DM.filter((m) => dmDone(m) && !save.dm.got[m.k]);
-export const dmValue = (m, inc) => Math.round(Math.max(inc * 60 * m.min * (save.fore?.dag === today() && save.fore.d.includes(m.k) ? 1 : BEL.dagens), 150 * m.min));
+export const dmValue = (m, inc) => Math.round(Math.max(belInk(inc) * 60 * m.min * (save.fore?.dag === today() && save.fore.d.includes(m.k) ? 1 : BEL.dagens), 150 * m.min));
 export function dmAdd(k, v = 1) { if (save.dm.day !== today()) return; save.dm[k] = (save.dm[k] || 0) + v; }
 export function claimDm(m, inc) {
   if (!dmDone(m) || save.dm.got[m.k]) return 0;
@@ -206,7 +210,7 @@ export const PASS = { steps: 20 };
 export const passNeed = (i) => (i <= 0 ? 0 : save.fore || !save.balans ? i * 3 : Math.round(6 * (i - 0.3) ** 2));   // uppätna för steg i: 3, 17, 44, 82 … 2329
 export const passStep = () => { const e = dexSum('eaten'); let n = 0; while (n < PASS.steps && e >= passNeed(n + 1)) n++; return n; };
 // premium = det köpta passet: samma minuter som före balansen, så att köpet är värt lika mycket
-export const passValue = (i, inc, premium) => Math.round(Math.max(inc * 60 * (4 + i) * (premium ? 1 : i < (save.fore?.p || 0) ? 1 : BEL.pass), 200 * (i + 1))) * (premium ? 2 : 1);
+export const passValue = (i, inc, premium) => Math.round(Math.max((premium ? inc : belInk(inc)) * 60 * (4 + i) * (premium ? 1 : i < (save.fore?.p || 0) ? 1 : BEL.pass), 200 * (i + 1))) * (premium ? 2 : 1);
 export const passReady = () => { const n = passStep(); let c = 0; for (let i = 0; i < n; i++) { if (!save.pass.got[i]) c++; if (save.kop.pass && !save.pass.gotP[i]) c++; } return c; };
 export function claimPass(i, premium, inc) {
   if (i >= passStep()) return 0;

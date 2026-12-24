@@ -107,14 +107,15 @@ for (const w of [1, 2]) {
 
 // Uppdrag (1.1): stegvisa mål med en belöning i minuter av inkomsten. Samma id:n är prestationer i Game Center
 // (js/gamecenter.js, app/tools/asc-gamecenter.mjs) – byt aldrig namn på dem.
+// eat1200, book70 och streak10 (2026-12-24) finns inte i Game Center: utan gc.
 export const MISSIONS = [
-  { id: 'eat10', k: 'eaten', n: 10, min: 10, gc: 10 }, { id: 'eat50', k: 'eaten', n: 50, min: 20, gc: 20 }, { id: 'eat250', k: 'eaten', n: 250, min: 45, gc: 40 }, { id: 'eat1000', k: 'eaten', n: 1000, min: 90, gc: 80 },
+  { id: 'eat10', k: 'eaten', n: 10, min: 10, gc: 10 }, { id: 'eat50', k: 'eaten', n: 50, min: 20, gc: 20 }, { id: 'eat250', k: 'eaten', n: 250, min: 45, gc: 40 }, { id: 'eat1000', k: 'eaten', n: 1000, min: 90, gc: 80 }, { id: 'eat1200', k: 'eaten', n: 1200, min: 60 },
   { id: 'buy25', k: 'bought', n: 25, min: 10, gc: 10 }, { id: 'buy150', k: 'bought', n: 150, min: 30, gc: 30 }, { id: 'buy600', k: 'bought', n: 600, min: 60, gc: 60 },
-  { id: 'book25', k: 'book', n: 25, min: 15, gc: 20 }, { id: 'book60', k: 'book', n: 60, min: 30, gc: 40 }, { id: 'book83', k: 'book', n: 83, min: 60, gc: 60 }, { id: 'book109', k: 'book', n: 109, min: 180, gc: 100 },
+  { id: 'book25', k: 'book', n: 25, min: 15, gc: 20 }, { id: 'book60', k: 'book', n: 60, min: 30, gc: 40 }, { id: 'book70', k: 'book', n: 70, min: 30 }, { id: 'book83', k: 'book', n: 83, min: 60, gc: 60 }, { id: 'book109', k: 'book', n: 109, min: 180, gc: 100 },
   { id: 'size5', k: 'size', n: 5, min: 15, gc: 20 }, { id: 'size10', k: 'size', n: 10, min: 30, gc: 40 }, { id: 'size20', k: 'size', n: 20, min: 60, gc: 60 }, { id: 'size40', k: 'size', n: 40, min: 120, gc: 100 },
   { id: 'moon', k: 'moon', n: 1, min: 20, gc: 30 }, { id: 'gold10', k: 'gold', n: 10, min: 20, gc: 30 },
   { id: 'coll1', k: 'coll', n: 1, min: 15, gc: 20 }, { id: 'coll6', k: 'coll', n: 6, min: 60, gc: 50 }, { id: 'coll14', k: 'coll', n: 14, min: 180, gc: 100 },
-  { id: 'streak7', k: 'streak', n: 7, min: 30, gc: 30 },
+  { id: 'streak7', k: 'streak', n: 7, min: 30, gc: 30 }, { id: 'streak10', k: 'streak', n: 10, min: 30 },
 ];
 
 // Händelsen som lanserar Månbasen (bonus 11, In-App Event i App Store): en rymdgåva om dagen och dagens uppdrag
@@ -154,13 +155,14 @@ export const SLOT_START = 6;
 // Uppgraderingar för pengar
 export const UPGRADES = {
   slots: { max: SLOTS.length - SLOT_START, base: 500,  grow: 4.5 },   // +1 sockel
-  // steg = så många nivåer fanns före balansen (samma priser); nivåerna efter dem växer med sen, så att krafterna räcker i tre veckor
-  luck:  { max: 16, base: 800,  grow: 2.6, steg: 10, sen: 5 },        // bättre brainrots på bandet
-  speed: { max: 12, base: 200,  grow: 2.4, steg: 8,  sen: 5 },        // gå fortare
-  mouth: { max: 14, base: 600,  grow: 2.5, steg: 8,  sen: 5 },        // äta fortare
+  // steg = så många nivåer fanns före balansen (samma priser); nivåerna efter dem växer med sen, så att krafterna räcker i tre veckor.
+  // 2026-12-24: fler och billigare steg efter steg (sen 5 → 1,55/1,7), så att det är kortare mellan köpen. Ingen nivå är dyrare än förut.
+  luck:  { max: 32, base: 800,  grow: 2.6, steg: 10, sen: 1.55 },        // bättre brainrots på bandet
+  speed: { max: 18, base: 200,  grow: 2.4, steg: 8,  sen: 1.7 },        // gå fortare
+  mouth: { max: 30, base: 600,  grow: 2.5, steg: 8,  sen: 1.55 },        // äta fortare
 };
-// farten: 0,7 per nivå som förut, de nya nivåerna 0,3 så att figuren går att styra
-export const fartPlus = (lv) => Math.min(lv, 8) * 0.7 + Math.max(0, lv - 8) * 0.3;
+// farten: 0,7 per nivå som förut, nivå 9–12 0,3 och resten 0,15 så att figuren går att styra
+export const fartPlus = (lv) => Math.min(lv, 8) * 0.7 + Math.max(0, Math.min(lv, 12) - 8) * 0.3 + Math.max(0, lv - 12) * 0.15;
 export const upCost = (k, lvl) => { const U = UPGRADES[k], steg = U.steg ?? U.max, v = U.base * Math.pow(U.grow, Math.min(lvl, steg)) * Math.pow(U.sen || 1, Math.max(0, lvl - steg)); return v > 1000 ? Math.round(v / 100) * 100 : Math.round(v / 10) * 10; };
 
 export const SKINS = [
